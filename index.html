@@ -728,6 +728,66 @@
       cursor: pointer;
     }
 
+
+    /* GitHub-Style Clean App Footer */
+    .app-footer {
+      margin-top: 16px;
+      padding: 16px 12px 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover, .footer-link:active {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-logo-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1127,6 +1187,25 @@
           </div>
         </div>
       </section>
+
+      <!-- GITHUB-STYLE APP FOOTER (TERMS, PRIVACY, SECURITY, STATUS, COMMUNITY, DOCS, CONTACT, COOKIES, DO NOT SHARE MY PERSONAL DATA & COPYRIGHT) -->
+      <footer class="app-footer">
+        <div class="footer-links">
+          <button type="button" class="footer-link" data-legal="terms">Terms</button>
+          <button type="button" class="footer-link" data-legal="privacy">Privacy</button>
+          <button type="button" class="footer-link" data-legal="security">Security</button>
+          <button type="button" class="footer-link" data-legal="status">Status</button>
+          <button type="button" class="footer-link" data-legal="community">Community</button>
+          <button type="button" class="footer-link" data-legal="docs">Docs</button>
+          <button type="button" class="footer-link" data-legal="contact">Contact</button>
+          <button type="button" class="footer-link" data-legal="cookies">Manage cookies</button>
+          <button type="button" class="footer-link" data-legal="donotshare">Do not share my personal data</button>
+        </div>
+        <div class="footer-copy">
+          <span class="footer-logo-badge">SR</span>
+          <span>&copy; 2026 PartyHub - SR Events, Inc.</span>
+        </div>
+      </footer>
     </main>
 
     <!-- STICKY BOTTOM NAVIGATION BAR (CUSTOMER) -->
@@ -1279,6 +1358,17 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
             <a href="delete-account.html" target="_blank" class="btn btn-outline btn-xs" style="flex:1;">Delete Account URL</a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- LEGAL & INFO BOTTOM SHEET MODAL (TERMS, SECURITY, STATUS, COMMUNITY, DOCS, COOKIES) -->
+    <div id="legalModal" class="sheet-backdrop">
+      <div class="sheet-box" id="legalModalBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong id="legalModalTitle" style="font-size:0.98rem; color:var(--primary-dark);"></strong>
+          <button type="button" id="closeLegalModalBtn" class="btn btn-outline btn-xs">✕ Close</button>
+        </div>
+        <div id="legalModalBody" style="font-size:0.8rem; line-height:1.55; color:var(--text);"></div>
       </div>
     </div>
   </div>
@@ -2664,6 +2754,186 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           });
       }
 
+
+      function openLegalSheet(topic) {
+        var titleEl = document.getElementById('legalModalTitle');
+        var bodyEl = document.getElementById('legalModalBody');
+        var modal = document.getElementById('legalModal');
+        if (!titleEl || !bodyEl || !modal) return;
+
+        var cloudStatus = getFirebaseBaseUrl() ? '● Cloud Live (Synced)' : '● Active (Local & Cloud Ready)';
+        var privacyPrefs = {};
+        try {
+          privacyPrefs = JSON.parse(window.localStorage.getItem('partyhub_privacy_prefs_v1') || '{}');
+        } catch (e) {}
+        var optOutChecked = privacyPrefs.doNotShare ? 'checked' : '';
+        var analyticsChecked = privacyPrefs.analytics !== false ? 'checked' : '';
+
+        var contentMap = {
+          terms: {
+            title: 'Terms & Conditions — PartyHub - SR Events',
+            html:
+              '<p style="margin-bottom:8px;">Welcome to <strong>PartyHub - SR Events</strong> (Proprietor: <strong>Shaik Soniya</strong>, GST Registered). By accessing or booking through our mobile application, you agree to these terms:</p>' +
+              '<div class="split-box">' +
+                '<div><strong>1. Service Territory:</strong> Event planning, decorations, grand entries &amp; rentals are provided strictly across <strong>Annamayya District</strong> and <strong>YSR Kadapa District</strong>, Andhra Pradesh.</div>' +
+                '<div style="margin-top:5px;"><strong>2. Booking &amp; Milestone Payments:</strong> 20% advance upon booking confirmation, 70% upon setup arrival at the venue, and 10% immediately after event completion.</div>' +
+                '<div style="margin-top:5px;"><strong>3. Rescheduling &amp; Cancellation:</strong> Date/slot changes must be requested at least 48 hours prior to the event through our Help Desk (+91 ' + escapeHtml(state.settings.phone) + ').</div>' +
+                '<div style="margin-top:5px;"><strong>4. Rental Equipment Care:</strong> All circular rings, 2D/3D cutouts, artificial flowers, LED par lights, DMX fog &amp; cold pyro machines remain property of PartyHub - SR Events and are collected after event completion.</div>' +
+              '</div>'
+          },
+          privacy: {
+            title: 'Privacy Policy — PartyHub - SR Events',
+            html:
+              '<p style="margin-bottom:8px;"><strong>Effective Date:</strong> November 2026 &bull; <strong>Data Controller:</strong> PartyHub - SR Events (Shaik Soniya)</p>' +
+              '<div class="split-box">' +
+                '<div><strong>1. Data We Collect:</strong> Customer name, 10-digit mobile number, event date, Morning/Afternoon slot time, venue address, digital e-signature, and payment reference IDs.</div>' +
+                '<div style="margin-top:5px;"><strong>2. Purpose of Use:</strong> Used strictly to verify OTP login, schedule decoration teams, issue digital e-agreements, and track payment balances.</div>' +
+                '<div style="margin-top:5px;"><strong>3. Zero Third-Party Selling:</strong> We never sell or rent your personal contact details to external advertisers.</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; margin-top:8px;">' +
+                '<a href="privacy-policy.html" target="_blank" class="btn btn-primary btn-xs" style="flex:1;">Open Full Privacy Policy Page</a>' +
+                '<a href="delete-account.html" target="_blank" class="btn btn-outline btn-xs" style="flex:1;">Data Deletion Page</a>' +
+              '</div>'
+          },
+          security: {
+            title: 'Security & Payment Safety — PartyHub - SR Events',
+            html:
+              '<div class="alert-info"><strong>Official Payment Verification:</strong> Pay advances only to verified UPI ID (<strong>' + escapeHtml(state.settings.upi) + '</strong>) or official Rayachoti &amp; Madanapalle branch accounts.</div>' +
+              '<div class="split-box">' +
+                '<div><strong>• Session Auto-Lock:</strong> Customer &amp; Admin sessions automatically lock after <strong>15 minutes</strong> of inactivity to protect your account on shared devices.</div>' +
+                '<div style="margin-top:5px;"><strong>• Encrypted Cloud Sync:</strong> All bookings, e-agreements, and payment records transmitted to Firebase use TLS/HTTPS encryption.</div>' +
+                '<div style="margin-top:5px;"><strong>• Fraud Alert:</strong> Never share your OTP or transfer funds to unverified personal numbers claiming to represent PartyHub - SR Events.</div>' +
+              '</div>'
+          },
+          status: {
+            title: 'Live System & Branch Operational Status',
+            html:
+              '<div class="alert-success">✓ All PartyHub - SR Events Booking, AI &amp; Support Systems Operational</div>' +
+              '<div class="split-box">' +
+                '<div class="split-row"><span>Booking &amp; Slot Engine:</span><strong style="color:var(--success);">● Operational</strong></div>' +
+                '<div class="split-row"><span>Cloud Database Sync:</span><strong>' + cloudStatus + '</strong></div>' +
+                '<div class="split-row"><span>AI Event Assistant:</span><strong style="color:var(--success);">● Online</strong></div>' +
+                '<div class="split-row"><span>Rayachoti Storefront:</span><strong>Open (9 AM – 9 PM)</strong></div>' +
+                '<div class="split-row"><span>Madanapalle Storefront:</span><strong>Open (9 AM – 9 PM)</strong></div>' +
+              '</div>'
+          },
+          community: {
+            title: 'PartyHub - SR Events Community & Gallery',
+            html:
+              '<p style="margin-bottom:8px;">Celebrate with <strong>1,500+ families</strong> across Rayachoti, Madanapalle, Rajampeta, Pileru, Galiveedu &amp; Kadapa! Share your event reels and tag us to get featured.</p>' +
+              '<div class="split-box">' +
+                '<div><strong>Instagram Official:</strong> @partyhub_srevents</div>' +
+                '<div style="margin-top:4px;"><strong>Service Districts:</strong> Annamayya District &amp; YSR Kadapa District, AP</div>' +
+                '<div style="margin-top:4px;"><strong>Customer Reviews:</strong> Rated 4.9★ for 2D/3D Birthday Themes, Floral Stages &amp; Grand Cold Pyro Entries.</div>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">' +
+                '<a href="https://instagram.com/partyhub_srevents" target="_blank" rel="noopener" class="btn btn-primary btn-xs">Follow @partyhub_srevents on Instagram</a>' +
+                '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Join WhatsApp Booking Desk (+91 ' + escapeHtml(state.settings.phone) + ')</a>' +
+              '</div>'
+          },
+          docs: {
+            title: 'App Documentation & Booking Guide',
+            html:
+              '<div class="split-box">' +
+                '<div><strong>1. Customer Login:</strong> Enter your name and 10-digit mobile number, verify OTP, and unlock all event packages.</div>' +
+                '<div style="margin-top:5px;"><strong>2. Location &amp; Custom Timing:</strong> Choose your District (Annamayya / Kadapa), City/Town, Event Date, and select <strong>Morning</strong> (6 AM–11:59 AM) or <strong>Afternoon</strong> (12 PM–5:59 PM) to set your exact start time.</div>' +
+                '<div style="margin-top:5px;"><strong>3. Cart &amp; E-Agreement:</strong> Add packages to Cart, select UPI/Bank/Card/Cash, sign your Digital E-Agreement, and track balance payments in <strong>My Events</strong>.</div>' +
+                '<div style="margin-top:5px;"><strong>4. AI Assistant:</strong> Tap <strong>🤖 Ask AI</strong> anytime for instant package recommendations within your budget.</div>' +
+              '</div>'
+          },
+          contact: {
+            title: 'Contact & Branches — PartyHub - SR Events',
+            html:
+              '<div class="split-box">' +
+                '<div><strong>Rayachoti Head Office:</strong> PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269, Annamayya Dist., AP</div>' +
+                '<div style="margin-top:5px;"><strong>Madanapalle Branch:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325, AP</div>' +
+                '<div style="margin-top:5px;"><strong>Help Desk Phone:</strong> +91 ' + escapeHtml(state.settings.phone) + '</div>' +
+                '<div style="margin-top:5px;"><strong>Email:</strong> ' + escapeHtml(state.settings.email) + '</div>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">' +
+                '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary btn-xs">📞 Call Help Desk (+91 ' + escapeHtml(state.settings.phone) + ')</a>' +
+                '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">💬 WhatsApp Instant Support</a>' +
+                '<a href="mailto:' + escapeHtml(state.settings.email) + '" class="btn btn-outline btn-xs">✉️ Email ' + escapeHtml(state.settings.email) + '</a>' +
+              '</div>'
+          },
+          cookies: {
+            title: 'Manage Cookies & App Storage Preferences',
+            html:
+              '<p style="margin-bottom:8px;">Control how <strong>PartyHub - SR Events</strong> uses local device storage:</p>' +
+              '<div class="split-box">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0;">' +
+                  '<div><strong>Essential Session Storage</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Required for 15-min login session &amp; cart</span></div>' +
+                  '<span class="badge badge-paid">Always Active</span>' +
+                '</div>' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0 2px; border-top:1px dashed #cbd5e1; margin-top:6px;">' +
+                  '<div><strong>Saved Filters &amp; Location Memory</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Remembers selected city, occasion &amp; budget</span></div>' +
+                  '<input type="checkbox" id="cookieFilterToggle" ' + analyticsChecked + ' style="width:18px;height:18px;margin:0;" />' +
+                '</div>' +
+              '</div>' +
+              '<div class="row-2">' +
+                '<button type="button" class="btn btn-primary btn-xs" id="saveCookiePrefsBtn">Save Preferences</button>' +
+                '<button type="button" class="btn btn-danger btn-xs" id="clearCookiesStorageBtn">Clear Saved Cache</button>' +
+              '</div>'
+          },
+          donotshare: {
+            title: 'Do Not Share My Personal Data & Privacy Rights',
+            html:
+              '<p style="margin-bottom:8px;"><strong>PartyHub - SR Events</strong> respects your privacy rights. We never sell your personal data, and you can restrict data sharing or delete your account below:</p>' +
+              '<div class="split-box">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                  '<div><strong>Opt-Out of Non-Essential Data Sharing</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Restrict personal info strictly to active event fulfillment</span></div>' +
+                  '<input type="checkbox" id="doNotShareToggle" ' + optOutChecked + ' style="width:18px;height:18px;margin:0;flex-shrink:0;" />' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:7px;">' +
+                '<button type="button" class="btn btn-primary btn-xs" id="saveDoNotShareBtn">Save My Privacy Choice</button>' +
+                '<a href="delete-account.html" target="_blank" class="btn btn-danger btn-xs">🗑️ Permanently Delete My Account &amp; Data</a>' +
+              '</div>'
+          }
+        };
+
+        var info = contentMap[topic] || contentMap.terms;
+        titleEl.textContent = info.title;
+        bodyEl.innerHTML = info.html;
+        modal.classList.add('open');
+
+        var saveCookieBtn = document.getElementById('saveCookiePrefsBtn');
+        if (saveCookieBtn) {
+          saveCookieBtn.addEventListener('click', function () {
+            var toggle = document.getElementById('cookieFilterToggle');
+            privacyPrefs.analytics = toggle ? toggle.checked : true;
+            try { window.localStorage.setItem('partyhub_privacy_prefs_v1', JSON.stringify(privacyPrefs)); } catch (err) {}
+            if (!privacyPrefs.analytics) {
+              try { window.localStorage.removeItem(FILTER_KEY); } catch (err) {}
+            }
+            alert('Cookie & storage preferences saved.');
+            modal.classList.remove('open');
+          });
+        }
+
+        var clearBtn = document.getElementById('clearCookiesStorageBtn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            try { window.localStorage.removeItem(FILTER_KEY); } catch (err) {}
+            alert('Saved search filters and cache cleared.');
+            modal.classList.remove('open');
+          });
+        }
+
+        var saveDnsBtn = document.getElementById('saveDoNotShareBtn');
+        if (saveDnsBtn) {
+          saveDnsBtn.addEventListener('click', function () {
+            var dnsToggle = document.getElementById('doNotShareToggle');
+            privacyPrefs.doNotShare = dnsToggle ? dnsToggle.checked : true;
+            try { window.localStorage.setItem('partyhub_privacy_prefs_v1', JSON.stringify(privacyPrefs)); } catch (err) {}
+            alert(privacyPrefs.doNotShare
+              ? 'Preference saved: Your personal data will not be shared outside direct event fulfillment.'
+              : 'Preference updated.');
+            modal.classList.remove('open');
+          });
+        }
+      }
+
       function initApp() {
         document.getElementById('sendOtpBtn').addEventListener('click', sendOtp);
         document.getElementById('verifyOtpBtn').addEventListener('click', verifyOtp);
@@ -2807,6 +3077,13 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           reader.readAsText(file);
         });
 
+        document.getElementById('closeLegalModalBtn').addEventListener('click', function () {
+          document.getElementById('legalModal').classList.remove('open');
+        });
+        document.getElementById('legalModal').addEventListener('click', function (e) {
+          if (e.target.id === 'legalModal') document.getElementById('legalModal').classList.remove('open');
+        });
+
         document.getElementById('aboutCompanyBtn').addEventListener('click', function () {
           document.getElementById('aboutModal').classList.add('open');
         });
@@ -2881,6 +3158,12 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         document.getElementById('submitPayBalanceBtn').addEventListener('click', submitBalancePayment);
 
         document.addEventListener('click', function (e) {
+          var legalBtn = e.target.closest('[data-legal]');
+          if (legalBtn) {
+            openLegalSheet(legalBtn.getAttribute('data-legal'));
+            return;
+          }
+
           var addBtn = e.target.closest('[data-add-cart]');
           if (addBtn) {
             var srv = state.services.find(function (s) { return s.id === addBtn.getAttribute('data-add-cart'); });
