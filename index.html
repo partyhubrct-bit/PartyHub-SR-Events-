@@ -873,6 +873,109 @@
       color: #dc2626;
     }
 
+    .gfx-banner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 1px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 11px;
+    }
+
+    .gfx-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .gfx-banner-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .gfx-banner-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .gfx-banner-sub {
+      font-size: 0.74rem;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .gfx-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .gfx-mini-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .gfx-mini-ico svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .admin-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .admin-quick-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+      transition: transform 0.14s ease;
+    }
+
+    .admin-quick-tile:active {
+      transform: scale(0.97);
+    }
+
+    .admin-quick-tile strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .admin-quick-tile span.sub {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--muted);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -901,13 +1004,29 @@
 
       <!-- 1. HOME SCREEN: CENTERED CUSTOMER LOGIN + BRANCHES -->
       <section id="customerLoginCard">
-        <div class="hero-banner">
-          <div style="font-size:1rem; font-weight:800; color:var(--primary-dark);">Book Dream Events in 2 Minutes</div>
-          <div style="font-size:0.78rem; color:var(--text); margin-top:2px;">2D/3D Themes, Balloon Decor, Grand Entries, Catering &amp; Rentals across Annamayya &amp; Kadapa Districts.</div>
+        <div class="gfx-banner">
+          <div class="gfx-banner-icon grad-offers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path>
+              <path d="M19 15l1 2.2L22 18l-2 1-1 2-1-2-2-1 2.2-1L19 15z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="gfx-banner-title">Book Dream Events in 2 Minutes</div>
+            <div class="gfx-banner-sub">2D/3D Themes, Balloon Decor, Grand Entries, Catering &amp; Rentals across Annamayya &amp; Kadapa Districts.</div>
+          </div>
         </div>
 
         <div class="card">
-          <div class="section-title">Customer Mobile Login</div>
+          <div class="gfx-sec-head">
+            <span class="gfx-mini-ico grad-events">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            <span>Customer Mobile Login</span>
+          </div>
           <div id="custLoginMsg" class="alert-warn hidden"></div>
 
           <label for="custName">Full Name</label>
@@ -1133,8 +1252,29 @@
 
         <!-- Customer Tab 2: Cart, Payment Methods & E-Agreement -->
         <div id="custScreenCart" class="hidden">
+          <div class="gfx-banner">
+            <div class="gfx-banner-icon grad-offers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="gfx-banner-title">Cart &amp; Installment Checkout</div>
+              <div class="gfx-banner-sub">20% Advance &bull; 70% Setup Arrival &bull; 10% Completion with Digital E-Sign.</div>
+            </div>
+          </div>
           <div class="card">
-            <div class="section-title">Cart &amp; 20% / 70% / 10% Payment Plan</div>
+            <div class="gfx-sec-head">
+              <span class="gfx-mini-ico grad-wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </span>
+              <span>Cart &amp; 20% / 70% / 10% Payment Plan</span>
+            </div>
             <div id="cartItemsBox" style="font-size:0.82rem; color:var(--muted);">Your cart is empty. Add any service from Explore.</div>
 
             <div id="checkoutBox" class="hidden" style="margin-top:10px;">
@@ -1172,8 +1312,30 @@
 
         <!-- Customer Tab 3: My Bookings, Balance Payment & Reminders -->
         <div id="custScreenBookings" class="hidden">
+          <div class="gfx-banner">
+            <div class="gfx-banner-icon grad-events">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="gfx-banner-title">My Events &amp; Balance Tracker</div>
+              <div class="gfx-banner-sub">Check event slots, due reminders, photos, and clear balances anytime.</div>
+            </div>
+          </div>
           <div class="card">
-            <div class="section-title">My Bookings, Balance Payment &amp; Reminders</div>
+            <div class="gfx-sec-head">
+              <span class="gfx-mini-ico grad-venues">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </span>
+              <span>My Bookings, Balance Payment &amp; Reminders</span>
+            </div>
             <div id="customerMyBookings" style="font-size:0.82rem; color:var(--muted);">No confirmed bookings yet.</div>
           </div>
         </div>
@@ -1181,8 +1343,28 @@
 
       <!-- 3. ADMIN LOGIN SCREEN -->
       <section id="adminLoginCard" class="hidden">
+        <div class="gfx-banner">
+          <div class="gfx-banner-icon grad-ideas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="gfx-banner-title">Admin Studio Console</div>
+            <div class="gfx-banner-sub">Manage bookings, payment ledgers, services, graphs, and credentials.</div>
+          </div>
+        </div>
         <div class="card">
-          <div class="section-title">Admin Control Login</div>
+          <div class="gfx-sec-head">
+            <span class="gfx-mini-ico grad-ideas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>Admin Control Login</span>
+          </div>
           <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Default Username: <strong>admin</strong> &bull; Password: <strong>2026</strong></p>
           <div id="adminLoginMsg" class="alert-warn hidden"></div>
           <label for="adminUser">Admin Username</label>
@@ -1198,12 +1380,66 @@
 
       <!-- 4. ADMIN APP SCREENS -->
       <section id="adminView" class="hidden">
+        <div class="admin-tile-grid">
+          <button type="button" class="admin-quick-tile" data-admin-jump="bookings">
+            <span class="gfx-mini-ico grad-events" style="width:34px; height:34px; border-radius:10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <div><strong>Bookings &amp; Pay</strong><span class="sub">Ledgers &amp; dues</span></div>
+          </button>
+
+          <button type="button" class="admin-quick-tile" data-admin-jump="services">
+            <span class="gfx-mini-ico grad-offers" style="width:34px; height:34px; border-radius:10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path>
+              </svg>
+            </span>
+            <div><strong>Services</strong><span class="sub">Themes &amp; pricing</span></div>
+          </button>
+
+          <button type="button" class="admin-quick-tile" data-admin-jump="analytics">
+            <span class="gfx-mini-ico grad-wishlist" style="width:34px; height:34px; border-radius:10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <div><strong>Graphs</strong><span class="sub">Daily &amp; monthly</span></div>
+          </button>
+
+          <button type="button" class="admin-quick-tile" data-admin-jump="settings">
+            <span class="gfx-mini-ico grad-venues" style="width:34px; height:34px; border-radius:10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <div><strong>Settings</strong><span class="sub">Login &amp; UPI</span></div>
+          </button>
+        </div>
+
         <!-- Admin Tab 1: Customer Bookings, Complete Payment & Balance Tracking -->
         <div id="adminTabBookings">
           <div class="kpi-row" id="adminBookingsSummaryKpi"></div>
           <div class="card">
             <div class="section-title">
-              <span>Customer Events, Payments &amp; Balances</span>
+              <span class="gfx-sec-head" style="margin-bottom:0;">
+                <span class="gfx-mini-ico grad-events">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+                <span>Customer Events, Payments &amp; Balances</span>
+              </span>
               <button type="button" id="clearAdminDateBtn" class="btn btn-outline btn-xs">All Dates</button>
             </div>
             <label for="adminDateFilter">Filter by Event Date</label>
@@ -1215,8 +1451,27 @@
 
         <!-- Admin Tab 2: Add / Edit / Custom Category Services -->
         <div id="adminTabServices" class="hidden">
+          <div class="gfx-banner">
+            <div class="gfx-banner-icon grad-offers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="gfx-banner-title">Services &amp; Theme Catalog</div>
+              <div class="gfx-banner-sub">Create, edit, price, and photo-tag packages for customers.</div>
+            </div>
+          </div>
           <div class="card">
-            <div class="section-title" id="serviceFormHeading">Add / Customize Event Service</div>
+            <div class="gfx-sec-head" id="serviceFormHeading">
+              <span class="gfx-mini-ico grad-offers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+              <span>Add / Customize Event Service</span>
+            </div>
             <form id="addServiceForm">
               <input type="hidden" id="editServiceId" value="" />
               <label for="srvTitle">Service / Theme Name</label>
@@ -1287,21 +1542,70 @@
 
         <!-- Admin Tab 3: Daily & Monthly Graphs -->
         <div id="adminTabAnalytics" class="hidden">
+          <div class="gfx-banner">
+            <div class="gfx-banner-icon grad-wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="gfx-banner-title">Revenue &amp; Event Analytics</div>
+              <div class="gfx-banner-sub">Track total booking value, collections, and daily/monthly bars.</div>
+            </div>
+          </div>
           <div class="kpi-row" id="analyticsKpiGrid"></div>
           <div class="card">
-            <div class="section-title">Daily Revenue &amp; Events Graph</div>
+            <div class="gfx-sec-head">
+              <span class="gfx-mini-ico grad-events">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </span>
+              <span>Daily Revenue &amp; Events Graph</span>
+            </div>
             <div id="dailyChartContainer"></div>
           </div>
           <div class="card">
-            <div class="section-title">Monthly Revenue &amp; Events Graph</div>
+            <div class="gfx-sec-head">
+              <span class="gfx-mini-ico grad-wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span>Monthly Revenue &amp; Events Graph</span>
+            </div>
             <div id="monthlyChartContainer"></div>
           </div>
         </div>
 
         <!-- Admin Tab 4: Help Desk, Payment Details & Backup -->
         <div id="adminTabSettings" class="hidden">
+          <div class="gfx-banner">
+            <div class="gfx-banner-icon grad-venues">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="gfx-banner-title">Admin Security &amp; Store Config</div>
+              <div class="gfx-banner-sub">Update admin login, help desk contacts, UPI/bank info, and JSON backup.</div>
+            </div>
+          </div>
           <div class="card">
-            <div class="section-title">Admin Username &amp; Password</div>
+            <div class="gfx-sec-head">
+              <span class="gfx-mini-ico grad-ideas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <span>Admin Username &amp; Password</span>
+            </div>
             <div id="adminCredMsg" class="alert-success hidden"></div>
             <label for="cfgAdminUser">Admin Username</label>
             <input id="cfgAdminUser" type="text" placeholder="admin" />
@@ -3006,6 +3310,12 @@
         document.getElementById('submitPayBalanceBtn').addEventListener('click', submitBalancePayment);
 
         document.addEventListener('click', function (e) {
+          var adminJumpBtn = e.target.closest('[data-admin-jump]');
+          if (adminJumpBtn) {
+            switchAdminTab(adminJumpBtn.getAttribute('data-admin-jump'));
+            return;
+          }
+
           var dashBtn = e.target.closest('[data-dash-action]');
           if (dashBtn) {
             var act = dashBtn.getAttribute('data-dash-action');
