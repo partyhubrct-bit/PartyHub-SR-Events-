@@ -684,6 +684,195 @@
       text-decoration: underline;
     }
 
+    /* Graphical Gradient Icon Launcher (Dashboard Style) */
+    .dash-welcome {
+      padding: 4px 2px 10px;
+    }
+
+    .dash-welcome-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .dash-welcome-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 1px;
+    }
+
+    .dash-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .dash-search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .dash-search-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      font-size: 0.86rem;
+      margin-bottom: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.07);
+    }
+
+    .icon-launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 12px;
+      justify-items: center;
+      padding: 4px 8px 6px;
+    }
+
+    .icon-tile {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 2px;
+      width: 100%;
+      max-width: 132px;
+      transition: transform 0.14s ease;
+    }
+
+    .icon-tile:active {
+      transform: scale(0.95);
+    }
+
+    .icon-tile.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .icon-squircle {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .icon-squircle svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .grad-events {
+      background: linear-gradient(135deg, #22d3ee 0%, #2563eb 100%);
+    }
+
+    .grad-offers {
+      background: linear-gradient(135deg, #fb7185 0%, #9333ea 100%);
+    }
+
+    .grad-venues {
+      background: linear-gradient(135deg, #facc15 0%, #f97316 55%, #f43f5e 100%);
+    }
+
+    .grad-wishlist {
+      background: linear-gradient(135deg, #34d399 0%, #0d9488 55%, #0369a1 100%);
+    }
+
+    .grad-ideas {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #4f46e5 100%);
+    }
+
+    .icon-alert-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.4);
+    }
+
+    .icon-tile-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .dash-action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 4px 0 10px;
+    }
+
+    .recent-act-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e0f2fe;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.06);
+      cursor: pointer;
+    }
+
+    .recent-act-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #9a3412;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wish-btn {
+      position: absolute;
+      bottom: 9px;
+      left: 9px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: none;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .wish-btn.saved {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -762,9 +951,104 @@
 
         <!-- Customer Tab 1: Explore & Book -->
         <div id="custScreenExplore">
-          <div class="card">
+          <div class="dash-welcome">
+            <div class="dash-welcome-title">Welcome, <span id="activeCustomerLabel"></span>!</div>
+            <div class="dash-welcome-sub">What's the next big party?</div>
+          </div>
+
+          <div class="dash-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input id="dashSearchInput" class="dash-search-input" type="search" placeholder="Search themes, balloons, cold pyro, stalls..." />
+          </div>
+
+          <div class="icon-launcher-grid">
+            <button type="button" class="icon-tile" data-dash-action="events">
+              <span class="icon-squircle grad-events">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="8" y="12" width="32" height="28" rx="6" stroke="#fff" stroke-width="3.2"/>
+                  <line x1="8" y1="20" x2="40" y2="20" stroke="#fff" stroke-width="3"/>
+                  <line x1="17" y1="8" x2="17" y2="15" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                  <line x1="31" y1="8" x2="31" y2="15" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="16" cy="26" r="2" fill="#fff"/>
+                  <circle cx="24" cy="26" r="2" fill="#fff"/>
+                  <circle cx="32" cy="26" r="2" fill="#fff"/>
+                  <circle cx="16" cy="33" r="2" fill="#fff"/>
+                  <circle cx="24" cy="33" r="2" fill="#fff"/>
+                  <circle cx="32" cy="33" r="2" fill="#fff"/>
+                </svg>
+                <span id="tileEventsAlert" class="icon-alert-dot hidden">!</span>
+              </span>
+              <span class="icon-tile-label">My Events</span>
+            </button>
+
+            <button type="button" class="icon-tile" data-dash-action="offers">
+              <span class="icon-squircle grad-offers">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="11" y="22" width="26" height="18" rx="3.5" fill="#fff"/>
+                  <rect x="9" y="16" width="30" height="6" rx="2.5" fill="#fff"/>
+                  <path d="M24 16C20 16 17 13.5 17 11C17 9 18.8 8 20.6 8C22.6 8 24 10.5 24 16Z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M24 16C28 16 31 13.5 31 11C31 9 29.2 8 27.4 8C25.4 8 24 10.5 24 16Z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+                  <text x="24" y="36" text-anchor="middle" fill="#9333ea" font-size="14" font-weight="900" font-family="system-ui, sans-serif">&#8377;</text>
+                </svg>
+              </span>
+              <span class="icon-tile-label">Special Offers</span>
+            </button>
+
+            <button type="button" class="icon-tile" data-dash-action="venues">
+              <span class="icon-squircle grad-venues">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 37C24 37 14 28.5 14 21C14 15.5 18.5 11 24 11C29.5 11 34 15.5 34 21C34 28.5 24 37 24 37Z" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+                  <circle cx="24" cy="21" r="3.6" fill="#fff"/>
+                  <path d="M11 34L7 40H41L37 34" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25 11L30 4L33 12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="icon-tile-label">Party Venues</span>
+            </button>
+
+            <button type="button" class="icon-tile" data-dash-action="wishlist">
+              <span class="icon-squircle grad-wishlist">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 37.5L11.5 25.5C7.8 21.8 8 15.6 12 12.4C15.5 9.6 20.5 10.6 24 14.5C27.5 10.6 32.5 9.6 36 12.4C40 15.6 40.2 21.8 36.5 25.5L24 37.5Z" fill="#fff"/>
+                  <polygon points="34,25 36.2,29.5 41.2,30.2 37.6,33.7 38.4,38.6 34,36.2 29.6,38.6 30.4,33.7 26.8,30.2 31.8,29.5" fill="#fff" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+                <span id="tileWishCount" class="icon-alert-dot hidden" style="background:#0f766e;">0</span>
+              </span>
+              <span class="icon-tile-label">Wishlist</span>
+            </button>
+
+            <button type="button" class="icon-tile span-2" data-dash-action="ideas">
+              <span class="icon-squircle grad-ideas">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M9 21C9 15.5 14.2 11 20.5 11C26.8 11 32 15.5 32 21C32 26.5 26.8 31 20.5 31C18.8 31 17.2 30.7 15.7 30.1L10 33L11.6 27.6C9.9 25.8 9 23.5 9 21Z" fill="#fff"/>
+                  <path d="M33 21.5C36.6 22.8 39 25.8 39 29.2C39 31.2 38.2 33 36.8 34.4L38 38.5L33.6 36.3C32.4 36.7 31 37 29.5 37C25.5 37 22 35.1 20.5 32.4" fill="#fff" opacity="0.92"/>
+                  <path d="M17.5 24.5V19.5H19.5V24.5H17.5ZM20.5 24.5V19.5L22.2 16.5C23 16.5 23.4 17.2 23.2 18.2L22.8 19.5H25C25.8 19.5 26.2 20.2 26 21L25.4 23.6C25.2 24.2 24.7 24.5 24 24.5H20.5Z" fill="#8b5cf6"/>
+                  <path d="M35 8L36 11L39 12L36 13L35 16L34 13L31 12L34 11L35 8Z" fill="#fff"/>
+                </svg>
+              </span>
+              <span class="icon-tile-label">Reviews &amp; Ideas</span>
+            </button>
+          </div>
+
+          <div class="dash-action-row">
+            <button type="button" id="createEventQuickBtn" class="btn btn-outline btn-xs">+ Create Event</button>
+          </div>
+
+          <div id="recentActivityCard" class="recent-act-card">
+            <div class="recent-act-avatar">SR</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.82rem; font-weight:800; color:var(--text);">Recent Activity</div>
+              <div id="recentActivityText" style="font-size:0.73rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tap to view bookings &amp; slot updates</div>
+            </div>
+            <span style="color:var(--muted); font-weight:800;">&#8942;</span>
+          </div>
+
+          <div class="card" id="eventSetupCard">
             <div class="section-title">
-              <span>Hi, <span id="activeCustomerLabel"></span></span>
+              <span>Event Date, Venue &amp; Filters</span>
               <span class="badge">AP Only</span>
             </div>
 
@@ -1166,6 +1450,28 @@
         <div id="helpDeskContent" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
+
+    <!-- REVIEWS & IDEAS BOTTOM SHEET MODAL -->
+    <div id="ideasModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Reviews &amp; Party Ideas</strong>
+          <button type="button" id="closeIdeasModalBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <div class="split-box">
+          <strong>Trending in Rayachoti &amp; Madanapalle</strong><br />
+          &bull; Pastel 2D/3D birthday ring + warm LED lights (₹5,500)<br />
+          &bull; Cold pyro + low fog + helium blast entry (₹9,500)<br />
+          &bull; Marigold &amp; jasmine cradle arch for home functions (₹7,000)
+        </div>
+        <div class="split-box">
+          <strong>Recent Customer Notes</strong><br />
+          &bull; <em>Rayachoti:</em> On-time setup before guests arrived; neat cable work.<br />
+          &bull; <em>Madanapalle:</em> Balloon colors matched cake theme; quick dismantling.
+        </div>
+        <button type="button" id="ideasBrowseBtn" class="btn btn-primary" style="width:100%;">Browse Decoration Packages</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1434,7 +1740,8 @@
             maxPrice: document.getElementById('filterMaxPrice').value,
             category: state.selectedCategory,
             bookingDate: document.getElementById('bookingDate').value,
-            venueAddress: document.getElementById('bookingVenueAddress').value
+            venueAddress: document.getElementById('bookingVenueAddress').value,
+            wishlistIds: state.wishlistIds
           }));
         } catch (e) {}
       }
@@ -1528,6 +1835,9 @@
         customer: { name: '', phone: '' },
         selectedCategory: 'All',
         selectedSlot: '',
+        searchQuery: '',
+        wishlistOnly: false,
+        wishlistIds: [],
         cart: [],
         settings: loaded.settings,
         adminAuth: loaded.adminAuth || { username: 'admin', password: '2026' },
@@ -1585,6 +1895,7 @@
         if (f.maxPrice !== undefined) document.getElementById('filterMaxPrice').value = f.maxPrice;
         if (f.bookingDate) document.getElementById('bookingDate').value = f.bookingDate;
         if (f.venueAddress) document.getElementById('bookingVenueAddress').value = f.venueAddress;
+        if (Array.isArray(f.wishlistIds)) state.wishlistIds = f.wishlistIds;
         if (f.category) {
           state.selectedCategory = f.category;
           var chips = document.querySelectorAll('#categoryButtons .chip');
@@ -1719,16 +2030,28 @@
         var rawBudget = document.getElementById('filterMaxPrice').value.trim();
         var maxPrice = rawBudget !== '' && Number(rawBudget) > 0 ? Number(rawBudget) : Infinity;
 
-        var hasActiveFilter = (occ !== 'All') || (maxPrice !== Infinity) || (state.selectedCategory !== 'All');
+        var q = String(state.searchQuery || '').trim().toLowerCase();
+        var wishCountEl = document.getElementById('tileWishCount');
+        if (wishCountEl) {
+          wishCountEl.textContent = String(state.wishlistIds.length);
+          wishCountEl.classList.toggle('hidden', state.wishlistIds.length === 0);
+        }
+
+        var hasActiveFilter = (occ !== 'All') || (maxPrice !== Infinity) || (state.selectedCategory !== 'All') || !!q || state.wishlistOnly;
         document.getElementById('filterResetRow').classList.toggle('hidden', !hasActiveFilter);
 
         var filtered = state.services.filter(function (s) {
           var sCat = String(s.category || '').trim();
           var sOcc = String(s.occasion || 'All').trim();
           var sPrice = Number(s.price) || 0;
+          if (state.wishlistOnly && state.wishlistIds.indexOf(s.id) === -1) return false;
           if (state.selectedCategory !== 'All' && sCat !== state.selectedCategory) return false;
           if (occ !== 'All' && sOcc !== 'All' && sOcc !== occ) return false;
           if (sPrice > maxPrice) return false;
+          if (q) {
+            var hay = (String(s.title || '') + ' ' + sCat + ' ' + sOcc + ' ' + String(s.details || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
           return true;
         });
 
@@ -1752,6 +2075,7 @@
                 '<img src="' + srv.photo + '" alt="' + escapeHtml(srv.title) + '" />' +
                 '<span class="srv-tag">' + escapeHtml(srv.category) + '</span>' +
                 '<span class="srv-occ-tag">' + escapeHtml(srv.occasion || 'All') + '</span>' +
+                '<button type="button" class="wish-btn' + (state.wishlistIds.indexOf(srv.id) !== -1 ? ' saved' : '') + '" data-toggle-wish="' + srv.id + '">' + (state.wishlistIds.indexOf(srv.id) !== -1 ? '♥ Saved' : '♡ Save') + '</button>' +
                 '<span class="srv-zoom">🔍 Full Photo</span>' +
               '</div>' +
               '<div class="srv-content">' +
@@ -1892,15 +2216,28 @@
           return acc + Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));
         }, 0);
 
+        var tileAlert = document.getElementById('tileEventsAlert');
+        var recentTxt = document.getElementById('recentActivityText');
         if (totalDueAll > 0) {
           dueBadge.classList.remove('hidden');
+          if (tileAlert) tileAlert.classList.remove('hidden');
           reminderBanner.classList.remove('hidden');
           reminderBanner.innerHTML =
             '⏰ <strong>Balance Payment Reminder:</strong> You have <strong>₹' + totalDueAll.toLocaleString('en-IN') +
             '</strong> remaining balance across your booked event(s). <button type="button" class="btn btn-primary btn-xs" style="margin-left:6px;" onclick="document.querySelector(\'[data-cust-tab=bookings]\').click()">Pay Balance Now</button>';
         } else {
           dueBadge.classList.add('hidden');
+          if (tileAlert) tileAlert.classList.add('hidden');
           reminderBanner.classList.add('hidden');
+        }
+        if (recentTxt) {
+          if (mine.length) {
+            var latest = mine[0];
+            var latestBal = Math.max(0, Number(latest.totalPrice) - Number(latest.paidAmount || 0));
+            recentTxt.textContent = latest.date + ' • ' + latest.city + ' • Balance ₹' + latestBal.toLocaleString('en-IN');
+          } else {
+            recentTxt.textContent = document.getElementById('filterCity').value + ' • Pick a package or tap + Create Event';
+          }
         }
 
         if (!mine.length) {
@@ -2469,9 +2806,45 @@
         });
         document.getElementById('bookingVenueAddress').addEventListener('input', saveFilters);
 
+        document.getElementById('dashSearchInput').addEventListener('input', function () {
+          state.searchQuery = this.value;
+          renderCustomerPackages();
+        });
+
+        document.getElementById('createEventQuickBtn').addEventListener('click', function () {
+          var el = document.getElementById('eventSetupCard');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('recentActivityCard').addEventListener('click', function () {
+          switchCustomerTab('bookings');
+        });
+
+        document.getElementById('closeIdeasModalBtn').addEventListener('click', function () {
+          document.getElementById('ideasModal').classList.remove('open');
+        });
+        document.getElementById('ideasModal').addEventListener('click', function (e) {
+          if (e.target.id === 'ideasModal') document.getElementById('ideasModal').classList.remove('open');
+        });
+        document.getElementById('ideasBrowseBtn').addEventListener('click', function () {
+          document.getElementById('ideasModal').classList.remove('open');
+          state.selectedCategory = 'Decorations';
+          state.wishlistOnly = false;
+          var chips = document.querySelectorAll('#categoryButtons .chip');
+          for (var i = 0; i < chips.length; i++) {
+            chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === 'Decorations');
+          }
+          renderCustomerPackages();
+          var grid = document.getElementById('customerPackagesGrid');
+          if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
         document.getElementById('resetFiltersBtn').addEventListener('click', function () {
           document.getElementById('filterOccasion').value = 'All';
           document.getElementById('filterMaxPrice').value = '';
+          document.getElementById('dashSearchInput').value = '';
+          state.searchQuery = '';
+          state.wishlistOnly = false;
           state.selectedCategory = 'All';
           var chips = document.querySelectorAll('#categoryButtons .chip');
           for (var i = 0; i < chips.length; i++) {
@@ -2605,8 +2978,7 @@
             '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary">Call Help Desk: ' + escapeHtml(state.settings.phone) + '</a>' +
             '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Support</a>' +
             '<a href="mailto:' + escapeHtml(state.settings.email) + '" class="btn btn-outline">Email: ' + escapeHtml(state.settings.email) + '</a>' +
-            '<a href="/privacy-policy.html" class="btn btn-outline">Privacy Policy</a>' +
-            '<a href="/delete-account.html" class="btn btn-outline">Delete Account &amp; Data</a>' +
+
             '<div class="alert-info" style="margin-bottom:0;"><strong>Official Payment:</strong> UPI ' + escapeHtml(state.settings.upi) + '<br />' + escapeHtml(state.settings.bank) + '</div>';
           document.getElementById('helpModal').classList.add('open');
         });
@@ -2634,6 +3006,48 @@
         document.getElementById('submitPayBalanceBtn').addEventListener('click', submitBalancePayment);
 
         document.addEventListener('click', function (e) {
+          var dashBtn = e.target.closest('[data-dash-action]');
+          if (dashBtn) {
+            var act = dashBtn.getAttribute('data-dash-action');
+            if (act === 'events') {
+              switchCustomerTab('bookings');
+            } else if (act === 'offers') {
+              state.wishlistOnly = false;
+              state.selectedCategory = 'All';
+              document.getElementById('filterOccasion').value = 'All';
+              document.getElementById('filterMaxPrice').value = '6500';
+              var chips = document.querySelectorAll('#categoryButtons .chip');
+              for (var i = 0; i < chips.length; i++) {
+                chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === 'All');
+              }
+              saveFilters();
+              renderCustomerPackages();
+              document.getElementById('customerPackagesGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (act === 'venues') {
+              document.getElementById('eventSetupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              document.getElementById('filterCity').focus();
+            } else if (act === 'wishlist') {
+              state.wishlistOnly = !state.wishlistOnly;
+              renderCustomerPackages();
+              document.getElementById('customerPackagesGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (act === 'ideas') {
+              document.getElementById('ideasModal').classList.add('open');
+            }
+            return;
+          }
+
+          var wishBtn = e.target.closest('[data-toggle-wish]');
+          if (wishBtn) {
+            e.stopPropagation();
+            var wid = wishBtn.getAttribute('data-toggle-wish');
+            var wIdx = state.wishlistIds.indexOf(wid);
+            if (wIdx === -1) state.wishlistIds.push(wid);
+            else state.wishlistIds.splice(wIdx, 1);
+            saveFilters();
+            renderCustomerPackages();
+            return;
+          }
+
           var addBtn = e.target.closest('[data-add-cart]');
           if (addBtn) {
             var srv = state.services.find(function (s) { return s.id === addBtn.getAttribute('data-add-cart'); });
