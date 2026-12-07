@@ -3,9 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0284c7" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json" />
   <title>PartyHub - SR Events | Rayachoti &amp; Madanapalle</title>
   <style>
     :root {
@@ -531,6 +528,33 @@
       border-bottom: none;
     }
 
+    .pay-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    .pay-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      background: #fff;
+    }
+
+    .pay-table th, .pay-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .pay-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     /* Admin Compact Cards & Charts */
     .kpi-row {
       display: grid;
@@ -644,148 +668,20 @@
       margin: 8px 0;
     }
 
-
-    /* Floating AI Assistant Button & Drawer */
-    .ai-fab {
-      position: fixed;
-      bottom: 68px;
-      right: max(14px, calc(50% - 226px));
-      background: linear-gradient(135deg, #0ea5e9, #0369a1);
-      color: #fff;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
-      cursor: pointer;
-      z-index: 45;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ai-fab:active {
-      transform: scale(0.96);
-    }
-
-    .ai-chat-feed {
+    .legal-links {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 46vh;
-      overflow-y: auto;
-      padding: 8px;
-      background: #f1f7fe;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
     }
 
-    .ai-msg {
-      padding: 8px 11px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      max-width: 88%;
-      white-space: pre-line;
-    }
-
-    .ai-msg.bot {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid #dbeafe;
-      align-self: flex-start;
-    }
-
-    .ai-msg.user {
-      background: var(--primary);
-      color: #fff;
-      align-self: flex-end;
-    }
-
-    .ai-quick-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .ai-quick-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .ai-qchip {
-      flex-shrink: 0;
-      background: var(--primary-soft);
+    .legal-links a {
       color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-
-    /* GitHub-Style Clean App Footer */
-    .app-footer {
-      margin-top: 16px;
-      padding: 16px 12px 10px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 14px;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    .footer-link {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: none;
-      cursor: pointer;
-      transition: color 0.15s ease;
-    }
-
-    .footer-link:hover, .footer-link:active {
-      color: var(--primary-dark);
       text-decoration: underline;
-    }
-
-    .footer-copy {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 0.73rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .footer-logo-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
     }
 
     .hidden {
@@ -801,11 +697,10 @@
         <div class="brand-avatar">🎉</div>
         <div>
           <div class="brand-name">PartyHub - SR Events</div>
-          <div class="brand-loc">Andhra Pradesh &bull; Annamayya &amp; Kadapa <span id="cloudSyncBadge" style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:99px;font-size:0.62rem;margin-left:4px;">Local Mode</span></div>
+          <div class="brand-loc">Andhra Pradesh &bull; Annamayya &amp; Kadapa</div>
         </div>
       </div>
       <div class="header-btns">
-        <button type="button" id="aboutCompanyBtn" class="h-btn">About</button>
         <button type="button" id="helpDeskBtn" class="h-btn">Help</button>
         <button type="button" id="adminLoginBtn" class="h-btn">Admin</button>
         <button type="button" id="logoutBtn" class="h-btn hidden">Logout</button>
@@ -840,28 +735,22 @@
           <button type="button" id="sendOtpBtn" class="btn btn-primary" style="width:100%;">Send OTP</button>
           <button type="button" id="verifyOtpBtn" class="btn btn-primary hidden" style="width:100%;">Verify OTP &amp; Unlock App</button>
 
+          <button type="button" id="reviewerDemoBtn" class="btn btn-outline btn-xs" style="width:100%; margin-top:8px;">
+            Google Play Reviewer Demo Fill (9999999999 / OTP 1234)
+          </button>
+
           <div class="alert-danger">
             <strong>Payment Caution:</strong> Verify slot availability with Help Desk (9398934021) before transferring any advance. Pay only to official PartyHub - SR Events accounts shown inside the app.
           </div>
         </div>
 
-        <div class="card" style="font-size:0.79rem; line-height:1.55; color:var(--text);">
-          <div class="section-title" style="margin-bottom:6px;">
-            <span>About PartyHub - SR Events</span>
-            <span class="badge">7+ Years Exp.</span>
-          </div>
-          <p style="color:var(--muted); margin-bottom:8px;">
-            <strong>PartyHub - SR Events</strong> (Proprietor: <strong>Shaik Soniya</strong>, GST Registered) is a premier event management and decoration company in Andhra Pradesh specializing in 2D/3D custom themes, birthday &amp; anniversary balloon styling, floral stages, grand entries (cold pyro, low fog, helium blast), food stalls, photography, makeup &amp; rentals across <strong>Annamayya &amp; Kadapa Districts</strong>.
-          </p>
-          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:9px; margin-bottom:8px;">
-            <div>📍 <strong>Rayachoti Branch:</strong> PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269</div>
-            <div style="margin-top:4px;">📍 <strong>Madanapalle Branch:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325</div>
-            <div style="margin-top:4px;">📞 <strong>Contact:</strong> +91 9398934021 &bull; partyhubsrevents@gmail.com</div>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.75rem;">
-            <a href="privacy-policy.html" target="_blank" style="color:var(--primary-dark); font-weight:700;">Privacy Policy</a>
-            <span>&bull;</span>
-            <a href="delete-account.html" target="_blank" style="color:var(--danger); font-weight:700;">Delete Account &amp; Data</a>
+        <div class="card" style="font-size:0.78rem; line-height:1.5; color:var(--muted);">
+          <div class="section-title" style="margin-bottom:4px;">Our Branches (Andhra Pradesh)</div>
+          <div>&bull; <strong>Rayachoti:</strong> PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269</div>
+          <div style="margin-top:4px;">&bull; <strong>Madanapalle:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325</div>
+          <div class="legal-links">
+            <a href="/privacy-policy.html">Privacy Policy</a>
+            <a href="/delete-account.html">Delete Account &amp; Data</a>
           </div>
         </div>
       </section>
@@ -989,9 +878,6 @@
                 2. PartyHub - SR Events delivers all listed inclusions on your chosen date &amp; exact time.
               </div>
 
-              <label for="customerEventNotes">Custom Event Notes / Add-On Requests (Optional)</label>
-              <textarea id="customerEventNotes" rows="2" placeholder="e.g., Backdrop color preference, stage size, or special entry note..."></textarea>
-
               <label for="customerESign">Customer E-Signature (Full Name)</label>
               <input id="customerESign" type="text" placeholder="Type full name to sign E-Agreement" />
 
@@ -1006,27 +892,6 @@
             <div class="section-title">My Bookings, Balance Payment &amp; Reminders</div>
             <div id="customerMyBookings" style="font-size:0.82rem; color:var(--muted);">No confirmed bookings yet.</div>
           </div>
-
-          <div class="card" style="font-size:0.78rem; line-height:1.5;">
-            <div class="section-title">About Company &amp; Branches</div>
-            <div><strong>PartyHub - SR Events</strong> &bull; Proprietor: Shaik Soniya</div>
-            <div style="color:var(--muted); margin-top:3px;">
-              &bull; <strong>Rayachoti:</strong> Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269<br />
-              &bull; <strong>Madanapalle:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325<br />
-              &bull; <strong>Help Desk:</strong> +91 9398934021 | partyhubsrevents@gmail.com
-            </div>
-          </div>
-
-          <div class="card" style="border-color:#fecaca; background:#fffafa;">
-            <div class="section-title" style="color:var(--danger);">Account &amp; Data Privacy Control</div>
-            <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
-              You can permanently delete your customer profile and saved account data anytime in compliance with Google Play Data Safety rules.
-            </p>
-            <div class="row-2">
-              <button type="button" id="deleteMyAccountBtn" class="btn btn-danger btn-xs">🗑️ Delete My Account</button>
-              <a href="delete-account.html" target="_blank" class="btn btn-outline btn-xs">Web Deletion Page</a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1034,10 +899,12 @@
       <section id="adminLoginCard" class="hidden">
         <div class="card">
           <div class="section-title">Admin Control Login</div>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Default Passcode: <strong>2026</strong></p>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Default Username: <strong>admin</strong> &bull; Password: <strong>2026</strong></p>
           <div id="adminLoginMsg" class="alert-warn hidden"></div>
-          <label for="adminPin">Admin Passcode</label>
-          <input id="adminPin" type="password" placeholder="Enter 2026" />
+          <label for="adminUser">Admin Username</label>
+          <input id="adminUser" type="text" placeholder="Enter admin username" autocomplete="username" />
+          <label for="adminPin">Admin Password</label>
+          <input id="adminPin" type="password" placeholder="Enter admin password" autocomplete="current-password" />
           <div class="row-2">
             <button type="button" id="doAdminLoginBtn" class="btn btn-primary">Login</button>
             <button type="button" id="backToCustBtn" class="btn btn-outline">Cancel</button>
@@ -1150,6 +1017,32 @@
         <!-- Admin Tab 4: Help Desk, Payment Details & Backup -->
         <div id="adminTabSettings" class="hidden">
           <div class="card">
+            <div class="section-title">Admin Username &amp; Password</div>
+            <div id="adminCredMsg" class="alert-success hidden"></div>
+            <label for="cfgAdminUser">Admin Username</label>
+            <input id="cfgAdminUser" type="text" placeholder="admin" />
+
+            <label for="cfgAdminCurrentPass">Current Password</label>
+            <input id="cfgAdminCurrentPass" type="password" placeholder="Enter current password" />
+
+            <div class="row-2">
+              <div>
+                <label for="cfgAdminNewPass">New Password</label>
+                <input id="cfgAdminNewPass" type="password" placeholder="Min 4 characters" />
+              </div>
+              <div>
+                <label for="cfgAdminConfirmPass">Confirm Password</label>
+                <input id="cfgAdminConfirmPass" type="password" placeholder="Repeat password" />
+              </div>
+            </div>
+
+            <button type="button" id="saveAdminCredBtn" class="btn btn-primary" style="width:100%;">Update Admin Login</button>
+            <div class="alert-warn" style="margin-top:8px; margin-bottom:0; font-size:0.73rem;">
+              Stored in this browser/device only. Move admin sign-in to server auth before sharing this file publicly.
+            </div>
+          </div>
+
+          <div class="card">
             <div class="section-title">Help Desk &amp; Payment Settings</div>
             <label for="cfgPhone">Help Desk Phone</label>
             <input id="cfgPhone" type="text" />
@@ -1166,16 +1059,7 @@
             <label for="cfgBank">Bank &amp; Branch Payment Info</label>
             <input id="cfgBank" type="text" />
 
-            <label for="cfgFirebaseUrl">Firebase Realtime Database URL (Live Multi-Phone Sync)</label>
-            <input id="cfgFirebaseUrl" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-
-            <label for="cfgGeminiKey">Optional Gemini AI API Key (Google AI Studio)</label>
-            <input id="cfgGeminiKey" type="password" placeholder="Leave blank to use Built-In Smart AI Assistant" />
-            <div style="font-size:0.72rem; color:var(--muted); margin:-5px 0 9px; line-height:1.4;">
-              Paste your free Firebase Realtime Database URL so customer bookings on any phone sync live to your Admin phone.
-            </div>
-
-            <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;">Save Settings &amp; Sync Cloud</button>
+            <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;">Save Settings</button>
           </div>
 
           <div class="card">
@@ -1190,25 +1074,6 @@
           </div>
         </div>
       </section>
-
-      <!-- GITHUB-STYLE APP FOOTER (TERMS, PRIVACY, SECURITY, STATUS, COMMUNITY, DOCS, CONTACT, COOKIES, DO NOT SHARE MY PERSONAL DATA & COPYRIGHT) -->
-      <footer class="app-footer">
-        <div class="footer-links">
-          <button type="button" class="footer-link" data-legal="terms">Terms</button>
-          <button type="button" class="footer-link" data-legal="privacy">Privacy</button>
-          <button type="button" class="footer-link" data-legal="security">Security</button>
-          <button type="button" class="footer-link" data-legal="status">Status</button>
-          <button type="button" class="footer-link" data-legal="community">Community</button>
-          <button type="button" class="footer-link" data-legal="docs">Docs</button>
-          <button type="button" class="footer-link" data-legal="contact">Contact</button>
-          <button type="button" class="footer-link" data-legal="cookies">Manage cookies</button>
-          <button type="button" class="footer-link" data-legal="donotshare">Do not share my personal data</button>
-        </div>
-        <div class="footer-copy">
-          <span class="footer-logo-badge">SR</span>
-          <span>&copy; 2026 PartyHub - SR Events, Inc.</span>
-        </div>
-      </footer>
     </main>
 
     <!-- STICKY BOTTOM NAVIGATION BAR (CUSTOMER) -->
@@ -1301,94 +1166,6 @@
         <div id="helpDeskContent" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
-
-    <!-- FLOATING AI EVENT ASSISTANT BUTTON -->
-    <button type="button" id="aiBotFab" class="ai-fab" title="Ask PartyHub AI Assistant">🤖 Ask AI</button>
-
-    <!-- AI EVENT ASSISTANT BOTTOM SHEET MODAL -->
-    <div id="aiBotModal" class="sheet-backdrop">
-      <div class="sheet-box" id="aiBotModalBox">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div>
-            <strong style="font-size:0.96rem;">🤖 PartyHub AI Event Assistant</strong>
-            <div style="font-size:0.7rem; color:var(--muted);">Ask about packages, prices, slots, branches &amp; payments</div>
-          </div>
-          <button type="button" id="closeAiBotBtn" class="btn btn-outline btn-xs">✕ Close</button>
-        </div>
-
-        <div class="ai-quick-row" id="aiQuickPrompts">
-          <button type="button" class="ai-qchip" data-ai-q="Show all birthday & theme packages with prices">🎈 Birthday Packages</button>
-          <button type="button" class="ai-qchip" data-ai-q="What is your 20% 70% 10% payment plan?">💳 Payment Plan</button>
-          <button type="button" class="ai-qchip" data-ai-q="Where are your branches and service areas?">📍 Branches &amp; Cities</button>
-          <button type="button" class="ai-qchip" data-ai-q="Show grand entry & special effects details">🎆 Grand Entries</button>
-        </div>
-
-        <div id="aiChatFeed" class="ai-chat-feed">
-          <div class="ai-msg bot">Namaste! 👋 Welcome to <strong>PartyHub - SR Events</strong>.
-
-Ask me anything about our decoration packages, exact inclusions, prices, morning/afternoon slots, or Rayachoti &amp; Madanapalle branches!</div>
-        </div>
-
-        <div style="display:flex; gap:6px; align-items:center;">
-          <input id="aiChatInput" type="text" placeholder="Type your question (e.g. Budget 6000 birthday decor)..." style="margin-bottom:0; flex:1;" />
-          <button type="button" id="aiChatSendBtn" class="btn btn-primary" style="padding:9px 14px;">Send</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ABOUT COMPANY BOTTOM SHEET MODAL -->
-    <div id="aboutModal" class="sheet-backdrop">
-      <div class="sheet-box" id="aboutModalBox">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:0.98rem; color:var(--primary-dark);">About PartyHub - SR Events</strong>
-          <button type="button" id="closeAboutModalBtn" class="btn btn-outline btn-xs">✕ Close</button>
-        </div>
-        <div style="font-size:0.8rem; line-height:1.55; color:var(--text);">
-          <p style="margin-bottom:8px;">
-            <strong>PartyHub - SR Events</strong> is a trusted event planning, custom theme styling, and party rental brand with <strong>7+ years of hands-on experience</strong> across Andhra Pradesh.
-          </p>
-          <div class="split-box">
-            <div><strong>Registered Business:</strong> PartyHub - SR Events (GST Registered)</div>
-            <div><strong>Proprietor:</strong> Shaik Soniya</div>
-            <div><strong>Service Districts:</strong> Annamayya District &amp; YSR Kadapa District, Andhra Pradesh</div>
-            <div><strong>Rayachoti Branch:</strong> Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269</div>
-            <div><strong>Madanapalle Branch:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325</div>
-            <div><strong>Phone / WhatsApp:</strong> +91 9398934021</div>
-            <div><strong>Email:</strong> partyhubsrevents@gmail.com</div>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:8px;">
-            <a href="privacy-policy.html" target="_blank" class="btn btn-outline btn-xs" style="flex:1;">Privacy Policy</a>
-            <a href="delete-account.html" target="_blank" class="btn btn-outline btn-xs" style="flex:1;">Delete Account URL</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LEGAL & INFO BOTTOM SHEET MODAL (TERMS, SECURITY, STATUS, COMMUNITY, DOCS, COOKIES) -->
-    <div id="legalModal" class="sheet-backdrop">
-      <div class="sheet-box" id="legalModalBox">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong id="legalModalTitle" style="font-size:0.98rem; color:var(--primary-dark);"></strong>
-          <button type="button" id="closeLegalModalBtn" class="btn btn-outline btn-xs">✕ Close</button>
-        </div>
-        <div id="legalModalBody" style="font-size:0.8rem; line-height:1.55; color:var(--text);"></div>
-      </div>
-    </div>
-
-    <!-- BOOKING RECEIPT / SUMMARY BOTTOM SHEET MODAL -->
-    <div id="receiptModal" class="sheet-backdrop">
-      <div class="sheet-box" id="receiptModalBox">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:0.98rem; color:var(--primary-dark);">Event Booking Receipt</strong>
-          <button type="button" id="closeReceiptModalBtn" class="btn btn-outline btn-xs">✕ Close</button>
-        </div>
-        <div id="receiptBody" class="split-box" style="background:#fff; font-size:0.78rem; line-height:1.5;"></div>
-        <div class="row-2" style="margin-top:8px;">
-          <button type="button" id="printReceiptBtn" class="btn btn-primary btn-xs">🖨️ Print / Save PDF</button>
-          <a id="shareReceiptWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-success btn-xs">📲 Share WhatsApp</a>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -1420,6 +1197,10 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           email: 'partyhubsrevents@gmail.com',
           upi: 'partyhubsrevents@okaxis',
           bank: 'PartyHub - SR Events | Rayachoti & Madanapalle Branches | Ph: 9398934021'
+        },
+        adminAuth: {
+          username: 'admin',
+          password: '2026'
         },
         services: [
           {
@@ -1619,8 +1400,12 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
             var parsed = JSON.parse(raw);
             var srvs = Array.isArray(parsed.services) && parsed.services.length ? parsed.services : defaultData.services;
             var bks = Array.isArray(parsed.bookings) ? parsed.bookings.map(normalizeBooking) : defaultData.bookings;
+            var auth = (parsed.adminAuth && parsed.adminAuth.username && parsed.adminAuth.password)
+              ? { username: String(parsed.adminAuth.username), password: String(parsed.adminAuth.password) }
+              : { username: defaultData.adminAuth.username, password: defaultData.adminAuth.password };
             return {
               settings: parsed.settings || defaultData.settings,
+              adminAuth: auth,
               services: srvs,
               bookings: bks
             };
@@ -1629,87 +1414,15 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         return JSON.parse(JSON.stringify(defaultData));
       }
 
-      function getFirebaseBaseUrl() {
-        var url = (state.settings && state.settings.firebaseUrl) ? String(state.settings.firebaseUrl).trim() : '';
-        if (!url) return '';
-        return url.replace(/\/+$/, '');
-      }
-
-      function updateCloudBadge(statusText) {
-        var b = document.getElementById('cloudSyncBadge');
-        if (b) b.textContent = statusText;
-      }
-
-      function pushToCloud() {
-        var base = getFirebaseBaseUrl();
-        if (!base) {
-          updateCloudBadge('Local Mode');
-          return;
-        }
-        updateCloudBadge('Syncing...');
-        fetch(base + '/partyhub_srevents.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            settings: state.settings,
-            services: state.services,
-            bookings: state.bookings,
-            updatedAt: Date.now()
-          })
-        }).then(function (res) {
-          if (res.ok) updateCloudBadge('● Cloud Live');
-          else updateCloudBadge('Sync Error');
-        }).catch(function () {
-          updateCloudBadge('Offline');
-        });
-      }
-
-      function pullFromCloud(onComplete) {
-        var base = getFirebaseBaseUrl();
-        if (!base) {
-          updateCloudBadge('Local Mode');
-          if (onComplete) onComplete(false);
-          return;
-        }
-        updateCloudBadge('Syncing...');
-        fetch(base + '/partyhub_srevents.json')
-          .then(function (res) { return res.ok ? res.json() : null; })
-          .then(function (cloud) {
-            if (cloud && typeof cloud === 'object') {
-              if (Array.isArray(cloud.services) && cloud.services.length) state.services = cloud.services;
-              if (Array.isArray(cloud.bookings)) state.bookings = cloud.bookings.map(normalizeBooking);
-              if (cloud.settings) {
-                var keepUrl = state.settings.firebaseUrl;
-                state.settings = Object.assign({}, state.settings, cloud.settings);
-                if (!state.settings.firebaseUrl && keepUrl) state.settings.firebaseUrl = keepUrl;
-              }
-              window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                settings: state.settings,
-                services: state.services,
-                bookings: state.bookings
-              }));
-              updateCloudBadge('● Cloud Live');
-              if (onComplete) onComplete(true);
-            } else {
-              pushToCloud();
-              if (onComplete) onComplete(false);
-            }
-          })
-          .catch(function () {
-            updateCloudBadge('Offline');
-            if (onComplete) onComplete(false);
-          });
-      }
-
       function saveData() {
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
             settings: state.settings,
+            adminAuth: state.adminAuth,
             services: state.services,
             bookings: state.bookings
           }));
         } catch (e) {}
-        pushToCloud();
       }
 
       function saveFilters() {
@@ -1804,7 +1517,6 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
       }
 
       var loaded = loadData();
-      // Persist immediately so initial defaults are guaranteed in storage
       try {
         if (!window.localStorage.getItem(STORAGE_KEY)) {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
@@ -1818,6 +1530,7 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         selectedSlot: '',
         cart: [],
         settings: loaded.settings,
+        adminAuth: loaded.adminAuth || { username: 'admin', password: '2026' },
         services: loaded.services,
         bookings: loaded.bookings
       };
@@ -1909,6 +1622,12 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         scrollTopPage();
       }
 
+      function fillReviewerDemo() {
+        document.getElementById('custName').value = 'Google Play Reviewer';
+        document.getElementById('custPhone').value = '9999999999';
+        sendOtp();
+      }
+
       function sendOtp() {
         var name = document.getElementById('custName').value.trim();
         var phone = document.getElementById('custPhone').value.replace(/\D/g, '');
@@ -1964,7 +1683,7 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           note.textContent = '';
           return;
         }
-        var bookedOnDate = state.bookings.filter(function (b) { return b.date === date && b.bookingStatus !== 'Cancelled'; });
+        var bookedOnDate = state.bookings.filter(function (b) { return b.date === date; });
         var morningTaken = bookedOnDate.some(function (b) { return b.slot === 'Morning'; });
         var afternoonTaken = bookedOnDate.some(function (b) { return b.slot === 'Afternoon'; });
 
@@ -2134,7 +1853,6 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           });
         }
 
-        var eventNotes = document.getElementById('customerEventNotes').value.trim();
         state.bookings.unshift({
           id: 'b_' + Date.now(),
           date: date,
@@ -2150,14 +1868,11 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           paidAmount: initialPaid,
           paymentHistory: history,
           reminderNote: (total - initialPaid) > 0 ? 'Balance ₹' + (total - initialPaid).toLocaleString('en-IN') + ' due before event completion.' : '',
-          eventNotes: eventNotes,
-          bookingStatus: 'Confirmed',
           eSign: eSign,
           adminApproved: false
         });
         state.cart = [];
         document.getElementById('customerESign').value = '';
-        document.getElementById('customerEventNotes').value = '';
         document.getElementById('paymentRefInput').value = '';
         document.getElementById('initialPaidInput').value = '';
         saveData();
@@ -2220,9 +1935,8 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
               (balance > 0 && b.reminderNote ? '<div class="alert-warn" style="margin-top:6px; margin-bottom:6px; font-size:0.73rem;">🔔 Reminder: ' + escapeHtml(b.reminderNote) + '</div>' : '') +
               (historyHtml ? '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">' + historyHtml + '</div>' : '') +
               '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
-                (balance > 0 && b.bookingStatus !== 'Cancelled' ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay Balance (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
-                '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 Photo &amp; Details</button>' +
-                '<button type="button" class="btn btn-outline btn-xs" data-open-receipt="' + b.id + '">🧾 Receipt</button>' +
+                (balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay Balance (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
+                '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 View Event Photo &amp; Details</button>' +
               '</div>' +
             '</div>'
           );
@@ -2290,6 +2004,7 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         document.getElementById('customerView').classList.add('hidden');
         document.getElementById('customerBottomNav').classList.add('hidden');
         document.getElementById('adminLoginCard').classList.remove('hidden');
+        document.getElementById('adminUser').value = (state.adminAuth && state.adminAuth.username) ? state.adminAuth.username : 'admin';
         document.getElementById('adminPin').value = '';
       }
 
@@ -2299,9 +2014,12 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
       }
 
       function handleAdminLogin() {
+        var user = document.getElementById('adminUser').value.trim();
         var pin = document.getElementById('adminPin').value.trim();
-        if (pin !== '2026') {
-          showMsg('adminLoginMsg', 'Invalid passcode. Please enter 2026.');
+        var expectedUser = (state.adminAuth && state.adminAuth.username) ? state.adminAuth.username : 'admin';
+        var expectedPass = (state.adminAuth && state.adminAuth.password) ? state.adminAuth.password : '2026';
+        if (user.toLowerCase() !== expectedUser.toLowerCase() || pin !== expectedPass) {
+          showMsg('adminLoginMsg', 'Invalid admin username or password.');
           return;
         }
         showMsg('adminLoginMsg', '');
@@ -2496,9 +2214,30 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           var p70 = Math.round(total * 0.70);
           var p10 = total - p20 - p70;
 
-          var historyHtml = (b.paymentHistory || []).map(function (p) {
-            return '<div style="font-size:0.72rem; color:var(--success);">&bull; ₹' + Number(p.amount).toLocaleString('en-IN') + ' via ' + escapeHtml(p.method) + ' (' + escapeHtml(p.ref || '') + ') on ' + escapeHtml(p.date) + '</div>';
+          var histList = Array.isArray(b.paymentHistory) ? b.paymentHistory : [];
+          var lastPay = histList.length ? histList[histList.length - 1] : null;
+          var statusBadge = balance === 0
+            ? '<span class="badge badge-paid">Fully Paid</span>'
+            : (paid > 0 ? '<span class="badge badge-due">Partial Paid</span>' : '<span class="badge badge-due">Unpaid</span>');
+          var s1Status = paid >= p20 ? 'Paid' : (paid > 0 ? 'Partial' : 'Due');
+          var s2Status = paid >= (p20 + p70) ? 'Paid' : (paid > p20 ? 'Partial' : 'Due');
+          var s3Status = balance === 0 ? 'Paid' : (paid > (p20 + p70) ? 'Partial' : 'Due');
+
+          var historyRows = histList.map(function (p) {
+            return (
+              '<tr>' +
+                '<td>' + escapeHtml(p.date || '-') + '</td>' +
+                '<td><strong>₹' + Number(p.amount || 0).toLocaleString('en-IN') + '</strong></td>' +
+                '<td>' + escapeHtml(p.method || '-') + '</td>' +
+                '<td>' + escapeHtml(p.ref || '-') + '</td>' +
+                '<td>' + escapeHtml(p.note || '-') + '</td>' +
+              '</tr>'
+            );
           }).join('');
+
+          var historyTableHtml = historyRows
+            ? '<div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Date</th><th>Paid</th><th>Method</th><th>Ref ID</th><th>Stage</th></tr></thead><tbody>' + historyRows + '</tbody></table></div>'
+            : '<div style="font-size:0.72rem; color:var(--muted); margin-top:6px;">No payments recorded yet.</div>';
 
           var waReminderText = encodeURIComponent(
             'Hello ' + b.customerName + ', reminder from PartyHub - SR Events for your event on ' + b.date +
@@ -2516,20 +2255,41 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
               '</div>' +
               '<div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">' + b.items.map(function (i) { return escapeHtml(i.title); }).join(' + ') + '</div>' +
               '<div class="split-box" style="margin-bottom:8px;">' +
-                '<div class="split-row"><span>Total Package:</span><strong>₹' + total.toLocaleString('en-IN') + '</strong></div>' +
-                '<div class="split-row"><span>Total Paid:</span><strong style="color:var(--success);">₹' + paid.toLocaleString('en-IN') + '</strong></div>' +
-                '<div class="split-row"><span>Remaining Balance:</span><strong style="color:var(--danger);">₹' + balance.toLocaleString('en-IN') + '</strong></div>' +
-                '<div style="font-size:0.7rem; color:var(--muted); margin-top:3px;">Installments (20/70/10): ₹' + p20 + ' / ₹' + p70 + ' / ₹' + p10 + '</div>' +
-                (historyHtml ? '<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #cbd5e1;">' + historyHtml + '</div>' : '') +
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">' +
+                  '<strong>Payment Breakdown</strong>' +
+                  statusBadge +
+                '</div>' +
+                '<div class="pay-table-wrap" style="margin-top:0;">' +
+                  '<table class="pay-table">' +
+                    '<thead><tr><th>Total</th><th>Paid</th><th>Balance</th><th>Last Method</th><th>Last Ref</th></tr></thead>' +
+                    '<tbody><tr>' +
+                      '<td><strong>₹' + total.toLocaleString('en-IN') + '</strong></td>' +
+                      '<td><strong style="color:var(--success);">₹' + paid.toLocaleString('en-IN') + '</strong></td>' +
+                      '<td><strong style="color:var(--danger);">₹' + balance.toLocaleString('en-IN') + '</strong></td>' +
+                      '<td>' + escapeHtml(lastPay ? lastPay.method : '-') + '</td>' +
+                      '<td>' + escapeHtml(lastPay ? (lastPay.ref || '-') : '-') + '</td>' +
+                    '</tr></tbody>' +
+                  '</table>' +
+                '</div>' +
+                '<div class="pay-table-wrap">' +
+                  '<table class="pay-table">' +
+                    '<thead><tr><th>20% Advance</th><th>70% Setup</th><th>10% Finish</th><th>E-Sign</th></tr></thead>' +
+                    '<tbody><tr>' +
+                      '<td>₹' + p20.toLocaleString('en-IN') + ' (' + s1Status + ')</td>' +
+                      '<td>₹' + p70.toLocaleString('en-IN') + ' (' + s2Status + ')</td>' +
+                      '<td>₹' + p10.toLocaleString('en-IN') + ' (' + s3Status + ')</td>' +
+                      '<td>' + escapeHtml(b.eSign || '-') + ' / ' + (b.adminApproved ? 'Admin OK' : 'Pending') + '</td>' +
+                    '</tr></tbody>' +
+                  '</table>' +
+                '</div>' +
+                historyTableHtml +
+                (balance > 0 && b.reminderNote ? '<div style="font-size:0.71rem; color:#92400e; margin-top:6px;"><strong>Due Note:</strong> ' + escapeHtml(b.reminderNote) + '</div>' : '') +
               '</div>' +
-              (b.eventNotes ? '<div style="font-size:0.74rem; color:var(--text); background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:6px 8px; margin-bottom:6px;">📝 <strong>Customer Notes:</strong> ' + escapeHtml(b.eventNotes) + '</div>' : '') +
               '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-                '<button type="button" class="btn btn-outline btn-xs" data-cycle-status="' + b.id + '">Status: ' + escapeHtml(b.bookingStatus || 'Confirmed') + '</button>' +
                 '<button type="button" class="btn btn-primary btn-xs" data-open-booking="' + b.id + '">🔍 Max Photo</button>' +
-                '<button type="button" class="btn btn-outline btn-xs" data-open-receipt="' + b.id + '">🧾 Receipt</button>' +
-                (balance > 0 && b.bookingStatus !== 'Cancelled' ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">+ Record Payment</button>' : '<span class="badge badge-paid">✓ Settled</span>') +
-                (balance > 0 && b.bookingStatus !== 'Cancelled' ? '<button type="button" class="btn btn-outline btn-xs" data-send-reminder="' + b.id + '">🔔 Send Reminder</button>' : '') +
-                (balance > 0 && b.bookingStatus !== 'Cancelled' ? '<a href="https://wa.me/91' + escapeHtml(b.customerPhone) + '?text=' + waReminderText + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">WhatsApp Due</a>' : '') +
+                (balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">+ Record Payment</button>' : '<span class="badge badge-paid">✓ Settled</span>') +
+                (balance > 0 ? '<button type="button" class="btn btn-outline btn-xs" data-send-reminder="' + b.id + '">🔔 Send Reminder</button>' : '') +
+                (balance > 0 ? '<a href="https://wa.me/91' + escapeHtml(b.customerPhone) + '?text=' + waReminderText + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">WhatsApp Due</a>' : '') +
                 '<button type="button" class="btn ' + (b.adminApproved ? 'btn-primary' : 'btn-outline') + ' btn-xs" data-approve-booking="' + b.id + '">' + (b.adminApproved ? '✓ E-Signed' : 'Counter-Sign') + '</button>' +
               '</div>' +
             '</div>'
@@ -2626,13 +2386,16 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
       }
 
       function populateSettingsForm() {
+        document.getElementById('cfgAdminUser').value = (state.adminAuth && state.adminAuth.username) ? state.adminAuth.username : 'admin';
+        document.getElementById('cfgAdminCurrentPass').value = '';
+        document.getElementById('cfgAdminNewPass').value = '';
+        document.getElementById('cfgAdminConfirmPass').value = '';
+        showMsg('adminCredMsg', '');
         document.getElementById('cfgPhone').value = state.settings.phone;
         document.getElementById('cfgWhatsapp').value = state.settings.whatsapp;
         document.getElementById('cfgEmail').value = state.settings.email;
         document.getElementById('cfgUpi').value = state.settings.upi;
         document.getElementById('cfgBank').value = state.settings.bank || '';
-        document.getElementById('cfgFirebaseUrl').value = state.settings.firebaseUrl || '';
-        document.getElementById('cfgGeminiKey').value = state.settings.geminiKey || '';
       }
 
       function logoutAll(isTimeout) {
@@ -2659,340 +2422,8 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         scrollTopPage();
       }
 
-
-      function appendAiMessage(sender, text) {
-        var feed = document.getElementById('aiChatFeed');
-        if (!feed) return;
-        var div = document.createElement('div');
-        div.className = 'ai-msg ' + sender;
-        div.textContent = text;
-        feed.appendChild(div);
-        feed.scrollTop = feed.scrollHeight;
-        return div;
-      }
-
-      function generateLocalAiReply(question) {
-        var q = String(question || '').toLowerCase();
-        var budgetMatch = q.match(/(\d{3,6})/);
-        var maxBudget = budgetMatch ? Number(budgetMatch[1]) : null;
-
-        if (q.indexOf('branch') !== -1 || q.indexOf('address') !== -1 || q.indexOf('location') !== -1 || q.indexOf('where') !== -1 || q.indexOf('city') !== -1 || q.indexOf('district') !== -1) {
-          return (
-            '📍 Our Branches & Service Coverage (Andhra Pradesh):\n' +
-            '1. Rayachoti Branch: PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269\n' +
-            '2. Madanapalle Branch: Dildar & SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325\n\n' +
-            'We serve all towns across Annamayya District (Rayachoti, Madanapalle, Rajampeta, Pileru, Galiveedu, Guvvalacheruvu, Kodur, etc.) and Kadapa District (Kadapa City, Proddatur, Pulivendula, Badvel, Mydukur, Jammalamadugu, etc.).\n' +
-            '📞 Help Desk: ' + state.settings.phone
-          );
-        }
-
-        if (q.indexOf('pay') !== -1 || q.indexOf('installment') !== -1 || q.indexOf('advance') !== -1 || q.indexOf('upi') !== -1 || q.indexOf('agreement') !== -1) {
-          return (
-            '💳 3-Stage Milestone Payment Plan & E-Agreement:\n' +
-            '• 1st Installment: 20% Booking Advance\n' +
-            '• 2nd Installment: 70% Upon Setup Arrival at Venue\n' +
-            '• 3rd Installment: 10% After Event Completion\n\n' +
-            'Accepted Methods: UPI (' + state.settings.upi + '), Bank Transfer (IMPS/NEFT), Card, or Cash at Branch/Venue.\n' +
-            'You can pay remaining balance anytime inside the "My Events" tab!'
-          );
-        }
-
-        if (q.indexOf('slot') !== -1 || q.indexOf('time') !== -1 || q.indexOf('morning') !== -1 || q.indexOf('afternoon') !== -1) {
-          return (
-            '⏰ Event Slots & Custom Timing:\n' +
-            '• Morning Slot: Customize any exact time between 06:00 AM – 11:59 AM\n' +
-            '• Afternoon Slot: Customize any exact time between 12:00 PM – 05:59 PM\n\n' +
-            'Select your date in the Explore tab to check live slot availability and set your exact event time.'
-          );
-        }
-
-        // Search services by keywords or budget
-        var matches = state.services.filter(function (s) {
-          var hay = (s.title + ' ' + s.category + ' ' + s.occasion + ' ' + s.details).toLowerCase();
-          if (maxBudget && Number(s.price) > maxBudget) return false;
-          if (q.indexOf('birthday') !== -1 && hay.indexOf('birthday') !== -1) return true;
-          if (q.indexOf('anniversary') !== -1 && hay.indexOf('anniversary') !== -1) return true;
-          if ((q.indexOf('wedding') !== -1 || q.indexOf('engagement') !== -1) && hay.indexOf('wedding') !== -1) return true;
-          if ((q.indexOf('entry') !== -1 || q.indexOf('pyro') !== -1 || q.indexOf('fog') !== -1) && hay.indexOf('entry') !== -1) return true;
-          if ((q.indexOf('bouncy') !== -1 || q.indexOf('mascot') !== -1 || q.indexOf('game') !== -1 || q.indexOf('activit') !== -1) && hay.indexOf('activit') !== -1) return true;
-          if ((q.indexOf('food') !== -1 || q.indexOf('stall') !== -1 || q.indexOf('catering') !== -1 || q.indexOf('popcorn') !== -1) && hay.indexOf('stalls') !== -1) return true;
-          if ((q.indexOf('photo') !== -1 || q.indexOf('rental') !== -1) && hay.indexOf('photo') !== -1) return true;
-          if ((q.indexOf('mehndi') !== -1 || q.indexOf('makeup') !== -1 || q.indexOf('haldi') !== -1) && hay.indexOf('mehndi') !== -1) return true;
-          if ((q.indexOf('cradle') !== -1 || q.indexOf('baby') !== -1) && hay.indexOf('cradle') !== -1) return true;
-          return maxBudget !== null;
-        });
-
-        if (!matches.length) matches = state.services.slice(0, 4);
-
-        var lines = matches.slice(0, 4).map(function (s, i) {
-          return (i + 1) + '. ' + s.title + ' — ₹' + Number(s.price).toLocaleString('en-IN') + ' (' + s.category + ')\n' + s.details;
-        });
-
-        return (
-          (maxBudget ? 'Here are packages within ₹' + maxBudget.toLocaleString('en-IN') + ':\n\n' : 'Here are our popular PartyHub - SR Events packages:\n\n') +
-          lines.join('\n\n') +
-          '\n\nTap any package photo in Explore to view full high-res images or add to cart!'
-        );
-      }
-
-      function handleAiQuestion(rawQuestion) {
-        var q = String(rawQuestion || '').trim();
-        if (!q) return;
-        appendAiMessage('user', q);
-        var input = document.getElementById('aiChatInput');
-        if (input) input.value = '';
-
-        var apiKey = (state.settings && state.settings.geminiKey) ? String(state.settings.geminiKey).trim() : '';
-        if (!apiKey) {
-          setTimeout(function () {
-            appendAiMessage('bot', generateLocalAiReply(q));
-          }, 250);
-          return;
-        }
-
-        var typingEl = appendAiMessage('bot', 'Thinking...');
-        var catalogSummary = state.services.map(function (s) {
-          return s.title + ' (' + s.category + ', ' + s.occasion + ', ₹' + s.price + '): ' + s.details.replace(/\n/g, '; ');
-        }).join('\n');
-
-        var sysPrompt =
-          'You are the helpful customer assistant for PartyHub - SR Events in Rayachoti & Madanapalle, Andhra Pradesh. ' +
-          'Service coverage is ONLY Annamayya District and Kadapa District, Andhra Pradesh. ' +
-          'Payment terms: 20% advance, 70% on setup arrival, 10% after completion. Help Desk phone/WhatsApp: ' + state.settings.phone + '. ' +
-          'Available Packages:\n' + catalogSummary + '\nAnswer concisely and politely in the customer language.';
-
-        fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: sysPrompt + '\n\nCustomer Question: ' + q }] }]
-          })
-        })
-          .then(function (res) { return res.ok ? res.json() : null; })
-          .then(function (data) {
-            var reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
-              ? data.candidates[0].content.parts[0].text
-              : generateLocalAiReply(q);
-            typingEl.textContent = reply;
-          })
-          .catch(function () {
-            typingEl.textContent = generateLocalAiReply(q);
-          });
-      }
-
-
-      function openLegalSheet(topic) {
-        var titleEl = document.getElementById('legalModalTitle');
-        var bodyEl = document.getElementById('legalModalBody');
-        var modal = document.getElementById('legalModal');
-        if (!titleEl || !bodyEl || !modal) return;
-
-        var cloudStatus = getFirebaseBaseUrl() ? '● Cloud Live (Synced)' : '● Active (Local & Cloud Ready)';
-        var privacyPrefs = {};
-        try {
-          privacyPrefs = JSON.parse(window.localStorage.getItem('partyhub_privacy_prefs_v1') || '{}');
-        } catch (e) {}
-        var optOutChecked = privacyPrefs.doNotShare ? 'checked' : '';
-        var analyticsChecked = privacyPrefs.analytics !== false ? 'checked' : '';
-
-        var contentMap = {
-          terms: {
-            title: 'Terms & Conditions — PartyHub - SR Events',
-            html:
-              '<p style="margin-bottom:8px;">Welcome to <strong>PartyHub - SR Events</strong> (Proprietor: <strong>Shaik Soniya</strong>, GST Registered). By accessing or booking through our mobile application, you agree to these terms:</p>' +
-              '<div class="split-box">' +
-                '<div><strong>1. Service Territory:</strong> Event planning, decorations, grand entries &amp; rentals are provided strictly across <strong>Annamayya District</strong> and <strong>YSR Kadapa District</strong>, Andhra Pradesh.</div>' +
-                '<div style="margin-top:5px;"><strong>2. Booking &amp; Milestone Payments:</strong> 20% advance upon booking confirmation, 70% upon setup arrival at the venue, and 10% immediately after event completion.</div>' +
-                '<div style="margin-top:5px;"><strong>3. Rescheduling &amp; Cancellation:</strong> Date/slot changes must be requested at least 48 hours prior to the event through our Help Desk (+91 ' + escapeHtml(state.settings.phone) + ').</div>' +
-                '<div style="margin-top:5px;"><strong>4. Rental Equipment Care:</strong> All circular rings, 2D/3D cutouts, artificial flowers, LED par lights, DMX fog &amp; cold pyro machines remain property of PartyHub - SR Events and are collected after event completion.</div>' +
-              '</div>'
-          },
-          privacy: {
-            title: 'Privacy Policy — PartyHub - SR Events',
-            html:
-              '<p style="margin-bottom:8px;"><strong>Effective Date:</strong> November 2026 &bull; <strong>Data Controller:</strong> PartyHub - SR Events (Shaik Soniya)</p>' +
-              '<div class="split-box">' +
-                '<div><strong>1. Data We Collect:</strong> Customer name, 10-digit mobile number, event date, Morning/Afternoon slot time, venue address, digital e-signature, and payment reference IDs.</div>' +
-                '<div style="margin-top:5px;"><strong>2. Purpose of Use:</strong> Used strictly to verify OTP login, schedule decoration teams, issue digital e-agreements, and track payment balances.</div>' +
-                '<div style="margin-top:5px;"><strong>3. Zero Third-Party Selling:</strong> We never sell or rent your personal contact details to external advertisers.</div>' +
-              '</div>' +
-              '<div style="display:flex; gap:8px; margin-top:8px;">' +
-                '<a href="privacy-policy.html" target="_blank" class="btn btn-primary btn-xs" style="flex:1;">Open Full Privacy Policy Page</a>' +
-                '<a href="delete-account.html" target="_blank" class="btn btn-outline btn-xs" style="flex:1;">Data Deletion Page</a>' +
-              '</div>'
-          },
-          security: {
-            title: 'Security & Payment Safety — PartyHub - SR Events',
-            html:
-              '<div class="alert-info"><strong>Official Payment Verification:</strong> Pay advances only to verified UPI ID (<strong>' + escapeHtml(state.settings.upi) + '</strong>) or official Rayachoti &amp; Madanapalle branch accounts.</div>' +
-              '<div class="split-box">' +
-                '<div><strong>• Session Auto-Lock:</strong> Customer &amp; Admin sessions automatically lock after <strong>15 minutes</strong> of inactivity to protect your account on shared devices.</div>' +
-                '<div style="margin-top:5px;"><strong>• Encrypted Cloud Sync:</strong> All bookings, e-agreements, and payment records transmitted to Firebase use TLS/HTTPS encryption.</div>' +
-                '<div style="margin-top:5px;"><strong>• Fraud Alert:</strong> Never share your OTP or transfer funds to unverified personal numbers claiming to represent PartyHub - SR Events.</div>' +
-              '</div>'
-          },
-          status: {
-            title: 'Live System & Branch Operational Status',
-            html:
-              '<div class="alert-success">✓ All PartyHub - SR Events Booking, AI &amp; Support Systems Operational</div>' +
-              '<div class="split-box">' +
-                '<div class="split-row"><span>Booking &amp; Slot Engine:</span><strong style="color:var(--success);">● Operational</strong></div>' +
-                '<div class="split-row"><span>Cloud Database Sync:</span><strong>' + cloudStatus + '</strong></div>' +
-                '<div class="split-row"><span>AI Event Assistant:</span><strong style="color:var(--success);">● Online</strong></div>' +
-                '<div class="split-row"><span>Rayachoti Storefront:</span><strong>Open (9 AM – 9 PM)</strong></div>' +
-                '<div class="split-row"><span>Madanapalle Storefront:</span><strong>Open (9 AM – 9 PM)</strong></div>' +
-              '</div>'
-          },
-          community: {
-            title: 'PartyHub - SR Events Community & Gallery',
-            html:
-              '<p style="margin-bottom:8px;">Celebrate with <strong>1,500+ families</strong> across Rayachoti, Madanapalle, Rajampeta, Pileru, Galiveedu &amp; Kadapa! Share your event reels and tag us to get featured.</p>' +
-              '<div class="split-box">' +
-                '<div><strong>Instagram Official:</strong> @partyhub_srevents</div>' +
-                '<div style="margin-top:4px;"><strong>Service Districts:</strong> Annamayya District &amp; YSR Kadapa District, AP</div>' +
-                '<div style="margin-top:4px;"><strong>Customer Reviews:</strong> Rated 4.9★ for 2D/3D Birthday Themes, Floral Stages &amp; Grand Cold Pyro Entries.</div>' +
-              '</div>' +
-              '<div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">' +
-                '<a href="https://instagram.com/partyhub_srevents" target="_blank" rel="noopener" class="btn btn-primary btn-xs">Follow @partyhub_srevents on Instagram</a>' +
-                '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">Join WhatsApp Booking Desk (+91 ' + escapeHtml(state.settings.phone) + ')</a>' +
-              '</div>'
-          },
-          docs: {
-            title: 'App Documentation & Booking Guide',
-            html:
-              '<div class="split-box">' +
-                '<div><strong>1. Customer Login:</strong> Enter your name and 10-digit mobile number, verify OTP, and unlock all event packages.</div>' +
-                '<div style="margin-top:5px;"><strong>2. Location &amp; Custom Timing:</strong> Choose your District (Annamayya / Kadapa), City/Town, Event Date, and select <strong>Morning</strong> (6 AM–11:59 AM) or <strong>Afternoon</strong> (12 PM–5:59 PM) to set your exact start time.</div>' +
-                '<div style="margin-top:5px;"><strong>3. Cart &amp; E-Agreement:</strong> Add packages to Cart, select UPI/Bank/Card/Cash, sign your Digital E-Agreement, and track balance payments in <strong>My Events</strong>.</div>' +
-                '<div style="margin-top:5px;"><strong>4. AI Assistant:</strong> Tap <strong>🤖 Ask AI</strong> anytime for instant package recommendations within your budget.</div>' +
-              '</div>'
-          },
-          contact: {
-            title: 'Contact & Branches — PartyHub - SR Events',
-            html:
-              '<div class="split-box">' +
-                '<div><strong>Rayachoti Head Office:</strong> PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269, Annamayya Dist., AP</div>' +
-                '<div style="margin-top:5px;"><strong>Madanapalle Branch:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325, AP</div>' +
-                '<div style="margin-top:5px;"><strong>Help Desk Phone:</strong> +91 ' + escapeHtml(state.settings.phone) + '</div>' +
-                '<div style="margin-top:5px;"><strong>Email:</strong> ' + escapeHtml(state.settings.email) + '</div>' +
-              '</div>' +
-              '<div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">' +
-                '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary btn-xs">📞 Call Help Desk (+91 ' + escapeHtml(state.settings.phone) + ')</a>' +
-                '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">💬 WhatsApp Instant Support</a>' +
-                '<a href="mailto:' + escapeHtml(state.settings.email) + '" class="btn btn-outline btn-xs">✉️ Email ' + escapeHtml(state.settings.email) + '</a>' +
-              '</div>'
-          },
-          cookies: {
-            title: 'Manage Cookies & App Storage Preferences',
-            html:
-              '<p style="margin-bottom:8px;">Control how <strong>PartyHub - SR Events</strong> uses local device storage:</p>' +
-              '<div class="split-box">' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0;">' +
-                  '<div><strong>Essential Session Storage</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Required for 15-min login session &amp; cart</span></div>' +
-                  '<span class="badge badge-paid">Always Active</span>' +
-                '</div>' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0 2px; border-top:1px dashed #cbd5e1; margin-top:6px;">' +
-                  '<div><strong>Saved Filters &amp; Location Memory</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Remembers selected city, occasion &amp; budget</span></div>' +
-                  '<input type="checkbox" id="cookieFilterToggle" ' + analyticsChecked + ' style="width:18px;height:18px;margin:0;" />' +
-                '</div>' +
-              '</div>' +
-              '<div class="row-2">' +
-                '<button type="button" class="btn btn-primary btn-xs" id="saveCookiePrefsBtn">Save Preferences</button>' +
-                '<button type="button" class="btn btn-danger btn-xs" id="clearCookiesStorageBtn">Clear Saved Cache</button>' +
-              '</div>'
-          },
-          donotshare: {
-            title: 'Do Not Share My Personal Data & Privacy Rights',
-            html:
-              '<p style="margin-bottom:8px;"><strong>PartyHub - SR Events</strong> respects your privacy rights. We never sell your personal data, and you can restrict data sharing or delete your account below:</p>' +
-              '<div class="split-box">' +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-                  '<div><strong>Opt-Out of Non-Essential Data Sharing</strong><br /><span style="font-size:0.72rem;color:var(--muted);">Restrict personal info strictly to active event fulfillment</span></div>' +
-                  '<input type="checkbox" id="doNotShareToggle" ' + optOutChecked + ' style="width:18px;height:18px;margin:0;flex-shrink:0;" />' +
-                '</div>' +
-              '</div>' +
-              '<div style="display:flex; flex-direction:column; gap:7px;">' +
-                '<button type="button" class="btn btn-primary btn-xs" id="saveDoNotShareBtn">Save My Privacy Choice</button>' +
-                '<a href="delete-account.html" target="_blank" class="btn btn-danger btn-xs">🗑️ Permanently Delete My Account &amp; Data</a>' +
-              '</div>'
-          }
-        };
-
-        var info = contentMap[topic] || contentMap.terms;
-        titleEl.textContent = info.title;
-        bodyEl.innerHTML = info.html;
-        modal.classList.add('open');
-
-        var saveCookieBtn = document.getElementById('saveCookiePrefsBtn');
-        if (saveCookieBtn) {
-          saveCookieBtn.addEventListener('click', function () {
-            var toggle = document.getElementById('cookieFilterToggle');
-            privacyPrefs.analytics = toggle ? toggle.checked : true;
-            try { window.localStorage.setItem('partyhub_privacy_prefs_v1', JSON.stringify(privacyPrefs)); } catch (err) {}
-            if (!privacyPrefs.analytics) {
-              try { window.localStorage.removeItem(FILTER_KEY); } catch (err) {}
-            }
-            alert('Cookie & storage preferences saved.');
-            modal.classList.remove('open');
-          });
-        }
-
-        var clearBtn = document.getElementById('clearCookiesStorageBtn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', function () {
-            try { window.localStorage.removeItem(FILTER_KEY); } catch (err) {}
-            alert('Saved search filters and cache cleared.');
-            modal.classList.remove('open');
-          });
-        }
-
-        var saveDnsBtn = document.getElementById('saveDoNotShareBtn');
-        if (saveDnsBtn) {
-          saveDnsBtn.addEventListener('click', function () {
-            var dnsToggle = document.getElementById('doNotShareToggle');
-            privacyPrefs.doNotShare = dnsToggle ? dnsToggle.checked : true;
-            try { window.localStorage.setItem('partyhub_privacy_prefs_v1', JSON.stringify(privacyPrefs)); } catch (err) {}
-            alert(privacyPrefs.doNotShare
-              ? 'Preference saved: Your personal data will not be shared outside direct event fulfillment.'
-              : 'Preference updated.');
-            modal.classList.remove('open');
-          });
-        }
-      }
-
-
-      function openBookingReceipt(bookingId) {
-        var b = state.bookings.find(function (item) { return item.id === bookingId; });
-        if (!b) return;
-        var total = Number(b.totalPrice);
-        var paid = Number(b.paidAmount || 0);
-        var balance = Math.max(0, total - paid);
-        var pkgNames = (b.items || []).map(function (i) { return i.title; }).join(' + ');
-
-        document.getElementById('receiptBody').innerHTML =
-          '<div style="font-weight:800; color:var(--primary-dark); font-size:0.88rem; margin-bottom:4px;">PartyHub - SR Events</div>' +
-          '<div><strong>Booking ID:</strong> ' + escapeHtml(b.id) + ' &bull; <strong>Status:</strong> ' + escapeHtml(b.bookingStatus || 'Confirmed') + '</div>' +
-          '<div><strong>Customer:</strong> ' + escapeHtml(b.customerName) + ' (' + escapeHtml(b.customerPhone) + ')</div>' +
-          '<div><strong>Event Date &amp; Time:</strong> ' + escapeHtml(b.date) + ' &bull; ' + escapeHtml(b.slot) + ' (' + escapeHtml(b.exactTime) + ')</div>' +
-          '<div><strong>Venue:</strong> ' + escapeHtml(b.city) + ', ' + escapeHtml(b.district || '') + ' — ' + escapeHtml(b.venueAddress || '') + '</div>' +
-          '<div style="margin-top:4px;"><strong>Packages:</strong> ' + escapeHtml(pkgNames) + '</div>' +
-          (b.eventNotes ? '<div><strong>Notes:</strong> ' + escapeHtml(b.eventNotes) + '</div>' : '') +
-          '<hr style="margin:6px 0; border:none; border-top:1px dashed #cbd5e1;" />' +
-          '<div class="split-row"><span>Total Amount:</span><strong>₹' + total.toLocaleString('en-IN') + '</strong></div>' +
-          '<div class="split-row"><span>Paid Amount:</span><strong style="color:var(--success);">₹' + paid.toLocaleString('en-IN') + '</strong></div>' +
-          '<div class="split-row"><span>Remaining Balance:</span><strong style="color:var(--danger);">₹' + balance.toLocaleString('en-IN') + '</strong></div>' +
-          '<div style="margin-top:4px; font-size:0.72rem; color:var(--muted);">E-Agreement Signed by: <strong>' + escapeHtml(b.eSign) + '</strong> | Help Desk: +91 ' + escapeHtml(state.settings.phone) + '</div>';
-
-        var waText = encodeURIComponent(
-          'PartyHub - SR Events Receipt\nBooking ID: ' + b.id + '\nCustomer: ' + b.customerName +
-          '\nDate: ' + b.date + ' (' + b.slot + ' ' + b.exactTime + ')\nLocation: ' + b.city +
-          '\nTotal: ₹' + total + ' | Paid: ₹' + paid + ' | Balance: ₹' + balance
-        );
-        document.getElementById('shareReceiptWaBtn').href = 'https://wa.me/91' + escapeHtml(b.customerPhone) + '?text=' + waText;
-        document.getElementById('receiptModal').classList.add('open');
-      }
-
       function initApp() {
+        document.getElementById('reviewerDemoBtn').addEventListener('click', fillReviewerDemo);
         document.getElementById('sendOtpBtn').addEventListener('click', sendOtp);
         document.getElementById('verifyOtpBtn').addEventListener('click', verifyOtp);
         document.getElementById('custPhone').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendOtp(); });
@@ -3001,6 +2432,7 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         document.getElementById('adminLoginBtn').addEventListener('click', openAdminLogin);
         document.getElementById('backToCustBtn').addEventListener('click', backToCustomerLogin);
         document.getElementById('doAdminLoginBtn').addEventListener('click', handleAdminLogin);
+        document.getElementById('adminUser').addEventListener('keydown', function (e) { if (e.key === 'Enter') handleAdminLogin(); });
         document.getElementById('adminPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') handleAdminLogin(); });
         document.getElementById('logoutBtn').addEventListener('click', function () { logoutAll(false); });
 
@@ -3079,28 +2511,55 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         document.getElementById('addServiceForm').addEventListener('submit', saveServiceForm);
         document.getElementById('cancelEditServiceBtn').addEventListener('click', resetServiceForm);
 
+        document.getElementById('saveAdminCredBtn').addEventListener('click', function () {
+          var newUser = document.getElementById('cfgAdminUser').value.trim();
+          var curPass = document.getElementById('cfgAdminCurrentPass').value.trim();
+          var newPass = document.getElementById('cfgAdminNewPass').value.trim();
+          var confirmPass = document.getElementById('cfgAdminConfirmPass').value.trim();
+          var storedPass = (state.adminAuth && state.adminAuth.password) ? state.adminAuth.password : '2026';
+
+          if (!newUser) {
+            alert('Enter an admin username.');
+            return;
+          }
+          if (curPass !== storedPass) {
+            alert('Current password does not match.');
+            return;
+          }
+          var finalPass = storedPass;
+          if (newPass || confirmPass) {
+            if (newPass.length < 4) {
+              alert('New password must be at least 4 characters.');
+              return;
+            }
+            if (newPass !== confirmPass) {
+              alert('New password and confirm password do not match.');
+              return;
+            }
+            finalPass = newPass;
+          }
+          state.adminAuth = { username: newUser, password: finalPass };
+          saveData();
+          document.getElementById('cfgAdminCurrentPass').value = '';
+          document.getElementById('cfgAdminNewPass').value = '';
+          document.getElementById('cfgAdminConfirmPass').value = '';
+          showMsg('adminCredMsg', 'Admin login updated for username: ' + newUser);
+        });
+
         document.getElementById('saveSettingsBtn').addEventListener('click', function () {
           state.settings.phone = document.getElementById('cfgPhone').value.trim();
           state.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
           state.settings.email = document.getElementById('cfgEmail').value.trim();
           state.settings.upi = document.getElementById('cfgUpi').value.trim();
           state.settings.bank = document.getElementById('cfgBank').value.trim();
-          state.settings.firebaseUrl = document.getElementById('cfgFirebaseUrl').value.trim();
-          state.settings.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
           saveData();
-          pullFromCloud(function (updated) {
-            if (updated) {
-              renderAdminServices();
-              renderAdminBookings();
-              renderAnalytics();
-            }
-          });
-          alert('Help Desk, Payment & Cloud Sync settings saved!');
+          alert('Help Desk & Payment settings saved.');
         });
 
         document.getElementById('exportBackupBtn').addEventListener('click', function () {
           var blob = new Blob([JSON.stringify({
             settings: state.settings,
+            adminAuth: state.adminAuth,
             services: state.services,
             bookings: state.bookings
           }, null, 2)], { type: 'application/json' });
@@ -3122,6 +2581,12 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
               if (parsed.services) state.services = parsed.services;
               if (parsed.bookings) state.bookings = parsed.bookings.map(normalizeBooking);
               if (parsed.settings) state.settings = parsed.settings;
+              if (parsed.adminAuth && parsed.adminAuth.username && parsed.adminAuth.password) {
+                state.adminAuth = {
+                  username: String(parsed.adminAuth.username),
+                  password: String(parsed.adminAuth.password)
+                };
+              }
               saveData();
               populateSettingsForm();
               renderAdminServices();
@@ -3135,70 +2600,13 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           reader.readAsText(file);
         });
 
-        document.getElementById('closeReceiptModalBtn').addEventListener('click', function () {
-          document.getElementById('receiptModal').classList.remove('open');
-        });
-        document.getElementById('receiptModal').addEventListener('click', function (e) {
-          if (e.target.id === 'receiptModal') document.getElementById('receiptModal').classList.remove('open');
-        });
-        document.getElementById('printReceiptBtn').addEventListener('click', function () {
-          window.print();
-        });
-
-        document.getElementById('closeLegalModalBtn').addEventListener('click', function () {
-          document.getElementById('legalModal').classList.remove('open');
-        });
-        document.getElementById('legalModal').addEventListener('click', function (e) {
-          if (e.target.id === 'legalModal') document.getElementById('legalModal').classList.remove('open');
-        });
-
-        document.getElementById('aboutCompanyBtn').addEventListener('click', function () {
-          document.getElementById('aboutModal').classList.add('open');
-        });
-        document.getElementById('closeAboutModalBtn').addEventListener('click', function () {
-          document.getElementById('aboutModal').classList.remove('open');
-        });
-        document.getElementById('aboutModal').addEventListener('click', function (e) {
-          if (e.target.id === 'aboutModal') document.getElementById('aboutModal').classList.remove('open');
-        });
-
-        document.getElementById('deleteMyAccountBtn').addEventListener('click', function () {
-          if (!state.customer || !state.customer.phone) return;
-          var ok = confirm('Permanently delete your account (' + state.customer.name + ' - ' + state.customer.phone + ') and clear your saved data from this app?');
-          if (!ok) return;
-          var delPhone = state.customer.phone;
-          state.bookings = state.bookings.filter(function (b) { return b.customerPhone !== delPhone; });
-          saveData();
-          try { window.localStorage.removeItem(FILTER_KEY); } catch (err) {}
-          logoutAll(false);
-          showMsg('custLoginMsg', 'Your account and personal booking data have been permanently deleted.');
-        });
-
-        document.getElementById('aiBotFab').addEventListener('click', function () {
-          document.getElementById('aiBotModal').classList.add('open');
-        });
-        document.getElementById('closeAiBotBtn').addEventListener('click', function () {
-          document.getElementById('aiBotModal').classList.remove('open');
-        });
-        document.getElementById('aiBotModal').addEventListener('click', function (e) {
-          if (e.target.id === 'aiBotModal') document.getElementById('aiBotModal').classList.remove('open');
-        });
-        document.getElementById('aiChatSendBtn').addEventListener('click', function () {
-          handleAiQuestion(document.getElementById('aiChatInput').value);
-        });
-        document.getElementById('aiChatInput').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') handleAiQuestion(document.getElementById('aiChatInput').value);
-        });
-        document.getElementById('aiQuickPrompts').addEventListener('click', function (e) {
-          var chip = e.target.closest('[data-ai-q]');
-          if (chip) handleAiQuestion(chip.getAttribute('data-ai-q'));
-        });
-
         document.getElementById('helpDeskBtn').addEventListener('click', function () {
           document.getElementById('helpDeskContent').innerHTML =
             '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary">Call Help Desk: ' + escapeHtml(state.settings.phone) + '</a>' +
             '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Support</a>' +
             '<a href="mailto:' + escapeHtml(state.settings.email) + '" class="btn btn-outline">Email: ' + escapeHtml(state.settings.email) + '</a>' +
+            '<a href="/privacy-policy.html" class="btn btn-outline">Privacy Policy</a>' +
+            '<a href="/delete-account.html" class="btn btn-outline">Delete Account &amp; Data</a>' +
             '<div class="alert-info" style="margin-bottom:0;"><strong>Official Payment:</strong> UPI ' + escapeHtml(state.settings.upi) + '<br />' + escapeHtml(state.settings.bank) + '</div>';
           document.getElementById('helpModal').classList.add('open');
         });
@@ -3226,12 +2634,6 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         document.getElementById('submitPayBalanceBtn').addEventListener('click', submitBalancePayment);
 
         document.addEventListener('click', function (e) {
-          var legalBtn = e.target.closest('[data-legal]');
-          if (legalBtn) {
-            openLegalSheet(legalBtn.getAttribute('data-legal'));
-            return;
-          }
-
           var addBtn = e.target.closest('[data-add-cart]');
           if (addBtn) {
             var srv = state.services.find(function (s) { return s.id === addBtn.getAttribute('data-add-cart'); });
@@ -3247,27 +2649,6 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
           if (rmBtn) {
             state.cart.splice(Number(rmBtn.getAttribute('data-rm-cart')), 1);
             renderCart();
-            return;
-          }
-
-          var openRcptBtn = e.target.closest('[data-open-receipt]');
-          if (openRcptBtn) {
-            openBookingReceipt(openRcptBtn.getAttribute('data-open-receipt'));
-            return;
-          }
-
-          var cycleStBtn = e.target.closest('[data-cycle-status]');
-          if (cycleStBtn) {
-            var sb = state.bookings.find(function (item) { return item.id === cycleStBtn.getAttribute('data-cycle-status'); });
-            if (sb) {
-              var stOrder = ['Confirmed', 'Setup In Progress', 'Completed', 'Cancelled'];
-              var sIdx = stOrder.indexOf(sb.bookingStatus || 'Confirmed');
-              sb.bookingStatus = stOrder[(sIdx + 1) % stOrder.length];
-              saveData();
-              checkSlotAvailability();
-              renderAdminBookings();
-              if (state.role === 'customer') renderCustomerBookings();
-            }
             return;
           }
 
@@ -3389,47 +2770,14 @@ Ask me anything about our decoration packages, exact inclusions, prices, morning
         }
       }
 
-      function startCloudSyncLoop() {
-        pullFromCloud(function (updated) {
-          if (updated) {
-            if (state.role === 'customer') {
-              checkSlotAvailability();
-              renderCustomerPackages();
-              renderCustomerBookings();
-            } else if (state.role === 'admin') {
-              renderAdminServices();
-              renderAdminBookings();
-              renderAnalytics();
-            }
-          }
-        });
-        setInterval(function () {
-          if (state.role) {
-            pullFromCloud(function (updated) {
-              if (updated) {
-                if (state.role === 'customer') {
-                  checkSlotAvailability();
-                  renderCustomerBookings();
-                } else if (state.role === 'admin') {
-                  renderAdminBookings();
-                  renderAnalytics();
-                }
-              }
-            });
-          }
-        }, 20000);
-      }
-
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
           initApp();
           restoreActiveSession();
-          startCloudSyncLoop();
         });
       } else {
         initApp();
         restoreActiveSession();
-        startCloudSyncLoop();
       }
     })();
   </script>
