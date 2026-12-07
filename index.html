@@ -976,6 +976,21 @@
       color: var(--muted);
     }
 
+    .esc-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .esc-list {
+      margin: 6px 0 8px 16px;
+      font-size: 0.75rem;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1302,6 +1317,11 @@
                 2. PartyHub - SR Events delivers all listed inclusions on your chosen date &amp; exact time.
               </div>
 
+              <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin-bottom:10px; cursor:pointer;">
+                <input id="needsFogMachineChk" type="checkbox" style="width:auto; margin:0;" />
+                <span>Needs MAX LED DMX512 fog &amp; bubble machine</span>
+              </label>
+
               <label for="customerESign">Customer E-Signature (Full Name)</label>
               <input id="customerESign" type="text" placeholder="Type full name to sign E-Agreement" />
 
@@ -1446,6 +1466,7 @@
             <input id="adminDateFilter" type="date" />
             <p style="font-size:0.74rem; color:var(--muted);">Tap any <strong>Customer Name</strong> for maximum-size event photo, or record balance payments &amp; send reminders below.</p>
           </div>
+          <div id="adminEscalationsBox"></div>
           <div id="adminBookingsList"></div>
         </div>
 
@@ -1647,6 +1668,14 @@
             <label for="cfgBank">Bank &amp; Branch Payment Info</label>
             <input id="cfgBank" type="text" />
 
+            <label for="cfgBotEndpoint">AI Bot Server Endpoint (Optional Vercel Route)</label>
+            <input id="cfgBotEndpoint" type="text" placeholder="/api/auto-book (leave blank for local guard)" />
+
+            <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin-bottom:10px; cursor:pointer;">
+              <input id="cfgDmxFogFree" type="checkbox" style="width:auto; margin:0;" />
+              <span>MAX LED DMX512 fog &amp; bubble machine free for auto-booking</span>
+            </label>
+
             <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;">Save Settings</button>
           </div>
 
@@ -1806,7 +1835,9 @@
           whatsapp: '919398934021',
           email: 'partyhubsrevents@gmail.com',
           upi: 'partyhubsrevents@okaxis',
-          bank: 'PartyHub - SR Events | Rayachoti & Madanapalle Branches | Ph: 9398934021'
+          bank: 'PartyHub - SR Events | Rayachoti & Madanapalle Branches | Ph: 9398934021',
+          botEndpoint: '',
+          dmxFogFree: true
         },
         adminAuth: {
           username: 'admin',
@@ -1936,6 +1967,7 @@
             ].join('\n')
           }
         ],
+        escalations: [],
         bookings: [
           {
             id: 'b1',
@@ -2017,7 +2049,8 @@
               settings: parsed.settings || defaultData.settings,
               adminAuth: auth,
               services: srvs,
-              bookings: bks
+              bookings: bks,
+              escalations: Array.isArray(parsed.escalations) ? parsed.escalations : []
             };
           }
         } catch (e) {}
@@ -2030,7 +2063,8 @@
             settings: state.settings,
             adminAuth: state.adminAuth,
             services: state.services,
-            bookings: state.bookings
+            bookings: state.bookings,
+            escalations: state.escalations
           }));
         } catch (e) {}
       }
@@ -2146,7 +2180,8 @@
         settings: loaded.settings,
         adminAuth: loaded.adminAuth || { username: 'admin', password: '2026' },
         services: loaded.services,
-        bookings: loaded.bookings
+        bookings: loaded.bookings,
+        escalations: Array.isArray(loaded.escalations) ? loaded.escalations : []
       };
 
       function showMsg(elId, text) {
@@ -2452,6 +2487,148 @@
         checkout.classList.remove('hidden');
       }
 
+      function normPhone(p) {
+        return String(p || '').replace(/\D/g, '').replace(/^(91|0)/, '');
+      }
+
+      function normText(s) {
+        return String(s || '')
+          .toLowerCase()
+          .replace(/\b(function|marriage|banquet|convention|hall|road|rd|opp|opposite|near)\b/g, '')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
+      }
+
+      function looksFakePhone(p) {
+        return !/^[6-9]\d{9}$/.test(p) || /^(\d)\1{9}$/.test(p) || p === '9876543210';
+      }
+
+      function looksJunkText(s) {
+        var t = normText(s);
+        return t.length < 3 || /^\d+$/.test(t) || /^(test|demo|asdf|qwerty|fake|na|none)$/.test(t);
+      }
+
+      function todayIstString() {
+        var now = new Date();
+        var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+        return new Date(utcMs + (330 * 60000)).toISOString().slice(0, 10);
+      }
+
+      function evaluateBooking(draft, existingBookings) {
+        var issues = [];
+        var reject = [];
+        var phone = normPhone(draft.customerPhone);
+        var todayIst = todayIstString();
+        var venuePart = normText(draft.venueAddress);
+        var venueKey = normText(draft.city) + '|' + venuePart;
+        var ref = String(draft.paymentRef || '').trim().toUpperCase();
+
+        if (phone === '9999999999') {
+          var sandboxTotal = (draft.items || []).reduce(function (s, it) { return s + Number(it.price || 0); }, 0);
+          return { mode: 'sandbox', issues: ['Play Store reviewer sandbox'], total: sandboxTotal };
+        }
+
+        if (looksFakePhone(phone)) reject.push('Enter a valid 10-digit Indian mobile number.');
+        if (!draft.date || draft.date < todayIst) reject.push('Event date cannot be in the past.');
+        if (reject.length) return { mode: 'reject', issues: reject, total: 0 };
+
+        var samePerson = existingBookings.find(function (b) {
+          return normPhone(b.customerPhone) === phone && b.date === draft.date && b.slot === draft.slot;
+        });
+        if (samePerson) {
+          return { mode: 'return_existing', booking: samePerson, issues: ['Duplicate retry ignored'], total: Number(samePerson.totalPrice || 0) };
+        }
+
+        if (looksJunkText(draft.customerName)) issues.push('Check customer name');
+        if (looksJunkText(draft.venueAddress) || venuePart === normText(draft.city)) {
+          issues.push('Venue too vague');
+        }
+        if (venuePart.length >= 4 && existingBookings.some(function (b) {
+          return b.date === draft.date && b.slot === draft.slot &&
+            (normText(b.city) + '|' + normText(b.venueAddress)) === venueKey;
+        })) {
+          issues.push('Possible duplicate booking for same venue');
+        }
+        if (ref.length >= 6 && existingBookings.some(function (b) {
+          return (b.paymentHistory || []).some(function (h) {
+            return String(h.ref || '').trim().toUpperCase() === ref;
+          });
+        })) {
+          issues.push('Reused payment ref: ' + ref);
+        }
+
+        var nowMs = Date.now();
+        var unpaid24h = existingBookings.filter(function (b) {
+          return normPhone(b.customerPhone) === phone &&
+            Number(b.paidAmount || 0) === 0 &&
+            b.createdAt && (nowMs - Number(b.createdAt) < 86400000);
+        }).length;
+        if (unpaid24h >= 3) issues.push('3+ unpaid bookings from same number in 24h');
+
+        var catalogMap = {};
+        state.services.forEach(function (s) { catalogMap[s.id] = s; });
+        var catalogTotal = 0;
+        (draft.items || []).forEach(function (it) {
+          var srv = catalogMap[it.id];
+          if (!srv) issues.push('Unknown service: ' + it.id);
+          else catalogTotal += Number(srv.price || 0);
+        });
+
+        if (existingBookings.some(function (b) { return b.date === draft.date && b.slot === draft.slot; })) {
+          issues.push(draft.date + ' ' + draft.slot + ' already booked');
+        }
+        var dmxFree = state.settings.dmxFogFree !== false;
+        if (draft.needsFogMachine && !dmxFree) {
+          issues.push('MAX LED DMX512 fog/bubble machine unavailable');
+        }
+        if (draft.district !== 'Annamayya District' && draft.district !== 'Kadapa District') {
+          issues.push('Travel check needed for ' + draft.district);
+        }
+        if (draft.paidAmount > 0) {
+          issues.push('Payment not verified by gateway webhook');
+        }
+
+        return {
+          mode: issues.length ? 'pause' : 'auto',
+          issues: issues,
+          total: catalogTotal
+        };
+      }
+
+      function buildBookingRecord(draft, total, mode) {
+        var paid = Math.min(total, Math.max(0, Number(draft.paidAmount) || 0));
+        var history = [];
+        if (paid > 0) {
+          history.push({
+            date: todayIstString(),
+            amount: paid,
+            method: draft.paymentMethod,
+            ref: draft.paymentRef || 'Initial Advance',
+            note: mode === 'auto' ? 'Booking Advance' : 'Pending Verification'
+          });
+        }
+        return {
+          id: 'b_' + Date.now(),
+          createdAt: Date.now(),
+          date: draft.date,
+          district: draft.district,
+          city: draft.city,
+          venueAddress: draft.venueAddress || draft.city,
+          customerName: draft.customerName,
+          customerPhone: draft.customerPhone,
+          slot: draft.slot,
+          exactTime: draft.exactTime,
+          items: draft.items.slice(),
+          totalPrice: total,
+          paidAmount: paid,
+          paymentHistory: history,
+          reminderNote: (total - paid) > 0 ? 'Balance ₹' + (total - paid).toLocaleString('en-IN') + ' due before event completion.' : '',
+          eSign: draft.eSign,
+          adminApproved: mode === 'auto',
+          botMode: mode
+        };
+      }
+
       function confirmBooking() {
         var date = document.getElementById('bookingDate').value;
         var district = document.getElementById('filterDistrict').value;
@@ -2461,28 +2638,16 @@
         var paymentMethod = document.getElementById('paymentMethodSelect').value;
         var initialPaid = Math.max(0, Number(document.getElementById('initialPaidInput').value) || 0);
         var paymentRef = document.getElementById('paymentRefInput').value.trim();
+        var needsFog = document.getElementById('needsFogMachineChk').checked || state.cart.some(function (it) {
+          return /fog|dmx/i.test(String(it.title || '') + ' ' + String(it.details || ''));
+        });
         var eSign = document.getElementById('customerESign').value.trim();
 
         if (!date) { switchCustomerTab('explore'); return alert('Please select an event date in Explore.'); }
         if (!state.selectedSlot || !exactTime) { switchCustomerTab('explore'); return alert('Please select Morning or Afternoon slot and custom time in Explore.'); }
         if (!eSign) return alert('Please type your full name to sign the E-Agreement.');
 
-        var total = state.cart.reduce(function (sum, item) { return sum + Number(item.price); }, 0);
-        if (initialPaid > total) initialPaid = total;
-
-        var history = [];
-        if (initialPaid > 0) {
-          history.push({
-            date: new Date().toISOString().slice(0, 10),
-            amount: initialPaid,
-            method: paymentMethod,
-            ref: paymentRef || 'Initial Advance',
-            note: 'Booking Advance'
-          });
-        }
-
-        state.bookings.unshift({
-          id: 'b_' + Date.now(),
+        var draft = {
           date: date,
           district: district,
           city: city,
@@ -2492,17 +2657,58 @@
           slot: state.selectedSlot,
           exactTime: exactTime,
           items: state.cart.slice(),
-          totalPrice: total,
+          paymentMethod: paymentMethod,
           paidAmount: initialPaid,
-          paymentHistory: history,
-          reminderNote: (total - initialPaid) > 0 ? 'Balance ₹' + (total - initialPaid).toLocaleString('en-IN') + ' due before event completion.' : '',
-          eSign: eSign,
-          adminApproved: false
-        });
+          paymentRef: paymentRef,
+          needsFogMachine: needsFog,
+          eSign: eSign
+        };
+
+        var verdict = evaluateBooking(draft, state.bookings);
+        if (verdict.mode === 'reject') {
+          alert(verdict.issues.join('\n'));
+          return;
+        }
+        if (verdict.mode === 'return_existing') {
+          state.cart = [];
+          saveData();
+          renderCart();
+          renderCustomerBookings();
+          switchCustomerTab('bookings');
+          alert('Booking already recorded for this slot.');
+          return;
+        }
+        if (verdict.mode === 'sandbox') {
+          state.cart = [];
+          document.getElementById('customerESign').value = '';
+          document.getElementById('paymentRefInput').value = '';
+          document.getElementById('initialPaidInput').value = '';
+          document.getElementById('needsFogMachineChk').checked = false;
+          renderCart();
+          switchCustomerTab('bookings');
+          alert('Reviewer sandbox test accepted. Real dates and admin alerts were not touched.');
+          return;
+        }
+
+        if (verdict.mode === 'pause') {
+          state.escalations.unshift({
+            id: 'esc_' + Date.now(),
+            createdAt: Date.now(),
+            issues: verdict.issues,
+            total: verdict.total,
+            draft: draft
+          });
+          alert('Checking availability — team will confirm shortly.\nFlagged: ' + verdict.issues.join(', '));
+        } else {
+          state.bookings.unshift(buildBookingRecord(draft, verdict.total, 'auto'));
+          alert('Booking auto-confirmed by PartyHub bot!');
+        }
+
         state.cart = [];
         document.getElementById('customerESign').value = '';
         document.getElementById('paymentRefInput').value = '';
         document.getElementById('initialPaidInput').value = '';
+        document.getElementById('needsFogMachineChk').checked = false;
         saveData();
         checkSlotAvailability();
         renderCart();
@@ -2841,6 +3047,35 @@
           '<div class="kpi-mini"><span>Total Paid</span><strong style="color:var(--success);">₹' + paidAll.toLocaleString('en-IN') + '</strong></div>' +
           '<div class="kpi-mini"><span>Balance Due</span><strong style="color:var(--danger);">₹' + balAll.toLocaleString('en-IN') + '</strong></div>';
 
+        var escBox = document.getElementById('adminEscalationsBox');
+        if (escBox) {
+          var escs = Array.isArray(state.escalations) ? state.escalations : [];
+          escBox.innerHTML = escs.map(function (esc) {
+            var d = esc.draft || {};
+            var issueItems = (esc.issues || []).map(function (iss) {
+              return '<li>' + escapeHtml(iss) + '</li>';
+            }).join('');
+            return (
+              '<div class="esc-card">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                  '<strong style="font-size:0.84rem; color:#92400e;">Needs Your Decision</strong>' +
+                  '<span class="badge badge-due">₹' + Number(esc.total || 0).toLocaleString('en-IN') + '</span>' +
+                '</div>' +
+                '<div style="font-size:0.76rem; margin-top:4px;">' +
+                  '<strong>' + escapeHtml(d.customerName) + '</strong> (' + escapeHtml(d.customerPhone) + ') &bull; ' +
+                  escapeHtml(d.date) + ' ' + escapeHtml(d.slot) + ' ' + escapeHtml(d.exactTime) + '<br />' +
+                  escapeHtml(d.city) + ' &bull; ' + escapeHtml(d.venueAddress) +
+                '</div>' +
+                '<ul class="esc-list">' + issueItems + '</ul>' +
+                '<div style="display:flex; gap:6px;">' +
+                  '<button type="button" class="btn btn-success btn-xs" data-esc-approve="' + esc.id + '">Approve &amp; Book</button>' +
+                  '<button type="button" class="btn btn-danger btn-xs" data-esc-reject="' + esc.id + '">Reject</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
         var box = document.getElementById('adminBookingsList');
         if (!list.length) {
           box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:0.82rem;">No events scheduled for this date.</div>';
@@ -3037,6 +3272,8 @@
         document.getElementById('cfgEmail').value = state.settings.email;
         document.getElementById('cfgUpi').value = state.settings.upi;
         document.getElementById('cfgBank').value = state.settings.bank || '';
+        document.getElementById('cfgBotEndpoint').value = state.settings.botEndpoint || '';
+        document.getElementById('cfgDmxFogFree').checked = state.settings.dmxFogFree !== false;
       }
 
       function logoutAll(isTimeout) {
@@ -3229,6 +3466,8 @@
           state.settings.email = document.getElementById('cfgEmail').value.trim();
           state.settings.upi = document.getElementById('cfgUpi').value.trim();
           state.settings.bank = document.getElementById('cfgBank').value.trim();
+          state.settings.botEndpoint = document.getElementById('cfgBotEndpoint').value.trim();
+          state.settings.dmxFogFree = document.getElementById('cfgDmxFogFree').checked;
           saveData();
           alert('Help Desk & Payment settings saved.');
         });
@@ -3238,7 +3477,8 @@
             settings: state.settings,
             adminAuth: state.adminAuth,
             services: state.services,
-            bookings: state.bookings
+            bookings: state.bookings,
+            escalations: state.escalations
           }, null, 2)], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
@@ -3257,6 +3497,7 @@
               var parsed = JSON.parse(ev.target.result);
               if (parsed.services) state.services = parsed.services;
               if (parsed.bookings) state.bookings = parsed.bookings.map(normalizeBooking);
+              if (Array.isArray(parsed.escalations)) state.escalations = parsed.escalations;
               if (parsed.settings) state.settings = parsed.settings;
               if (parsed.adminAuth && parsed.adminAuth.username && parsed.adminAuth.password) {
                 state.adminAuth = {
@@ -3310,6 +3551,29 @@
         document.getElementById('submitPayBalanceBtn').addEventListener('click', submitBalancePayment);
 
         document.addEventListener('click', function (e) {
+          var escApprove = e.target.closest('[data-esc-approve]');
+          if (escApprove) {
+            var eid = escApprove.getAttribute('data-esc-approve');
+            var esc = state.escalations.find(function (x) { return x.id === eid; });
+            if (esc) {
+              state.bookings.unshift(buildBookingRecord(esc.draft, Number(esc.total || 0), 'approved'));
+              state.escalations = state.escalations.filter(function (x) { return x.id !== eid; });
+              saveData();
+              renderAdminBookings();
+              renderAnalytics();
+            }
+            return;
+          }
+
+          var escReject = e.target.closest('[data-esc-reject]');
+          if (escReject) {
+            var rid = escReject.getAttribute('data-esc-reject');
+            state.escalations = state.escalations.filter(function (x) { return x.id !== rid; });
+            saveData();
+            renderAdminBookings();
+            return;
+          }
+
           var adminJumpBtn = e.target.closest('[data-admin-jump]');
           if (adminJumpBtn) {
             switchAdminTab(adminJumpBtn.getAttribute('data-admin-jump'));
