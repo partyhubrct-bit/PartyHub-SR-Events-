@@ -1235,10 +1235,13 @@
 
               <div class="alert-info" id="officialPaymentInfo"></div>
 
-              <div class="split-box" style="background:#fff; font-size:0.75rem;">
-                <strong>Digital E-Agreement:</strong><br />
-                1. Installments: 20% advance, 70% on setup arrival, 10% on completion.<br />
-                2. PartyHub - SR Events delivers all listed inclusions on your chosen date &amp; exact time.
+              <div class="split-box" style="background:#fff; font-size:0.75rem; line-height:1.45;">
+                <strong>Digital E-Agreement &amp; Booking Terms:</strong><br />
+                1. <strong>Installments:</strong> 20% advance to lock slot, 70% on setup arrival, 10% on completion.<br />
+                2. <strong>Booking Cutoff:</strong> Book at least 6 hours before Morning/Afternoon slot; same-day rush bookings require Help Desk confirmation.<br />
+                3. <strong>Travel &amp; Venue:</strong> Free within Rayachoti &amp; Madanapalle town limits; outstation travel charges apply for distant towns in Annamayya &amp; Kadapa districts.<br />
+                4. <strong>Reschedule &amp; Cancellation:</strong> Free 1-time date reschedule up to 48 hours prior (subject to slot availability). Cancellations within 24 hours forfeit the 20% advance.<br />
+                5. <strong>Scope:</strong> PartyHub - SR Events delivers all listed inclusions on your chosen date &amp; exact time.
               </div>
 
               <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin-bottom:10px; cursor:pointer;">
@@ -1595,6 +1598,9 @@
             <label for="cfgBotEndpoint">AI Bot Server Endpoint (Optional Vercel Route)</label>
             <input id="cfgBotEndpoint" type="text" placeholder="/api/auto-book (leave blank for local guard)" />
 
+            <label for="cfgZohoEndpoint">Zoho Billing Sync Endpoint (Optional Vercel Route)</label>
+            <input id="cfgZohoEndpoint" type="text" placeholder="/api/zoho-sync (syncs confirmed sales &amp; invoices)" />
+
             <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin-bottom:10px; cursor:pointer;">
               <input id="cfgDmxFogFree" type="checkbox" style="width:auto; margin:0;" />
               <span>MAX LED DMX512 fog &amp; bubble machine free for auto-booking</span>
@@ -1761,6 +1767,7 @@
           upi: 'partyhubsrevents@okaxis',
           bank: 'PartyHub - SR Events | Rayachoti & Madanapalle Branches | Ph: 9398934021',
           botEndpoint: '',
+          zohoEndpoint: '',
           dmxFogFree: true
         },
         adminAuth: {
@@ -2441,6 +2448,40 @@
         return new Date(utcMs + (330 * 60000)).toISOString().slice(0, 10);
       }
 
+      function syncBookingToZoho(booking) {
+        if (!booking || normPhone(booking.customerPhone) === '9999999999') return;
+        var endpoint = String((state.settings && state.settings.zohoEndpoint) || '').trim();
+        if (!endpoint || typeof window.fetch !== 'function') return;
+        window.fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bookingId: booking.id,
+            customerName: booking.customerName,
+            customerPhone: booking.customerPhone,
+            date: booking.date,
+            slot: booking.slot,
+            exactTime: booking.exactTime,
+            district: booking.district,
+            city: booking.city,
+            venueAddress: booking.venueAddress,
+            items: booking.items,
+            totalPrice: booking.totalPrice,
+            paidAmount: booking.paidAmount
+          })
+        }).then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (data && data.invoice_id) {
+              var target = state.bookings.find(function (x) { return x.id === booking.id; });
+              if (target) {
+                target.zohoInvoiceId = String(data.invoice_id);
+                saveData();
+                if (state.role === 'admin') renderAdminBookings();
+              }
+            }
+          }).catch(function () {});
+      }
+
       function evaluateBooking(draft, existingBookings) {
         var issues = [];
         var reject = [];
@@ -2534,7 +2575,7 @@
             note: mode === 'auto' ? 'Booking Advance' : 'Pending Verification'
           });
         }
-        return {
+        var record = {
           id: 'b_' + Date.now(),
           createdAt: Date.now(),
           date: draft.date,
@@ -2552,8 +2593,11 @@
           reminderNote: (total - paid) > 0 ? 'Balance ₹' + (total - paid).toLocaleString('en-IN') + ' due before event completion.' : '',
           eSign: draft.eSign,
           adminApproved: mode === 'auto',
-          botMode: mode
+          botMode: mode,
+          zohoInvoiceId: ''
         };
+        syncBookingToZoho(record);
+        return record;
       }
 
       function confirmBooking() {
@@ -3054,7 +3098,8 @@
                   '<button type="button" class="cust-link" data-open-booking="' + b.id + '">' + escapeHtml(b.customerName) + ' (' + escapeHtml(b.customerPhone) + ')</button>' +
                   '<div style="font-size:0.75rem; color:var(--muted);">' + escapeHtml(b.city) + ', ' + escapeHtml(b.district || '') + ' &bull; ' + escapeHtml(b.venueAddress || '') + '</div>' +
                 '</div>' +
-                '<span class="badge">' + escapeHtml(b.date) + ' &bull; ' + escapeHtml(b.slot) + ' ' + escapeHtml(b.exactTime) + '</span>' +
+                '<div style="text-align:right;"><span class="badge">' + escapeHtml(b.date) + ' &bull; ' + escapeHtml(b.slot) + ' ' + escapeHtml(b.exactTime) + '</span>' +
+                (b.zohoInvoiceId ? '<div style="margin-top:3px;"><span class="badge badge-paid">Zoho: ' + escapeHtml(b.zohoInvoiceId) + '</span></div>' : '') + '</div>' +
               '</div>' +
               '<div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">' + b.items.map(function (i) { return escapeHtml(i.title); }).join(' + ') + '</div>' +
               '<div class="split-box" style="margin-bottom:8px;">' +
@@ -3200,6 +3245,7 @@
         document.getElementById('cfgUpi').value = state.settings.upi;
         document.getElementById('cfgBank').value = state.settings.bank || '';
         document.getElementById('cfgBotEndpoint').value = state.settings.botEndpoint || '';
+        document.getElementById('cfgZohoEndpoint').value = state.settings.zohoEndpoint || '';
         document.getElementById('cfgDmxFogFree').checked = state.settings.dmxFogFree !== false;
       }
 
@@ -3400,6 +3446,7 @@
           state.settings.upi = document.getElementById('cfgUpi').value.trim();
           state.settings.bank = document.getElementById('cfgBank').value.trim();
           state.settings.botEndpoint = document.getElementById('cfgBotEndpoint').value.trim();
+          state.settings.zohoEndpoint = document.getElementById('cfgZohoEndpoint').value.trim();
           state.settings.dmxFogFree = document.getElementById('cfgDmxFogFree').checked;
           saveData();
           alert('Help Desk & Payment settings saved.');
@@ -3453,11 +3500,17 @@
 
         document.getElementById('helpDeskBtn').addEventListener('click', function () {
           document.getElementById('helpDeskContent').innerHTML =
-            '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary">Call Help Desk: ' + escapeHtml(state.settings.phone) + '</a>' +
+            '<a href="tel:' + escapeHtml(state.settings.phone) + '" class="btn btn-primary">Call Rayachoti Desk: ' + escapeHtml(state.settings.phone) + '</a>' +
+            '<a href="tel:9951564594" class="btn btn-outline">Call Madanapalle Desk: 9951564594 / 97018 49412</a>' +
             '<a href="https://wa.me/' + escapeHtml(state.settings.whatsapp) + '" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Support</a>' +
             '<a href="mailto:' + escapeHtml(state.settings.email) + '" class="btn btn-outline">Email: ' + escapeHtml(state.settings.email) + '</a>' +
-
-            '<div class="alert-info" style="margin-bottom:0;"><strong>Official Payment:</strong> UPI ' + escapeHtml(state.settings.upi) + '<br />' + escapeHtml(state.settings.bank) + '</div>';
+            '<div class="alert-info" style="margin-bottom:0;"><strong>Official Payment:</strong> UPI ' + escapeHtml(state.settings.upi) + '<br />' + escapeHtml(state.settings.bank) + '</div>' +
+            '<div class="split-box" style="margin-bottom:0; font-size:0.74rem; line-height:1.45;">' +
+              '<strong>Booking, Travel &amp; Cancellation Policies:</strong><br />' +
+              '&bull; <strong>Cutoff:</strong> Book at least 6 hrs before slot time.<br />' +
+              '&bull; <strong>Travel:</strong> Free in Rayachoti &amp; Madanapalle; outstation charges apply for other AP towns.<br />' +
+              '&bull; <strong>Reschedule/Cancel:</strong> Free 1-time reschedule 48 hrs before event; 20% advance non-refundable within 24 hrs.' +
+            '</div>';
           document.getElementById('helpModal').classList.add('open');
         });
 
