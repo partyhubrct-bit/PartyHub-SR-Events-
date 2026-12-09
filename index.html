@@ -1098,86 +1098,10 @@
             <input id="dashSearchInput" class="dash-search-input" type="search" placeholder="Search themes, balloons, cold pyro, stalls..." />
           </div>
 
-          <div class="icon-launcher-grid">
-            <button type="button" class="icon-tile" data-dash-action="events">
-              <span class="icon-squircle grad-events">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="8" y="12" width="32" height="28" rx="6" stroke="#fff" stroke-width="3.2"/>
-                  <line x1="8" y1="20" x2="40" y2="20" stroke="#fff" stroke-width="3"/>
-                  <line x1="17" y1="8" x2="17" y2="15" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-                  <line x1="31" y1="8" x2="31" y2="15" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-                  <circle cx="16" cy="26" r="2" fill="#fff"/>
-                  <circle cx="24" cy="26" r="2" fill="#fff"/>
-                  <circle cx="32" cy="26" r="2" fill="#fff"/>
-                  <circle cx="16" cy="33" r="2" fill="#fff"/>
-                  <circle cx="24" cy="33" r="2" fill="#fff"/>
-                  <circle cx="32" cy="33" r="2" fill="#fff"/>
-                </svg>
-                <span id="tileEventsAlert" class="icon-alert-dot hidden">!</span>
-              </span>
-              <span class="icon-tile-label">My Events</span>
-            </button>
-
-            <button type="button" class="icon-tile" data-dash-action="offers">
-              <span class="icon-squircle grad-offers">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="11" y="22" width="26" height="18" rx="3.5" fill="#fff"/>
-                  <rect x="9" y="16" width="30" height="6" rx="2.5" fill="#fff"/>
-                  <path d="M24 16C20 16 17 13.5 17 11C17 9 18.8 8 20.6 8C22.6 8 24 10.5 24 16Z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
-                  <path d="M24 16C28 16 31 13.5 31 11C31 9 29.2 8 27.4 8C25.4 8 24 10.5 24 16Z" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
-                  <text x="24" y="36" text-anchor="middle" fill="#9333ea" font-size="14" font-weight="900" font-family="system-ui, sans-serif">&#8377;</text>
-                </svg>
-              </span>
-              <span class="icon-tile-label">Special Offers</span>
-            </button>
-
-            <button type="button" class="icon-tile" data-dash-action="venues">
-              <span class="icon-squircle grad-venues">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M24 37C24 37 14 28.5 14 21C14 15.5 18.5 11 24 11C29.5 11 34 15.5 34 21C34 28.5 24 37 24 37Z" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
-                  <circle cx="24" cy="21" r="3.6" fill="#fff"/>
-                  <path d="M11 34L7 40H41L37 34" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M25 11L30 4L33 12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="icon-tile-label">Party Venues</span>
-            </button>
-
-            <button type="button" class="icon-tile" data-dash-action="wishlist">
-              <span class="icon-squircle grad-wishlist">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M24 37.5L11.5 25.5C7.8 21.8 8 15.6 12 12.4C15.5 9.6 20.5 10.6 24 14.5C27.5 10.6 32.5 9.6 36 12.4C40 15.6 40.2 21.8 36.5 25.5L24 37.5Z" fill="#fff"/>
-                  <polygon points="34,25 36.2,29.5 41.2,30.2 37.6,33.7 38.4,38.6 34,36.2 29.6,38.6 30.4,33.7 26.8,30.2 31.8,29.5" fill="#fff" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
-                </svg>
-                <span id="tileWishCount" class="icon-alert-dot hidden" style="background:#0f766e;">0</span>
-              </span>
-              <span class="icon-tile-label">Wishlist</span>
-            </button>
-
-            <button type="button" class="icon-tile span-2" data-dash-action="ideas">
-              <span class="icon-squircle grad-ideas">
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M9 21C9 15.5 14.2 11 20.5 11C26.8 11 32 15.5 32 21C32 26.5 26.8 31 20.5 31C18.8 31 17.2 30.7 15.7 30.1L10 33L11.6 27.6C9.9 25.8 9 23.5 9 21Z" fill="#fff"/>
-                  <path d="M33 21.5C36.6 22.8 39 25.8 39 29.2C39 31.2 38.2 33 36.8 34.4L38 38.5L33.6 36.3C32.4 36.7 31 37 29.5 37C25.5 37 22 35.1 20.5 32.4" fill="#fff" opacity="0.92"/>
-                  <path d="M17.5 24.5V19.5H19.5V24.5H17.5ZM20.5 24.5V19.5L22.2 16.5C23 16.5 23.4 17.2 23.2 18.2L22.8 19.5H25C25.8 19.5 26.2 20.2 26 21L25.4 23.6C25.2 24.2 24.7 24.5 24 24.5H20.5Z" fill="#8b5cf6"/>
-                  <path d="M35 8L36 11L39 12L36 13L35 16L34 13L31 12L34 11L35 8Z" fill="#fff"/>
-                </svg>
-              </span>
-              <span class="icon-tile-label">Reviews &amp; Ideas</span>
-            </button>
-          </div>
-
-          <div class="dash-action-row">
-            <button type="button" id="createEventQuickBtn" class="btn btn-outline btn-xs">+ Create Event</button>
-          </div>
-
-          <div id="recentActivityCard" class="recent-act-card">
-            <div class="recent-act-avatar">SR</div>
-            <div style="flex:1; min-width:0;">
-              <div style="font-size:0.82rem; font-weight:800; color:var(--text);">Recent Activity</div>
-              <div id="recentActivityText" style="font-size:0.73rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tap to view bookings &amp; slot updates</div>
-            </div>
-            <span style="color:var(--muted); font-weight:800;">&#8942;</span>
+          <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-xs" data-dash-action="wishlist" id="compactWishBtn">♥ Saved (<span id="tileWishCount">0</span>)</button>
+            <button type="button" class="btn btn-outline btn-xs" data-dash-action="offers">🎁 Offers &le; ₹6,500</button>
+            <button type="button" class="btn btn-outline btn-xs" data-dash-action="ideas">💡 Ideas</button>
           </div>
 
           <div class="card" id="eventSetupCard">
@@ -2373,7 +2297,10 @@
         var wishCountEl = document.getElementById('tileWishCount');
         if (wishCountEl) {
           wishCountEl.textContent = String(state.wishlistIds.length);
-          wishCountEl.classList.toggle('hidden', state.wishlistIds.length === 0);
+        }
+        var compactWishBtn = document.getElementById('compactWishBtn');
+        if (compactWishBtn) {
+          compactWishBtn.classList.toggle('active', !!state.wishlistOnly);
         }
 
         var hasActiveFilter = (occ !== 'All') || (maxPrice !== Infinity) || (state.selectedCategory !== 'All') || !!q || state.wishlistOnly;
@@ -3352,14 +3279,20 @@
           renderCustomerPackages();
         });
 
-        document.getElementById('createEventQuickBtn').addEventListener('click', function () {
-          var el = document.getElementById('eventSetupCard');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        var createQuickBtn = document.getElementById('createEventQuickBtn');
+        if (createQuickBtn) {
+          createQuickBtn.addEventListener('click', function () {
+            var el = document.getElementById('eventSetupCard');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
 
-        document.getElementById('recentActivityCard').addEventListener('click', function () {
-          switchCustomerTab('bookings');
-        });
+        var recentCard = document.getElementById('recentActivityCard');
+        if (recentCard) {
+          recentCard.addEventListener('click', function () {
+            switchCustomerTab('bookings');
+          });
+        }
 
         document.getElementById('closeIdeasModalBtn').addEventListener('click', function () {
           document.getElementById('ideasModal').classList.remove('open');
