@@ -1068,9 +1068,9 @@
         </div>
 
         <div class="card" style="font-size:0.78rem; line-height:1.5; color:var(--muted);">
-          <div class="section-title" style="margin-bottom:4px;">Our Branches (Andhra Pradesh)</div>
-          <div>&bull; <strong>Rayachoti:</strong> PartyHub - SR Events, Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269</div>
-          <div style="margin-top:4px;">&bull; <strong>Madanapalle:</strong> Dildar &amp; SR Events, Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325</div>
+          <div class="section-title" style="margin-bottom:4px;">Our Branches &amp; Service Coverage (AP)</div>
+          <div>&bull; <strong>Rayachoti Branch (PartyHub - SR Events):</strong> Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269 &bull; Covers Rayachoti, Rajampeta, Galiveedu, Lakkireddipalli &amp; Kadapa towns &bull; Ph: <a href="tel:9398934021" style="color:var(--primary-dark); font-weight:700;">9398934021</a></div>
+          <div style="margin-top:5px;">&bull; <strong>Madanapalle Branch (Dildar &amp; SR Events):</strong> Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325 &bull; Covers Madanapalle, Pileru, Kalakada, Vayalpad, B. Kothakota &amp; Thamballapalle &bull; Ph: <a href="tel:9951564594" style="color:var(--primary-dark); font-weight:700;">9951564594</a> / <a href="tel:9701849412" style="color:var(--primary-dark); font-weight:700;">97018 49412</a></div>
           <div class="legal-links">
             <a href="/privacy-policy.html">Privacy Policy</a>
             <a href="/delete-account.html">Delete Account &amp; Data</a>
@@ -1102,6 +1102,7 @@
             <button type="button" class="btn btn-outline btn-xs" data-dash-action="wishlist" id="compactWishBtn">♥ Saved (<span id="tileWishCount">0</span>)</button>
             <button type="button" class="btn btn-outline btn-xs" data-dash-action="offers">🎁 Offers &le; ₹6,500</button>
             <button type="button" class="btn btn-outline btn-xs" data-dash-action="ideas">💡 Ideas</button>
+            <button type="button" class="btn btn-outline btn-xs" id="openCustomQuoteBtn">📝 Custom Quote</button>
           </div>
 
           <div class="card" id="eventSetupCard">
@@ -1234,6 +1235,14 @@
               <input id="paymentRefInput" type="text" placeholder="Optional UPI Ref # or Cash Receipt #" />
 
               <div class="alert-info" id="officialPaymentInfo"></div>
+
+              <div class="split-box" style="background:#f0f9ff; font-size:0.75rem; line-height:1.45;">
+                <strong>What to Expect on Event Day (Setup, Venue &amp; Payments):</strong><br />
+                &bull; <strong>Crew Arrival &amp; Setup:</strong> Team arrives 60–90 minutes before your chosen exact time to complete stage/balloon installation.<br />
+                &bull; <strong>Dismantling &amp; Pickup:</strong> Props, stands, lights, and machines are collected within 2 hours after event completion.<br />
+                &bull; <strong>Venue &amp; Power Needed:</strong> Please arrange 1 standard 230V 15A power socket near the stage and hall/home access permission.<br />
+                &bull; <strong>Easy Balance Tracking:</strong> Pay 20% advance now (or ₹0 to request slot hold); remaining 70% setup &amp; 10% completion balances stay tracked in <strong>My Events</strong>.
+              </div>
 
               <div class="split-box" style="background:#fff; font-size:0.75rem; line-height:1.45;">
                 <strong>Digital E-Agreement &amp; Booking Terms:</strong><br />
@@ -1733,6 +1742,39 @@
           &bull; <em>Madanapalle:</em> Balloon colors matched cake theme; quick dismantling.
         </div>
         <button type="button" id="ideasBrowseBtn" class="btn btn-primary" style="width:100%;">Browse Decoration Packages</button>
+      </div>
+    </div>
+
+    <!-- CUSTOM QUOTE / SPECIAL REQUEST MODAL -->
+    <div id="customQuoteModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Request Custom Event Quote</strong>
+          <button type="button" id="closeCustomQuoteBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">Need a custom backdrop size, multi-day wedding setup, or outstation package? Send details directly to our Rayachoti or Madanapalle team.</p>
+
+        <label for="cqBranch">Preferred Branch Desk</label>
+        <select id="cqBranch">
+          <option value="919398934021">Rayachoti Desk — PartyHub - SR Events (9398934021)</option>
+          <option value="919951564594">Madanapalle Desk — Dildar &amp; SR Events (9951564594)</option>
+        </select>
+
+        <div class="row-2">
+          <div>
+            <label for="cqOccasion">Occasion</label>
+            <input id="cqOccasion" type="text" placeholder="e.g., 1st Birthday / Wedding" />
+          </div>
+          <div>
+            <label for="cqBudget">Approx. Budget (₹)</label>
+            <input id="cqBudget" type="number" placeholder="e.g., 15000" />
+          </div>
+        </div>
+
+        <label for="cqNotes">Custom Requirements (Backdrop size, theme, items)</label>
+        <textarea id="cqNotes" placeholder="Describe stage size, theme colors, cold pyros, fog machine, or food stalls..."></textarea>
+
+        <button type="button" id="sendCustomQuoteBtn" class="btn btn-success" style="width:100%;">Send Custom Quote via WhatsApp</button>
       </div>
     </div>
   </div>
@@ -3356,6 +3398,37 @@
             switchCustomerTab('bookings');
           });
         }
+
+        var openCqBtn = document.getElementById('openCustomQuoteBtn');
+        if (openCqBtn) {
+          openCqBtn.addEventListener('click', function () {
+            document.getElementById('customQuoteModal').classList.add('open');
+          });
+        }
+        document.getElementById('closeCustomQuoteBtn').addEventListener('click', function () {
+          document.getElementById('customQuoteModal').classList.remove('open');
+        });
+        document.getElementById('customQuoteModal').addEventListener('click', function (e) {
+          if (e.target.id === 'customQuoteModal') document.getElementById('customQuoteModal').classList.remove('open');
+        });
+        document.getElementById('sendCustomQuoteBtn').addEventListener('click', function () {
+          var waNum = document.getElementById('cqBranch').value;
+          var occ = document.getElementById('cqOccasion').value.trim() || 'Custom Event';
+          var bud = document.getElementById('cqBudget').value.trim() || 'Flexible';
+          var notes = document.getElementById('cqNotes').value.trim();
+          var city = document.getElementById('filterCity').value || 'Rayachoti';
+          var dt = document.getElementById('bookingDate').value || 'Flexible Date';
+          if (!notes) {
+            alert('Please enter your custom event requirements.');
+            return;
+          }
+          var msg = 'Custom Quote Request (' + state.customer.name + ' - ' + state.customer.phone + ')\n' +
+            'City: ' + city + ' | Date: ' + dt + '\n' +
+            'Occasion: ' + occ + ' | Budget: ₹' + bud + '\n' +
+            'Details: ' + notes;
+          window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+          document.getElementById('customQuoteModal').classList.remove('open');
+        });
 
         document.getElementById('closeIdeasModalBtn').addEventListener('click', function () {
           document.getElementById('ideasModal').classList.remove('open');
