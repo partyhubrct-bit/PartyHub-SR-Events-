@@ -64,7 +64,7 @@
       top: 0;
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: #fff;
-      padding: 12px 14px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1218,6 +1218,14 @@
             <div id="cartItemsBox" style="font-size:0.82rem; color:var(--muted);">Your cart is empty. Add any service from Explore.</div>
 
             <div id="checkoutBox" class="hidden" style="margin-top:10px;">
+              <label for="travelZoneSelect">Venue Location / Travel Charge</label>
+              <select id="travelZoneSelect">
+                <option value="0">Rayachoti / Madanapalle Town Limits — Free (₹0)</option>
+                <option value="500">Nearby Mandal (within 30 km) — +₹500</option>
+                <option value="1200">Outstation Annamayya / Kadapa Town (30–75 km) — +₹1,200</option>
+                <option value="2000">Long-Distance / Custom Outstation (75+ km) — +₹2,000</option>
+              </select>
+
               <div class="split-box" id="paymentSplitBox"></div>
 
               <label for="paymentMethodSelect">Payment Method</label>
@@ -1775,6 +1783,58 @@
         <textarea id="cqNotes" placeholder="Describe stage size, theme colors, cold pyros, fog machine, or food stalls..."></textarea>
 
         <button type="button" id="sendCustomQuoteBtn" class="btn btn-success" style="width:100%;">Send Custom Quote via WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- RESCHEDULE / CANCEL REQUEST MODAL (CUSTOMER) -->
+    <div id="rescheduleModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Request Reschedule or Cancellation</strong>
+          <button type="button" id="closeRescheduleBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <div id="reschedBookingInfo" class="split-box"></div>
+        <input type="hidden" id="reschedBookingId" value="" />
+
+        <label for="reschedType">Request Type</label>
+        <select id="reschedType">
+          <option value="Reschedule Event Date / Slot">Reschedule Event Date / Slot (Free 48 hrs prior)</option>
+          <option value="Cancel Booking">Cancel Booking (20% advance non-refundable within 24 hrs)</option>
+        </select>
+
+        <div class="row-2" id="reschedNewFields">
+          <div>
+            <label for="reschedNewDate">Preferred New Date</label>
+            <input id="reschedNewDate" type="date" />
+          </div>
+          <div>
+            <label for="reschedNewSlot">Preferred Slot</label>
+            <select id="reschedNewSlot">
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="reschedReason">Reason / Note for Team</label>
+        <textarea id="reschedReason" placeholder="Enter reason or updated timing details..."></textarea>
+
+        <button type="button" id="submitReschedBtn" class="btn btn-primary" style="width:100%;">Submit Request &amp; Notify Desk</button>
+      </div>
+    </div>
+
+    <!-- E-AGREEMENT & BOOKING RECEIPT MODAL -->
+    <div id="receiptModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Booking Receipt &amp; E-Agreement</strong>
+          <button type="button" id="closeReceiptBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <div id="receiptContent" class="split-box" style="background:#fff; font-size:0.78rem; line-height:1.5;"></div>
+        <div class="row-2">
+          <button type="button" id="copyReceiptBtn" class="btn btn-outline">Copy Receipt</button>
+          <button type="button" id="shareReceiptWaBtn" class="btn btn-success">Share on WhatsApp</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2436,7 +2496,10 @@
           return;
         }
 
-        var total = state.cart.reduce(function (sum, item) { return sum + Number(item.price); }, 0);
+        var itemsTotal = state.cart.reduce(function (sum, item) { return sum + Number(item.price); }, 0);
+        var travelSel = document.getElementById('travelZoneSelect');
+        var travelFee = travelSel ? (Number(travelSel.value) || 0) : 0;
+        var total = itemsTotal + travelFee;
         var p20 = Math.round(total * 0.20);
         var p70 = Math.round(total * 0.70);
         var p10 = total - p20 - p70;
@@ -2451,7 +2514,9 @@
         }).join('');
 
         document.getElementById('paymentSplitBox').innerHTML =
-          '<strong>Total Package Amount: ₹' + total.toLocaleString('en-IN') + '</strong>' +
+          '<div class="split-row"><span>Packages Subtotal:</span><span>₹' + itemsTotal.toLocaleString('en-IN') + '</span></div>' +
+          '<div class="split-row"><span>Travel / Distance Fee:</span><span>₹' + travelFee.toLocaleString('en-IN') + '</span></div>' +
+          '<div class="split-row" style="padding-top:5px;"><strong>Total Payable Amount:</strong><strong>₹' + total.toLocaleString('en-IN') + '</strong></div>' +
           '<div class="split-row"><span>1st (20% Advance):</span><strong>₹' + p20.toLocaleString('en-IN') + '</strong></div>' +
           '<div class="split-row"><span>2nd (70% Setup Arrival):</span><strong>₹' + p70.toLocaleString('en-IN') + '</strong></div>' +
           '<div class="split-row"><span>3rd (10% Completion):</span><strong>₹' + p10.toLocaleString('en-IN') + '</strong></div>';
@@ -2599,6 +2664,8 @@
           if (!srv) issues.push('Unknown service: ' + it.id);
           else catalogTotal += Number(srv.price || 0);
         });
+        var tFee = Math.max(0, Number(draft.travelFee) || 0);
+        catalogTotal += tFee;
 
         if (existingBookings.some(function (b) { return b.date === draft.date && b.slot === draft.slot; })) {
           issues.push(draft.date + ' ' + draft.slot + ' already booked');
@@ -2645,6 +2712,8 @@
           slot: draft.slot,
           exactTime: draft.exactTime,
           items: draft.items.slice(),
+          travelFee: Math.max(0, Number(draft.travelFee) || 0),
+          travelLabel: draft.travelLabel || 'Town Limits (Free)',
           totalPrice: total,
           paidAmount: paid,
           paymentHistory: history,
@@ -2686,6 +2755,8 @@
           slot: state.selectedSlot,
           exactTime: exactTime,
           items: state.cart.slice(),
+          travelFee: Number((document.getElementById('travelZoneSelect') || {}).value) || 0,
+          travelLabel: (document.getElementById('travelZoneSelect') && document.getElementById('travelZoneSelect').selectedOptions[0]) ? document.getElementById('travelZoneSelect').selectedOptions[0].text : 'Town Limits (Free)',
           paymentMethod: paymentMethod,
           paidAmount: initialPaid,
           paymentRef: paymentRef,
@@ -2810,9 +2881,12 @@
               '</div>' +
               (balance > 0 && b.reminderNote ? '<div class="alert-warn" style="margin-top:6px; margin-bottom:6px; font-size:0.73rem;">🔔 Reminder: ' + escapeHtml(b.reminderNote) + '</div>' : '') +
               (historyHtml ? '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">' + historyHtml + '</div>' : '') +
+              (b.changeRequest ? '<div class="alert-info" style="margin-top:6px; margin-bottom:4px; font-size:0.72rem;">📋 <strong>Change Request:</strong> ' + escapeHtml(b.changeRequest) + '</div>' : '') +
               '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
                 (balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay Balance (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
-                '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 View Event Photo &amp; Details</button>' +
+                '<button type="button" class="btn btn-outline btn-xs" data-open-receipt="' + b.id + '">🧾 Receipt &amp; E-Agreement</button>' +
+                '<button type="button" class="btn btn-outline btn-xs" data-open-resched="' + b.id + '">📅 Reschedule / Cancel</button>' +
+                '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 Photo</button>' +
               '</div>' +
             '</div>'
           );
@@ -3191,6 +3265,7 @@
                 '</div>' +
                 historyTableHtml +
                 (balance > 0 && b.reminderNote ? '<div style="font-size:0.71rem; color:#92400e; margin-top:6px;"><strong>Due Note:</strong> ' + escapeHtml(b.reminderNote) + '</div>' : '') +
+                (b.changeRequest ? '<div style="font-size:0.71rem; color:#0369a1; margin-top:4px;"><strong>Customer Request:</strong> ' + escapeHtml(b.changeRequest) + '</div>' : '') +
               '</div>' +
               '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-primary btn-xs" data-open-booking="' + b.id + '">🔍 Max Photo</button>' +
@@ -3408,6 +3483,68 @@
         document.getElementById('closeCustomQuoteBtn').addEventListener('click', function () {
           document.getElementById('customQuoteModal').classList.remove('open');
         });
+        document.getElementById('closeRescheduleBtn').addEventListener('click', function () {
+          document.getElementById('rescheduleModal').classList.remove('open');
+        });
+        document.getElementById('rescheduleModal').addEventListener('click', function (e) {
+          if (e.target.id === 'rescheduleModal') document.getElementById('rescheduleModal').classList.remove('open');
+        });
+        document.getElementById('reschedType').addEventListener('change', function () {
+          document.getElementById('reschedNewFields').classList.toggle('hidden', this.value === 'Cancel Booking');
+        });
+        document.getElementById('submitReschedBtn').addEventListener('click', function () {
+          var bid = document.getElementById('reschedBookingId').value;
+          var b = state.bookings.find(function (x) { return x.id === bid; });
+          if (!b) return;
+          var reqType = document.getElementById('reschedType').value;
+          var newDt = document.getElementById('reschedNewDate').value;
+          var newSl = document.getElementById('reschedNewSlot').value;
+          var reason = document.getElementById('reschedReason').value.trim();
+          var summary = reqType + (reqType !== 'Cancel Booking' && newDt ? ' -> ' + newDt + ' (' + newSl + ')' : '') + (reason ? ' — ' + reason : '');
+          b.changeRequest = summary;
+          state.escalations.unshift({
+            id: 'esc_' + Date.now(),
+            createdAt: Date.now(),
+            issues: ['Customer ' + summary],
+            total: Number(b.totalPrice || 0),
+            draft: {
+              customerName: b.customerName,
+              customerPhone: b.customerPhone,
+              date: newDt || b.date,
+              slot: newSl || b.slot,
+              exactTime: b.exactTime,
+              city: b.city,
+              venueAddress: b.venueAddress
+            }
+          });
+          saveData();
+          document.getElementById('rescheduleModal').classList.remove('open');
+          renderCustomerBookings();
+          var waTarget = (b.city === 'Madanapalle') ? '919951564594' : state.settings.whatsapp;
+          var waText = 'Booking Change Request (' + b.customerName + ' - ' + b.customerPhone + ')\n' +
+            'Original: ' + b.date + ' ' + b.slot + ' (' + b.city + ')\n' +
+            'Request: ' + summary;
+          window.open('https://wa.me/' + waTarget + '?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+        });
+
+        document.getElementById('closeReceiptBtn').addEventListener('click', function () {
+          document.getElementById('receiptModal').classList.remove('open');
+        });
+        document.getElementById('receiptModal').addEventListener('click', function (e) {
+          if (e.target.id === 'receiptModal') document.getElementById('receiptModal').classList.remove('open');
+        });
+        document.getElementById('copyReceiptBtn').addEventListener('click', function () {
+          var txt = document.getElementById('receiptContent').innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { alert('Receipt copied to clipboard!'); });
+          } else {
+            alert(txt);
+          }
+        });
+        document.getElementById('shareReceiptWaBtn').addEventListener('click', function () {
+          var txt = document.getElementById('receiptContent').innerText;
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        });
         document.getElementById('customQuoteModal').addEventListener('click', function (e) {
           if (e.target.id === 'customQuoteModal') document.getElementById('customQuoteModal').classList.remove('open');
         });
@@ -3478,6 +3615,13 @@
           renderCustomerPackages();
         });
 
+        var tzSel = document.getElementById('travelZoneSelect');
+        if (tzSel) {
+          tzSel.addEventListener('change', function () {
+            document.getElementById('initialPaidInput').value = '';
+            renderCart();
+          });
+        }
         document.getElementById('paymentMethodSelect').addEventListener('change', updatePaymentMethodInfo);
         document.getElementById('confirmBookingBtn').addEventListener('click', confirmBooking);
 
@@ -3757,6 +3901,47 @@
               saveData();
               renderAdminBookings();
               renderCustomerBookings();
+            }
+            return;
+          }
+
+          var openReceiptBtn = e.target.closest('[data-open-receipt]');
+          if (openReceiptBtn) {
+            var rb = state.bookings.find(function (x) { return x.id === openReceiptBtn.getAttribute('data-open-receipt'); });
+            if (rb) {
+              var tot = Number(rb.totalPrice || 0);
+              var pd = Number(rb.paidAmount || 0);
+              var bal = Math.max(0, tot - pd);
+              var p20 = Math.round(tot * 0.20);
+              var p70 = Math.round(tot * 0.70);
+              var p10 = tot - p20 - p70;
+              document.getElementById('receiptContent').innerHTML =
+                '<strong>PartyHub - SR Events (Official E-Receipt)</strong><br />' +
+                'Booking ID: ' + escapeHtml(rb.id) + (rb.zohoInvoiceId ? ' | Zoho Invoice: ' + escapeHtml(rb.zohoInvoiceId) : '') + '<br />' +
+                'Customer: <strong>' + escapeHtml(rb.customerName) + '</strong> (' + escapeHtml(rb.customerPhone) + ')<br />' +
+                'Event: <strong>' + escapeHtml(rb.date) + '</strong> &bull; ' + escapeHtml(rb.slot) + ' at ' + escapeHtml(rb.exactTime) + '<br />' +
+                'Venue: ' + escapeHtml(rb.venueAddress) + ', ' + escapeHtml(rb.city) + '<br />' +
+                'Packages: ' + rb.items.map(function (i) { return escapeHtml(i.title) + ' (₹' + Number(i.price).toLocaleString('en-IN') + ')'; }).join(', ') + '<br />' +
+                (rb.travelFee ? 'Travel Charge: ₹' + Number(rb.travelFee).toLocaleString('en-IN') + ' (' + escapeHtml(rb.travelLabel || '') + ')<br />' : '') +
+                '<hr style="margin:6px 0; border:none; border-top:1px dashed #cbd5e1;" />' +
+                'Total: <strong>₹' + tot.toLocaleString('en-IN') + '</strong> | Paid: <strong>₹' + pd.toLocaleString('en-IN') + '</strong> | Balance: <strong>₹' + bal.toLocaleString('en-IN') + '</strong><br />' +
+                'Plan: 20% Advance (₹' + p20.toLocaleString('en-IN') + ') / 70% Setup (₹' + p70.toLocaleString('en-IN') + ') / 10% Finish (₹' + p10.toLocaleString('en-IN') + ')<br />' +
+                'Signed By: <strong>' + escapeHtml(rb.eSign) + '</strong> | Status: ' + (rb.adminApproved ? 'Confirmed & Countersigned' : 'Pending Verification');
+              document.getElementById('receiptModal').classList.add('open');
+            }
+            return;
+          }
+
+          var openReschedBtn = e.target.closest('[data-open-resched]');
+          if (openReschedBtn) {
+            var sb = state.bookings.find(function (x) { return x.id === openReschedBtn.getAttribute('data-open-resched'); });
+            if (sb) {
+              document.getElementById('reschedBookingId').value = sb.id;
+              document.getElementById('reschedBookingInfo').innerHTML =
+                '<strong>' + escapeHtml(sb.date) + ' &bull; ' + escapeHtml(sb.slot) + ' (' + escapeHtml(sb.exactTime) + ')</strong><br />' +
+                escapeHtml(sb.city) + ' &bull; Total ₹' + Number(sb.totalPrice || 0).toLocaleString('en-IN');
+              document.getElementById('reschedReason').value = '';
+              document.getElementById('rescheduleModal').classList.add('open');
             }
             return;
           }
