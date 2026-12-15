@@ -2661,6 +2661,56 @@
         return new Date(utcMs + (330 * 60000)).toISOString().slice(0, 10);
       }
 
+      function getBranchWhatsapp(city) {
+        if (String(city || '').toLowerCase() === 'madanapalle') {
+          return '919951564594';
+        }
+        var raw = String((state.settings && state.settings.whatsapp) || '919398934021').replace(/\D/g, '');
+        if (raw.length === 10) raw = '91' + raw;
+        return raw || '919398934021';
+      }
+
+      function toWaPhone(phone) {
+        var digits = String(phone || '').replace(/\D/g, '').replace(/^(91|0)/, '');
+        return digits.length === 10 ? ('91' + digits) : '';
+      }
+
+      function buildBookingWhatsAppMessage(b, eventLabel, extraNote) {
+        var total = Number(b.totalPrice || 0);
+        var paid = Number(b.paidAmount || 0);
+        var balance = Math.max(0, total - paid);
+        var pr = b.paymentRequest || { amount: Math.round(total * 0.2), status: 'pending', remark: '' };
+        var pkgNames = (b.items || []).map(function (i) { return i.title + ' (₹' + Number(i.price || 0).toLocaleString('en-IN') + ')'; }).join(', ');
+        var lines = [
+          '*PartyHub - SR Events — ' + eventLabel + '*',
+          'Booking ID: ' + b.id,
+          'Customer: ' + b.customerName + ' (' + b.customerPhone + ')',
+          'Date & Slot: ' + b.date + ' | ' + b.slot + ' (' + b.exactTime + ')',
+          'Location: ' + b.city + ', ' + (b.district || ''),
+          'Venue: ' + (b.venueAddress || b.city),
+          'Packages: ' + (pkgNames || 'Custom Event'),
+          (b.travelFee ? 'Travel Fee: ₹' + Number(b.travelFee).toLocaleString('en-IN') : 'Travel Fee: Free / Included'),
+          'Total: ₹' + total.toLocaleString('en-IN') + ' | Paid: ₹' + paid.toLocaleString('en-IN') + ' | Balance: ₹' + balance.toLocaleString('en-IN'),
+          'Payment Request: ' + String(pr.status || 'pending').toUpperCase() + ' (₹' + Number(pr.amount || 0).toLocaleString('en-IN') + ')'
+        ];
+        if (pr.remark) {
+          lines.push('Remark: ' + pr.remark);
+        }
+        if (extraNote) {
+          lines.push('Note: ' + extraNote);
+        }
+        lines.push('E-Sign: ' + (b.eSign || b.customerName));
+        return lines.join('\n');
+      }
+
+      function openWhatsAppNotify(targetDigits, text) {
+        if (!targetDigits || !text) return;
+        var url = 'https://wa.me/' + targetDigits + '?text=' + encodeURIComponent(text);
+        try {
+          window.open(url, '_blank', 'noopener');
+        } catch (e) {}
+      }
+
       function syncBookingToZoho(booking) {
         if (!booking || normPhone(booking.customerPhone) === '9999999999') return;
         var endpoint = String((state.settings && state.settings.zohoEndpoint) || '').trim();
@@ -2906,8 +2956,13 @@
           });
           alert('Checking availability — team will confirm shortly.\nFlagged: ' + verdict.issues.join(', '));
         } else {
-          state.bookings.unshift(buildBookingRecord(draft, verdict.total, 'auto'));
-          alert('Booking auto-confirmed by PartyHub bot!');
+          var newBk = buildBookingRecord(draft, verdict.total, 'auto');
+          state.bookings.unshift(newBk);
+          saveData();
+          var adminWa = getBranchWhatsapp(newBk.city);
+          var adminMsg = buildBookingWhatsAppMessage(newBk, 'New Booking Notification', 'Customer submitted initial payment request.');
+          alert('Booking submitted! Opening WhatsApp to notify Admin desk.');
+          openWhatsAppNotify(adminWa, adminMsg);
         }
 
         state.cart = [];
@@ -3010,6 +3065,7 @@
               (b.changeRequest ? '<div class="alert-info" style="margin-top:6px; margin-bottom:4px; font-size:0.72rem;">📋 <strong>Change Request:</strong> ' + escapeHtml(b.changeRequest) + '</div>' : '') +
               '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
                 (isAccepted && balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay via Unlocked Method (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
+                '<button type="button" class="btn btn-outline btn-xs" data-wa-booking="' + b.id + '">📲 WhatsApp Details</button>' +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-receipt="' + b.id + '">🧾 Receipt &amp; E-Agreement</button>' +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-resched="' + b.id + '">📅 Reschedule / Cancel</button>' +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 Photo</button>' +
@@ -3422,6 +3478,7 @@
                 '<button type="button" class="btn btn-outline btn-xs" data-review-payreq="' + b.id + '">💬 Payment Req (' + escapeHtml(((b.paymentRequest && b.paymentRequest.status) || 'pending')) + ')</button>' +
                 (balance > 0 && ((b.paymentRequest && b.paymentRequest.status) === 'accepted') ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">+ Record Payment</button>' : (balance === 0 ? '<span class="badge badge-paid">✓ Settled</span>' : '')) +
                 (balance > 0 ? '<button type="button" class="btn btn-outline btn-xs" data-send-reminder="' + b.id + '">🔔 Send Reminder</button>' : '') +
+                '<button type="button" class="btn btn-outline btn-xs" data-wa-booking="' + b.id + '">📲 WhatsApp Details</button>' +
                 (balance > 0 ? '<a href="https://wa.me/91' + escapeHtml(b.customerPhone) + '?text=' + waReminderText + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">WhatsApp Due</a>' : '') +
                 '<button type="button" class="btn btn-outline btn-xs" data-admin-edit-bk="' + b.id + '">✏️ Edit Slot/Date</button>' +
                 '<button type="button" class="btn ' + (b.adminApproved ? 'btn-primary' : 'btn-outline') + ' btn-xs" data-approve-booking="' + b.id + '">' + (b.adminApproved ? '✓ E-Signed' : 'Counter-Sign') + '</button>' +
@@ -3743,7 +3800,21 @@
             document.getElementById('adminPayReqModal').classList.remove('open');
             renderAdminBookings();
             renderCustomerBookings();
-            alert('Payment request marked as ' + decision.toUpperCase() + '.');
+            var statusTitle = decision === 'accepted' ? 'Payment Accepted — Booking & Details' : 'Payment Request Rejected';
+            var custWa = toWaPhone(b.customerPhone);
+            var waPayload = buildBookingWhatsAppMessage(
+              b,
+              statusTitle,
+              decision === 'accepted'
+                ? ('Payment accepted! Official UPI: ' + state.settings.upi + ' | ' + state.settings.bank)
+                : 'Please check remark and contact Help Desk.'
+            );
+            alert('Payment request marked as ' + decision.toUpperCase() + '. Opening WhatsApp update...');
+            if (custWa) {
+              openWhatsAppNotify(custWa, waPayload);
+            } else {
+              openWhatsAppNotify(getBranchWhatsapp(b.city), waPayload);
+            }
           });
         }
 
@@ -4204,6 +4275,18 @@
                 escapeHtml(sb.city) + ' &bull; Total ₹' + Number(sb.totalPrice || 0).toLocaleString('en-IN');
               document.getElementById('reschedReason').value = '';
               document.getElementById('rescheduleModal').classList.add('open');
+            }
+            return;
+          }
+
+          var waBookingBtn = e.target.closest('[data-wa-booking]');
+          if (waBookingBtn) {
+            var wb = state.bookings.find(function (x) { return x.id === waBookingBtn.getAttribute('data-wa-booking'); });
+            if (wb) {
+              var prStatus = (wb.paymentRequest && wb.paymentRequest.status) ? wb.paymentRequest.status.toUpperCase() : 'PENDING';
+              var msg = buildBookingWhatsAppMessage(wb, 'Booking Status (' + prStatus + ')', '');
+              var destWa = (state.role === 'admin' && toWaPhone(wb.customerPhone)) ? toWaPhone(wb.customerPhone) : getBranchWhatsapp(wb.city);
+              openWhatsAppNotify(destWa, msg);
             }
             return;
           }
