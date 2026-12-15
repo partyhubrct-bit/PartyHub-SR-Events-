@@ -991,6 +991,27 @@
       line-height: 1.45;
     }
 
+    .badge-pending {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-rejected {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .remark-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.73rem;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1228,21 +1249,30 @@
 
               <div class="split-box" id="paymentSplitBox"></div>
 
-              <label for="paymentMethodSelect">Payment Method</label>
-              <select id="paymentMethodSelect">
-                <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
-                <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
-                <option value="Credit / Debit Card">Credit / Debit Card</option>
-                <option value="Cash at Branch / Venue">Cash at Branch / Venue</option>
-              </select>
+              <div class="alert-info">
+                <strong>Step 1 — Request Initial Payment First:</strong> Submit your booking and initial payment request below. Payment methods unlock in <strong>My Events</strong> as soon as Admin accepts your payment request.
+              </div>
 
-              <label for="initialPaidInput">Initial Advance Amount Paid Now (₹)</label>
-              <input id="initialPaidInput" type="number" min="0" placeholder="Enter advance amount paid (e.g. 20%)" />
+              <label for="initialPaidInput">Requested Initial Advance Amount (₹)</label>
+              <input id="initialPaidInput" type="number" min="0" placeholder="Enter initial advance amount (e.g. 20%)" />
 
-              <label for="paymentRefInput">Transaction / Advance Reference ID</label>
-              <input id="paymentRefInput" type="text" placeholder="Optional UPI Ref # or Cash Receipt #" />
+              <label for="customerPayNoteInput">Customer Note / Request Details (Optional)</label>
+              <input id="customerPayNoteInput" type="text" placeholder="e.g., Will pay via UPI once admin approves" />
 
-              <div class="alert-info" id="officialPaymentInfo"></div>
+              <div id="unlockedPaymentSection" class="hidden">
+                <label for="paymentMethodSelect">Payment Method (Unlocked After Admin Approval)</label>
+                <select id="paymentMethodSelect">
+                  <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
+                  <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
+                  <option value="Credit / Debit Card">Credit / Debit Card</option>
+                  <option value="Cash at Branch / Venue">Cash at Branch / Venue</option>
+                </select>
+
+                <label for="paymentRefInput">Transaction / Advance Reference ID</label>
+                <input id="paymentRefInput" type="text" placeholder="Optional UPI Ref # or Cash Receipt #" />
+
+                <div class="alert-info" id="officialPaymentInfo"></div>
+              </div>
 
               <div class="split-box" style="background:#f0f9ff; font-size:0.75rem; line-height:1.45;">
                 <strong>What to Expect on Event Day (Setup, Venue &amp; Payments):</strong><br />
@@ -1701,22 +1731,28 @@
         <div id="payBalSummary" class="split-box"></div>
         <input type="hidden" id="payBalBookingId" value="" />
 
-        <label for="payBalAmount">Amount to Pay Now (₹)</label>
+        <label for="payBalAmount">Amount to Pay / Request (₹)</label>
         <input id="payBalAmount" type="number" min="1" />
 
-        <label for="payBalMethod">Payment Method</label>
-        <select id="payBalMethod">
-          <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
-          <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
-          <option value="Credit / Debit Card">Credit / Debit Card</option>
-          <option value="Cash at Venue / Branch">Cash at Venue / Branch</option>
-        </select>
+        <div id="payBalUnlockedFields" class="hidden">
+          <label for="payBalMethod">Payment Method</label>
+          <select id="payBalMethod">
+            <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
+            <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
+            <option value="Credit / Debit Card">Credit / Debit Card</option>
+            <option value="Cash at Venue / Branch">Cash at Venue / Branch</option>
+          </select>
 
-        <label for="payBalRef">Transaction / Receipt Reference ID</label>
-        <input id="payBalRef" type="text" placeholder="Enter UPI Ref # or Receipt #" />
+          <label for="payBalRef">Transaction / Receipt Reference ID</label>
+          <input id="payBalRef" type="text" placeholder="Enter UPI Ref # or Receipt #" />
 
-        <div class="alert-info" id="payBalOfficialInfo"></div>
-        <button type="button" id="submitPayBalanceBtn" class="btn btn-success" style="width:100%;">Submit Balance Payment</button>
+          <div class="alert-info" id="payBalOfficialInfo"></div>
+        </div>
+
+        <label for="payBalRemarkInput">Customer Note / Remark</label>
+        <input id="payBalRemarkInput" type="text" placeholder="Optional note for admin" />
+
+        <button type="button" id="submitPayBalanceBtn" class="btn btn-success" style="width:100%;">Submit Payment Request</button>
       </div>
     </div>
 
@@ -1835,6 +1871,76 @@
           <button type="button" id="copyReceiptBtn" class="btn btn-outline">Copy Receipt</button>
           <button type="button" id="shareReceiptWaBtn" class="btn btn-success">Share on WhatsApp</button>
         </div>
+      </div>
+    </div>
+
+    <!-- ADMIN EDIT / RESCHEDULE BOOKING MODAL -->
+    <div id="adminEditBookingModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Edit / Reschedule Customer Booking</strong>
+          <button type="button" id="closeAdminEditBkBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <input type="hidden" id="adminEditBkId" value="" />
+        <div id="adminEditBkLabel" class="split-box"></div>
+
+        <div class="row-2">
+          <div>
+            <label for="adminEditBkDate">Event Date</label>
+            <input id="adminEditBkDate" type="date" />
+          </div>
+          <div>
+            <label for="adminEditBkSlot">Slot</label>
+            <select id="adminEditBkSlot">
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="adminEditBkTime">Exact Time</label>
+            <input id="adminEditBkTime" type="time" />
+          </div>
+          <div>
+            <label for="adminEditBkTotal">Total Price (₹)</label>
+            <input id="adminEditBkTotal" type="number" min="0" />
+          </div>
+        </div>
+
+        <label for="adminEditBkVenue">Venue Address</label>
+        <input id="adminEditBkVenue" type="text" />
+
+        <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin-bottom:10px; cursor:pointer;">
+          <input id="adminClearChangeReqChk" type="checkbox" checked style="width:auto; margin:0;" />
+          <span>Mark customer reschedule/change request as resolved</span>
+        </label>
+
+        <button type="button" id="saveAdminEditBkBtn" class="btn btn-primary" style="width:100%;">Save Booking Changes</button>
+      </div>
+    </div>
+
+    <!-- ADMIN PAYMENT REQUEST REVIEW MODAL (ACCEPT / REJECT WITH REMARKS) -->
+    <div id="adminPayReqModal" class="sheet-backdrop">
+      <div class="sheet-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:0.96rem;">Review Customer Payment Request</strong>
+          <button type="button" id="closeAdminPayReqBtn" class="btn btn-outline btn-xs">✕</button>
+        </div>
+        <input type="hidden" id="adminPayReqBkId" value="" />
+        <div id="adminPayReqSummary" class="split-box"></div>
+
+        <label for="adminPayReqDecision">Decision</label>
+        <select id="adminPayReqDecision">
+          <option value="accepted">Accept Payment Request (Unlock Payment Method for Customer)</option>
+          <option value="rejected">Reject Payment Request (Hold Payment Method)</option>
+        </select>
+
+        <label for="adminPayReqRemark">Admin Remark (Visible to Customer)</label>
+        <textarea id="adminPayReqRemark" placeholder="Write reason or payment instructions for customer..."></textarea>
+
+        <button type="button" id="submitAdminPayReqBtn" class="btn btn-primary" style="width:100%;">Save Decision &amp; Remark</button>
       </div>
     </div>
   </div>
@@ -2564,6 +2670,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             bookingId: booking.id,
+            zohoInvoiceId: booking.zohoInvoiceId || '',
             customerName: booking.customerName,
             customerPhone: booking.customerPhone,
             date: booking.date,
@@ -2689,17 +2796,7 @@
       }
 
       function buildBookingRecord(draft, total, mode) {
-        var paid = Math.min(total, Math.max(0, Number(draft.paidAmount) || 0));
-        var history = [];
-        if (paid > 0) {
-          history.push({
-            date: todayIstString(),
-            amount: paid,
-            method: draft.paymentMethod,
-            ref: draft.paymentRef || 'Initial Advance',
-            note: mode === 'auto' ? 'Booking Advance' : 'Pending Verification'
-          });
-        }
+        var requestedAmt = Math.min(total, Math.max(0, Number(draft.paidAmount) || 0));
         var record = {
           id: 'b_' + Date.now(),
           createdAt: Date.now(),
@@ -2715,15 +2812,20 @@
           travelFee: Math.max(0, Number(draft.travelFee) || 0),
           travelLabel: draft.travelLabel || 'Town Limits (Free)',
           totalPrice: total,
-          paidAmount: paid,
-          paymentHistory: history,
-          reminderNote: (total - paid) > 0 ? 'Balance ₹' + (total - paid).toLocaleString('en-IN') + ' due before event completion.' : '',
+          paidAmount: 0,
+          paymentHistory: [],
+          paymentRequest: {
+            amount: requestedAmt,
+            status: 'pending',
+            remark: 'Waiting for admin to review and accept your initial payment request.',
+            customerNote: draft.customerPayNote || ''
+          },
+          reminderNote: total > 0 ? 'Initial payment request pending admin acceptance.' : '',
           eSign: draft.eSign,
-          adminApproved: mode === 'auto',
+          adminApproved: false,
           botMode: mode,
           zohoInvoiceId: ''
         };
-        syncBookingToZoho(record);
         return record;
       }
 
@@ -2733,9 +2835,12 @@
         var city = document.getElementById('filterCity').value;
         var venueAddress = document.getElementById('bookingVenueAddress').value.trim();
         var exactTime = document.getElementById('customExactTime').value;
-        var paymentMethod = document.getElementById('paymentMethodSelect').value;
+        var paymentMethodEl = document.getElementById('paymentMethodSelect');
+        var paymentMethod = paymentMethodEl ? paymentMethodEl.value : 'UPI (PhonePe / GPay / Paytm)';
         var initialPaid = Math.max(0, Number(document.getElementById('initialPaidInput').value) || 0);
-        var paymentRef = document.getElementById('paymentRefInput').value.trim();
+        var paymentRefEl = document.getElementById('paymentRefInput');
+        var paymentRef = paymentRefEl ? paymentRefEl.value.trim() : '';
+        var customerPayNote = (document.getElementById('customerPayNoteInput').value || '').trim();
         var needsFog = document.getElementById('needsFogMachineChk').checked || state.cart.some(function (it) {
           return /fog|dmx/i.test(String(it.title || '') + ' ' + String(it.details || ''));
         });
@@ -2760,6 +2865,7 @@
           paymentMethod: paymentMethod,
           paidAmount: initialPaid,
           paymentRef: paymentRef,
+          customerPayNote: customerPayNote,
           needsFogMachine: needsFog,
           eSign: eSign
         };
@@ -2806,8 +2912,9 @@
 
         state.cart = [];
         document.getElementById('customerESign').value = '';
-        document.getElementById('paymentRefInput').value = '';
+        if (paymentRefEl) paymentRefEl.value = '';
         document.getElementById('initialPaidInput').value = '';
+        if (document.getElementById('customerPayNoteInput')) document.getElementById('customerPayNoteInput').value = '';
         document.getElementById('needsFogMachineChk').checked = false;
         saveData();
         checkSlotAvailability();
@@ -2859,9 +2966,24 @@
           var total = Number(b.totalPrice);
           var paid = Number(b.paidAmount || 0);
           var balance = Math.max(0, total - paid);
-          var statusBadge = balance === 0
-            ? '<span class="badge badge-paid">✓ 100% Fully Paid</span>'
-            : '<span class="badge badge-due">Balance Due: ₹' + balance.toLocaleString('en-IN') + '</span>';
+          var pr = b.paymentRequest || { amount: Math.round(total * 0.2), status: 'pending', remark: 'Pending admin review' };
+          var isAccepted = pr.status === 'accepted';
+          var isRejected = pr.status === 'rejected';
+
+          var reqBadge = isAccepted
+            ? '<span class="badge badge-paid">✓ Payment Accepted</span>'
+            : (isRejected
+                ? '<span class="badge badge-rejected">✕ Payment Rejected</span>'
+                : '<span class="badge badge-pending">⏳ Request Pending</span>');
+
+          var decorListHtml = (b.items || []).map(function (it) {
+            return (
+              '<div style="margin-top:5px; padding:6px 8px; background:#fff; border:1px solid #e2e8f0; border-radius:9px;">' +
+                '<div style="font-weight:700; font-size:0.76rem; color:var(--text);">' + escapeHtml(it.title) + ' — ₹' + Number(it.price || 0).toLocaleString('en-IN') + '</div>' +
+                (it.details ? '<div class="srv-details" style="margin-bottom:0; font-size:0.71rem;">' + escapeHtml(it.details) + '</div>' : '') +
+              '</div>'
+            );
+          }).join('');
 
           var historyHtml = (b.paymentHistory || []).map(function (p) {
             return '<div style="font-size:0.72rem; color:var(--success);">&bull; Paid <strong>₹' + Number(p.amount).toLocaleString('en-IN') + '</strong> via ' + escapeHtml(p.method) + ' (' + escapeHtml(p.ref || '') + ') on ' + escapeHtml(p.date) + '</div>';
@@ -2870,20 +2992,24 @@
           return (
             '<div style="padding:12px; border:1px solid var(--border); border-radius:14px; background:#f8fafc; margin-bottom:10px;">' +
               '<div style="display:flex; justify-content:space-between; gap:6px; align-items:flex-start;">' +
-                '<strong style="color:var(--text); font-size:0.88rem;">' + b.items.map(function (i) { return escapeHtml(i.title); }).join(' + ') + '</strong>' +
-                statusBadge +
+                '<strong style="color:var(--text); font-size:0.88rem;">Event on ' + escapeHtml(b.date) + ' &bull; ' + escapeHtml(b.slot) + ' (' + escapeHtml(b.exactTime) + ')</strong>' +
+                reqBadge +
               '</div>' +
               '<div style="font-size:0.76rem; margin-top:4px; line-height:1.45;">' +
-                'Date: <strong>' + escapeHtml(b.date) + '</strong> &bull; <strong>' + escapeHtml(b.slot) + ' (' + escapeHtml(b.exactTime) + ')</strong><br />' +
-                escapeHtml(b.city) + ', ' + escapeHtml(b.district || '') + '<br />' +
-                'Total: <strong>₹' + total.toLocaleString('en-IN') + '</strong> &bull; Paid: <strong style="color:var(--success);">₹' + paid.toLocaleString('en-IN') + '</strong> &bull; Balance: <strong style="color:var(--danger);">₹' + balance.toLocaleString('en-IN') + '</strong><br />' +
+                'Venue: <strong>' + escapeHtml(b.venueAddress || b.city) + '</strong>, ' + escapeHtml(b.city) + ', ' + escapeHtml(b.district || '') + '<br />' +
+                'Total: <strong>₹' + total.toLocaleString('en-IN') + '</strong> &bull; Requested Advance: <strong>₹' + Number(pr.amount || 0).toLocaleString('en-IN') + '</strong> &bull; Paid: <strong style="color:var(--success);">₹' + paid.toLocaleString('en-IN') + '</strong> &bull; Balance: <strong style="color:var(--danger);">₹' + balance.toLocaleString('en-IN') + '</strong><br />' +
                 'E-Sign: <strong>' + escapeHtml(b.eSign) + '</strong> &bull; ' + (b.adminApproved ? '✓ Verified by Admin' : 'Pending Admin Sign') +
+              '</div>' +
+              '<div style="margin-top:6px;"><strong style="font-size:0.74rem; color:var(--primary-dark);">Submitted Decor Details:</strong>' + decorListHtml + '</div>' +
+              '<div class="remark-box">' +
+                '<strong>Admin Status &amp; Remark:</strong> ' + escapeHtml(pr.remark || (isAccepted ? 'Accepted — payment method unlocked.' : (isRejected ? 'Rejected — contact branch desk.' : 'Pending admin review.'))) +
+                (isAccepted ? '<br /><strong>Official UPI:</strong> ' + escapeHtml(state.settings.upi) + ' | <strong>Bank:</strong> ' + escapeHtml(state.settings.bank) : '') +
               '</div>' +
               (balance > 0 && b.reminderNote ? '<div class="alert-warn" style="margin-top:6px; margin-bottom:6px; font-size:0.73rem;">🔔 Reminder: ' + escapeHtml(b.reminderNote) + '</div>' : '') +
               (historyHtml ? '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">' + historyHtml + '</div>' : '') +
               (b.changeRequest ? '<div class="alert-info" style="margin-top:6px; margin-bottom:4px; font-size:0.72rem;">📋 <strong>Change Request:</strong> ' + escapeHtml(b.changeRequest) + '</div>' : '') +
               '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
-                (balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay Balance (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
+                (isAccepted && balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">💳 Pay via Unlocked Method (₹' + balance.toLocaleString('en-IN') + ')</button>' : '') +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-receipt="' + b.id + '">🧾 Receipt &amp; E-Agreement</button>' +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-resched="' + b.id + '">📅 Reschedule / Cancel</button>' +
                 '<button type="button" class="btn btn-outline btn-xs" data-open-booking="' + b.id + '">🔍 Photo</button>' +
@@ -2899,14 +3025,20 @@
         var total = Number(b.totalPrice);
         var paid = Number(b.paidAmount || 0);
         var balance = Math.max(0, total - paid);
+        var pr = b.paymentRequest || { status: 'pending', amount: Math.round(total * 0.2) };
+        var isAccepted = pr.status === 'accepted';
         document.getElementById('payBalBookingId').value = b.id;
         document.getElementById('payBalSummary').innerHTML =
           '<strong>' + escapeHtml(b.customerName) + '</strong> (' + escapeHtml(b.date) + ')<br />' +
           'Total: ₹' + total.toLocaleString('en-IN') + ' | Paid: ₹' + paid.toLocaleString('en-IN') + ' | <strong>Remaining Balance: ₹' + balance.toLocaleString('en-IN') + '</strong>';
         document.getElementById('payBalAmount').value = balance;
         document.getElementById('payBalAmount').max = balance;
-        document.getElementById('payBalRef').value = '';
+        if (document.getElementById('payBalRef')) document.getElementById('payBalRef').value = '';
+        if (document.getElementById('payBalRemarkInput')) document.getElementById('payBalRemarkInput').value = '';
+        var unlockedEl = document.getElementById('payBalUnlockedFields');
+        if (unlockedEl) unlockedEl.classList.toggle('hidden', !isAccepted);
         document.getElementById('payBalOfficialInfo').innerHTML = '<strong>Official UPI:</strong> ' + escapeHtml(state.settings.upi) + ' | Ph: ' + escapeHtml(state.settings.phone);
+        document.getElementById('submitPayBalanceBtn').textContent = isAccepted ? 'Submit Payment' : 'Send Payment Request to Admin';
         document.getElementById('payBalanceModal').classList.add('open');
       }
 
@@ -2918,13 +3050,31 @@
         var paid = Number(b.paidAmount || 0);
         var balance = Math.max(0, total - paid);
         var payAmt = Number(document.getElementById('payBalAmount').value) || 0;
-        var method = document.getElementById('payBalMethod').value;
-        var ref = document.getElementById('payBalRef').value.trim();
+        var remark = (document.getElementById('payBalRemarkInput') ? document.getElementById('payBalRemarkInput').value : '').trim();
+        var pr = b.paymentRequest || { status: 'pending', amount: payAmt, remark: '' };
 
         if (payAmt <= 0 || payAmt > balance) {
-          alert('Please enter a valid payment amount up to ₹' + balance.toLocaleString('en-IN') + '.');
+          alert('Please enter a valid amount up to ₹' + balance.toLocaleString('en-IN') + '.');
           return;
         }
+
+        if (pr.status !== 'accepted') {
+          b.paymentRequest = {
+            amount: payAmt,
+            status: 'pending',
+            remark: 'Waiting for admin to accept payment request.',
+            customerNote: remark
+          };
+          saveData();
+          document.getElementById('payBalanceModal').classList.remove('open');
+          if (state.role === 'customer') renderCustomerBookings();
+          if (state.role === 'admin') renderAdminBookings();
+          alert('Payment request of ₹' + payAmt.toLocaleString('en-IN') + ' sent to Admin. Payment method unlocks once accepted.');
+          return;
+        }
+
+        var method = document.getElementById('payBalMethod').value;
+        var ref = document.getElementById('payBalRef').value.trim();
 
         b.paidAmount = paid + payAmt;
         if (!Array.isArray(b.paymentHistory)) b.paymentHistory = [];
@@ -2933,7 +3083,7 @@
           amount: payAmt,
           method: method,
           ref: ref || 'Balance Payment',
-          note: (b.paidAmount >= total) ? 'Final Settlement' : 'Installment Payment'
+          note: remark || ((b.paidAmount >= total) ? 'Final Settlement' : 'Installment Payment')
         });
 
         var newBal = Math.max(0, total - b.paidAmount);
@@ -3269,9 +3419,11 @@
               '</div>' +
               '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-primary btn-xs" data-open-booking="' + b.id + '">🔍 Max Photo</button>' +
-                (balance > 0 ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">+ Record Payment</button>' : '<span class="badge badge-paid">✓ Settled</span>') +
+                '<button type="button" class="btn btn-outline btn-xs" data-review-payreq="' + b.id + '">💬 Payment Req (' + escapeHtml(((b.paymentRequest && b.paymentRequest.status) || 'pending')) + ')</button>' +
+                (balance > 0 && ((b.paymentRequest && b.paymentRequest.status) === 'accepted') ? '<button type="button" class="btn btn-success btn-xs" data-pay-balance="' + b.id + '">+ Record Payment</button>' : (balance === 0 ? '<span class="badge badge-paid">✓ Settled</span>' : '')) +
                 (balance > 0 ? '<button type="button" class="btn btn-outline btn-xs" data-send-reminder="' + b.id + '">🔔 Send Reminder</button>' : '') +
                 (balance > 0 ? '<a href="https://wa.me/91' + escapeHtml(b.customerPhone) + '?text=' + waReminderText + '" target="_blank" rel="noopener" class="btn btn-outline btn-xs">WhatsApp Due</a>' : '') +
+                '<button type="button" class="btn btn-outline btn-xs" data-admin-edit-bk="' + b.id + '">✏️ Edit Slot/Date</button>' +
                 '<button type="button" class="btn ' + (b.adminApproved ? 'btn-primary' : 'btn-outline') + ' btn-xs" data-approve-booking="' + b.id + '">' + (b.adminApproved ? '✓ E-Signed' : 'Counter-Sign') + '</button>' +
               '</div>' +
             '</div>'
@@ -3544,6 +3696,81 @@
         document.getElementById('shareReceiptWaBtn').addEventListener('click', function () {
           var txt = document.getElementById('receiptContent').innerText;
           window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        });
+        document.getElementById('closeAdminEditBkBtn').addEventListener('click', function () {
+          document.getElementById('adminEditBookingModal').classList.remove('open');
+        });
+        document.getElementById('adminEditBookingModal').addEventListener('click', function (e) {
+          if (e.target.id === 'adminEditBookingModal') document.getElementById('adminEditBookingModal').classList.remove('open');
+        });
+        var closePayReqBtn = document.getElementById('closeAdminPayReqBtn');
+        if (closePayReqBtn) {
+          closePayReqBtn.addEventListener('click', function () {
+            document.getElementById('adminPayReqModal').classList.remove('open');
+          });
+        }
+        var payReqModal = document.getElementById('adminPayReqModal');
+        if (payReqModal) {
+          payReqModal.addEventListener('click', function (e) {
+            if (e.target.id === 'adminPayReqModal') payReqModal.classList.remove('open');
+          });
+        }
+        var submitPayReqBtn = document.getElementById('submitAdminPayReqBtn');
+        if (submitPayReqBtn) {
+          submitPayReqBtn.addEventListener('click', function () {
+            var bid = document.getElementById('adminPayReqBkId').value;
+            var b = state.bookings.find(function (x) { return x.id === bid; });
+            if (!b) return;
+            var decision = document.getElementById('adminPayReqDecision').value;
+            var remark = document.getElementById('adminPayReqRemark').value.trim();
+            var prevReq = b.paymentRequest || { amount: Math.round(Number(b.totalPrice || 0) * 0.2) };
+            b.paymentRequest = {
+              amount: prevReq.amount,
+              status: decision,
+              remark: remark || (decision === 'accepted'
+                ? 'Accepted by Admin. Payment method is now unlocked for you.'
+                : 'Rejected by Admin. Please contact Help Desk.'),
+              customerNote: prevReq.customerNote || ''
+            };
+            b.adminApproved = (decision === 'accepted');
+            if (decision === 'accepted') {
+              b.reminderNote = 'Payment request accepted — complete payment via unlocked method.';
+              syncBookingToZoho(b);
+            } else {
+              b.reminderNote = 'Payment request rejected — check admin remark.';
+            }
+            saveData();
+            document.getElementById('adminPayReqModal').classList.remove('open');
+            renderAdminBookings();
+            renderCustomerBookings();
+            alert('Payment request marked as ' + decision.toUpperCase() + '.');
+          });
+        }
+
+        document.getElementById('saveAdminEditBkBtn').addEventListener('click', function () {
+          var bid = document.getElementById('adminEditBkId').value;
+          var b = state.bookings.find(function (x) { return x.id === bid; });
+          if (!b) return;
+          var newDate = document.getElementById('adminEditBkDate').value;
+          var newSlot = document.getElementById('adminEditBkSlot').value;
+          var newTime = document.getElementById('adminEditBkTime').value;
+          var newTotal = Math.max(0, Number(document.getElementById('adminEditBkTotal').value) || 0);
+          var newVenue = document.getElementById('adminEditBkVenue').value.trim();
+          if (newDate) b.date = newDate;
+          if (newSlot) b.slot = newSlot;
+          if (newTime) b.exactTime = newTime;
+          b.totalPrice = newTotal;
+          if (newVenue) b.venueAddress = newVenue;
+          if (document.getElementById('adminClearChangeReqChk').checked) {
+            b.changeRequest = '';
+          }
+          var rem = Math.max(0, b.totalPrice - Number(b.paidAmount || 0));
+          b.reminderNote = rem > 0 ? 'Balance ₹' + rem.toLocaleString('en-IN') + ' due before event completion.' : '';
+          saveData();
+          document.getElementById('adminEditBookingModal').classList.remove('open');
+          renderAdminBookings();
+          renderAnalytics();
+          alert('Booking updated successfully!');
         });
         document.getElementById('customQuoteModal').addEventListener('click', function (e) {
           if (e.target.id === 'customQuoteModal') document.getElementById('customQuoteModal').classList.remove('open');
@@ -3890,6 +4117,41 @@
             state.services = state.services.filter(function (s) { return s.id !== id; });
             saveData();
             renderAdminServices();
+            return;
+          }
+
+          var reviewPayReqBtn = e.target.closest('[data-review-payreq]');
+          if (reviewPayReqBtn) {
+            var pb = state.bookings.find(function (x) { return x.id === reviewPayReqBtn.getAttribute('data-review-payreq'); });
+            if (pb) {
+              var pr = pb.paymentRequest || { amount: Math.round(Number(pb.totalPrice || 0) * 0.2), status: 'pending', remark: '' };
+              document.getElementById('adminPayReqBkId').value = pb.id;
+              document.getElementById('adminPayReqSummary').innerHTML =
+                '<strong>' + escapeHtml(pb.customerName) + '</strong> (' + escapeHtml(pb.customerPhone) + ')<br />' +
+                'Event: ' + escapeHtml(pb.date) + ' &bull; ' + escapeHtml(pb.slot) + ' (' + escapeHtml(pb.city) + ')<br />' +
+                'Total: ₹' + Number(pb.totalPrice || 0).toLocaleString('en-IN') + ' | <strong>Requested Advance: ₹' + Number(pr.amount || 0).toLocaleString('en-IN') + '</strong>' +
+                (pr.customerNote ? '<br />Customer Note: ' + escapeHtml(pr.customerNote) : '');
+              document.getElementById('adminPayReqDecision').value = pr.status === 'rejected' ? 'rejected' : 'accepted';
+              document.getElementById('adminPayReqRemark').value = pr.remark || '';
+              document.getElementById('adminPayReqModal').classList.add('open');
+            }
+            return;
+          }
+
+          var adminEditBkBtn = e.target.closest('[data-admin-edit-bk]');
+          if (adminEditBkBtn) {
+            var eb = state.bookings.find(function (x) { return x.id === adminEditBkBtn.getAttribute('data-admin-edit-bk'); });
+            if (eb) {
+              document.getElementById('adminEditBkId').value = eb.id;
+              document.getElementById('adminEditBkLabel').innerHTML =
+                '<strong>' + escapeHtml(eb.customerName) + '</strong> (' + escapeHtml(eb.customerPhone) + ') &bull; ' + escapeHtml(eb.city);
+              document.getElementById('adminEditBkDate').value = eb.date || '';
+              document.getElementById('adminEditBkSlot').value = eb.slot || 'Morning';
+              document.getElementById('adminEditBkTime').value = eb.exactTime || '10:00';
+              document.getElementById('adminEditBkTotal').value = Number(eb.totalPrice || 0);
+              document.getElementById('adminEditBkVenue').value = eb.venueAddress || '';
+              document.getElementById('adminEditBookingModal').classList.add('open');
+            }
             return;
           }
 
