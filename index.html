@@ -1012,6 +1012,357 @@
       line-height: 1.4;
     }
 
+
+    /* === INTERACTIVE PULL-CORD LAMP LOGIN STAGE (REPLICATED FROM REFERENCE VIDEO) === */
+    .lamp-stage {
+      --hue: 45;
+      --lamp-on: 0;
+      background: radial-gradient(circle at 28% 22%, hsla(var(--hue), 90%, 55%, calc(0.18 * var(--lamp-on))), #0b0e13 68%);
+      border-radius: 22px;
+      padding: 18px 14px 20px;
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.55);
+      transition: background 0.45s ease;
+    }
+
+    .lamp-brand-top {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .lamp-brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #e2e8f0;
+      text-shadow: 0 2px 14px hsla(var(--hue), 90%, 60%, calc(0.35 * var(--lamp-on)));
+    }
+
+    .lamp-brand-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .lamp-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lamp-visual-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .lamp-svg {
+      width: 195px;
+      height: 225px;
+      overflow: visible;
+    }
+
+    .lamp-cone {
+      opacity: calc(0.92 * var(--lamp-on));
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .lamp-bulb-glow {
+      opacity: var(--lamp-on);
+      transition: opacity 0.3s ease;
+    }
+
+    .lamp-cord-group {
+      cursor: pointer;
+      transform-origin: 128px 66px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lamp-cord-group.pulled {
+      transform: translateY(14px);
+    }
+
+    .lamp-hint {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-top: -4px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .lamp-login-card {
+      width: 100%;
+      background: rgba(17, 22, 31, 0.92);
+      border: 1px solid hsla(var(--hue), 85%, 60%, calc(0.16 + 0.45 * var(--lamp-on)));
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px hsla(var(--hue), 90%, 55%, calc(0.22 * var(--lamp-on)));
+      opacity: calc(0.34 + 0.66 * var(--lamp-on));
+      transform: translateY(calc((1 - var(--lamp-on)) * 6px));
+      pointer-events: auto;
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .lamp-kicker {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: hsl(var(--hue), 88%, 62%);
+      font-weight: 800;
+    }
+
+    .lamp-welcome {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .lamp-subtext {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .lamp-mode-tabs {
+      display: flex;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+    }
+
+    .lamp-tab-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+      position: relative;
+    }
+
+    .lamp-tab-btn.active {
+      color: #ffffff;
+    }
+
+    .lamp-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 2px;
+      background: hsl(var(--hue), 90%, 58%);
+      border-radius: 2px;
+    }
+
+    .lamp-stage label {
+      color: #cbd5e1;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      font-size: 0.74rem;
+    }
+
+    .lamp-stage input {
+      background: rgba(10, 14, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+
+    .lamp-stage input:focus {
+      border-color: hsl(var(--hue), 90%, 58%);
+      background: #090d14;
+    }
+
+    .lamp-accent-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #0b0e13;
+      background: linear-gradient(135deg, hsl(var(--hue), 92%, 62%), hsl(var(--hue), 85%, 48%));
+      box-shadow: 0 8px 22px hsla(var(--hue), 90%, 52%, 0.36);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .lamp-accent-btn:active {
+      transform: scale(0.98);
+    }
+
+    .lamp-demo-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* === POST-LOGIN HIERARCHICAL MAIN ICONS & SUB-RANGE ICONS === */
+    .hub-main-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+
+    .hub-main-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.07);
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hub-main-tile:active {
+      transform: scale(0.96);
+    }
+
+    .hub-main-tile.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
+    }
+
+    .hub-main-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .hub-main-ico svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .hub-main-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .hub-main-sub {
+      font-size: 0.64rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sub-hub-panel {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 11px;
+      margin-bottom: 11px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.07);
+    }
+
+    .sub-hub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sub-hub-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .sub-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .sub-range-tile {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 9px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+
+    .sub-range-tile:active {
+      transform: scale(0.97);
+    }
+
+    .sub-range-tile.active {
+      background: #e0f2fe;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+    }
+
+    .sub-range-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sub-range-ico svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .sub-range-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .sub-range-desc {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1029,7 +1380,7 @@
         </div>
       </div>
       <div class="header-btns">
-        <button type="button" id="helpDeskBtn" class="h-btn">Help</button>
+        <button type="button" id="helpDeskBtn" class="h-btn hidden">Help</button>
         <button type="button" id="adminLoginBtn" class="h-btn">Admin</button>
         <button type="button" id="logoutBtn" class="h-btn hidden">Logout</button>
       </div>
@@ -1038,63 +1389,84 @@
     <!-- NATURALLY SCROLLABLE APP VIEWPORT -->
     <main class="app-body" id="appBody">
 
-      <!-- 1. HOME SCREEN: CENTERED CUSTOMER LOGIN + BRANCHES -->
+      <!-- 1. FRONT PAGE: ONLY CUSTOMER LOGIN (INTERACTIVE PULL-CORD LAMP DESIGN) + TOP ADMIN BUTTON -->
       <section id="customerLoginCard">
-        <div class="gfx-banner">
-          <div class="gfx-banner-icon grad-offers">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path>
-              <path d="M19 15l1 2.2L22 18l-2 1-1 2-1-2-2-1 2.2-1L19 15z"></path>
-            </svg>
+        <div id="lampStage" class="lamp-stage">
+          <div class="lamp-brand-top">
+            <div class="lamp-brand-title">PartyHub - SR Events</div>
+            <div class="lamp-brand-sub">EVENT STYLING &amp; CELEBRATION STUDIO</div>
           </div>
-          <div>
-            <div class="gfx-banner-title">Book Dream Events in 2 Minutes</div>
-            <div class="gfx-banner-sub">2D/3D Themes, Balloon Decor, Grand Entries, Catering &amp; Rentals across Annamayya &amp; Kadapa Districts.</div>
-          </div>
-        </div>
 
-        <div class="card">
-          <div class="gfx-sec-head">
-            <span class="gfx-mini-ico grad-events">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          <div class="lamp-layout">
+            <div class="lamp-visual-wrap">
+              <svg class="lamp-svg" viewBox="0 0 220 245" fill="none" aria-label="Interactive Desk Lamp">
+                <defs>
+                  <linearGradient id="lampLightCone" x1="105" y1="72" x2="105" y2="235" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="hsl(45, 95%, 65%)" stop-opacity="0.55" id="coneStopTop" />
+                    <stop offset="65%" stop-color="hsl(45, 95%, 55%)" stop-opacity="0.16" id="coneStopMid" />
+                    <stop offset="100%" stop-color="hsl(45, 95%, 50%)" stop-opacity="0" id="coneStopBot" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Light Beam Cone -->
+                <polygon class="lamp-cone" points="72,72 138,72 192,235 18,235" fill="url(#lampLightCone)" />
+
+                <!-- Base -->
+                <ellipse cx="92" cy="226" rx="44" ry="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+                <rect x="64" y="218" width="56" height="8" rx="4" fill="#334155" />
+
+                <!-- Articulated Stand Arms -->
+                <line x1="92" y1="218" x2="62" y2="144" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+                <line x1="62" y1="144" x2="96" y2="70" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+                <circle cx="62" cy="144" r="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="96" cy="70" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+
+                <!-- Lamp Shade -->
+                <path d="M68 72 C68 42, 142 42, 142 72 Z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                <ellipse cx="105" cy="72" rx="37" ry="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Glowing Bulb Rim -->
+                <ellipse id="lampBulbRim" class="lamp-bulb-glow" cx="105" cy="73" rx="31" ry="4.5" fill="#fde047" />
+
+                <!-- Interactive Pull Cord -->
+                <g id="lampCordBtn" class="lamp-cord-group" role="button" tabindex="0" aria-label="Pull the cord to turn on lamp">
+                  <line x1="128" y1="73" x2="128" y2="132" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="128" cy="137" r="5.5" fill="#0f172a" stroke="#facc15" stroke-width="2" id="cordKnob" />
+                </g>
               </svg>
-            </span>
-            <span>Customer Mobile Login</span>
-          </div>
-          <div id="custLoginMsg" class="alert-warn hidden"></div>
+              <div id="lampHintText" class="lamp-hint">Pull the cord</div>
+            </div>
 
-          <label for="custName">Full Name</label>
-          <input id="custName" type="text" placeholder="Enter your full name" autocomplete="name" />
+            <!-- Dark Glass Login Card -->
+            <div class="lamp-login-card" id="lampLoginCard">
+              <div class="lamp-kicker">YOUR CELEBRATION SPACE</div>
+              <div class="lamp-welcome">Welcome</div>
+              <div class="lamp-subtext">Pull the cord to light up &amp; log in to your account</div>
 
-          <label for="custPhone">Mobile Number</label>
-          <input id="custPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" />
+              <div class="lamp-mode-tabs">
+                <button type="button" class="lamp-tab-btn active" id="tabLoginModeBtn">Login</button>
+                <button type="button" class="lamp-tab-btn" id="tabDemoModeBtn">Quick Demo</button>
+              </div>
 
-          <div id="otpSection" class="hidden">
-            <label for="custOtp">Enter 4-Digit OTP (OTP: 1234)</label>
-            <input id="custOtp" type="text" maxlength="4" value="1234" placeholder="1234" />
-          </div>
+              <div id="custLoginMsg" class="alert-warn hidden"></div>
 
-          <button type="button" id="sendOtpBtn" class="btn btn-primary" style="width:100%;">Send OTP</button>
-          <button type="button" id="verifyOtpBtn" class="btn btn-primary hidden" style="width:100%;">Verify OTP &amp; Unlock App</button>
+              <label for="custName">Full Name</label>
+              <input id="custName" type="text" placeholder="Enter your full name" autocomplete="name" />
 
-          <button type="button" id="reviewerDemoBtn" class="btn btn-outline btn-xs" style="width:100%; margin-top:8px;">
-            Google Play Reviewer Demo Fill (9999999999 / OTP 1234)
-          </button>
+              <label for="custPhone">Mobile Number</label>
+              <input id="custPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" />
 
-          <div class="alert-danger">
-            <strong>Payment Caution:</strong> Verify slot availability with Help Desk (9398934021) before transferring any advance. Pay only to official PartyHub - SR Events accounts shown inside the app.
-          </div>
-        </div>
+              <div id="otpSection" class="hidden">
+                <label for="custOtp">Enter 4-Digit OTP (OTP: 1234)</label>
+                <input id="custOtp" type="text" maxlength="4" value="1234" placeholder="1234" />
+              </div>
 
-        <div class="card" style="font-size:0.78rem; line-height:1.5; color:var(--muted);">
-          <div class="section-title" style="margin-bottom:4px;">Our Branches &amp; Service Coverage (AP)</div>
-          <div>&bull; <strong>Rayachoti Branch (PartyHub - SR Events):</strong> Bose Nagar, Opp. CR Reddy College, Rayachoti - 516269 &bull; Covers Rayachoti, Rajampeta, Galiveedu, Lakkireddipalli &amp; Kadapa towns &bull; Ph: <a href="tel:9398934021" style="color:var(--primary-dark); font-weight:700;">9398934021</a></div>
-          <div style="margin-top:5px;">&bull; <strong>Madanapalle Branch (Dildar &amp; SR Events):</strong> Sameera Complex, Bus Stand Rd, Opp. ZP High School, Madanapalle - 517325 &bull; Covers Madanapalle, Pileru, Kalakada, Vayalpad, B. Kothakota &amp; Thamballapalle &bull; Ph: <a href="tel:9951564594" style="color:var(--primary-dark); font-weight:700;">9951564594</a> / <a href="tel:9701849412" style="color:var(--primary-dark); font-weight:700;">97018 49412</a></div>
-          <div class="legal-links">
-            <a href="/privacy-policy.html">Privacy Policy</a>
-            <a href="/delete-account.html">Delete Account &amp; Data</a>
+              <button type="button" id="sendOtpBtn" class="lamp-accent-btn">Send OTP</button>
+              <button type="button" id="verifyOtpBtn" class="lamp-accent-btn hidden">Log In</button>
+
+              <button type="button" id="reviewerDemoBtn" class="lamp-demo-btn">
+                Demo Fill (9999999999 / OTP 1234)
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1119,9 +1491,56 @@
             <input id="dashSearchInput" class="dash-search-input" type="search" placeholder="Search themes, balloons, cold pyro, stalls..." />
           </div>
 
+          <!-- 3 MAIN CATEGORY PARENT ICONS -->
+          <div class="hub-main-grid" id="hubMainGrid">
+            <button type="button" class="hub-main-tile active" data-hub-main="decorations">
+              <span class="hub-main-ico grad-offers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2C8.5 2 6 4.8 6 8.2C6 12 12 16 12 16C12 16 18 12 18 8.2C18 4.8 15.5 2 12 2Z"></path>
+                  <path d="M12 16V22"></path>
+                  <path d="M9 20L12 22L15 20"></path>
+                </svg>
+              </span>
+              <span class="hub-main-title">Decorations</span>
+              <span class="hub-main-sub">₹3k to ₹50k+ Ranges</span>
+            </button>
+
+            <button type="button" class="hub-main-tile" data-hub-main="activities">
+              <span class="hub-main-ico grad-events">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <span class="hub-main-title">Activities</span>
+              <span class="hub-main-sub">Games, Stalls &amp; Entries</span>
+            </button>
+
+            <button type="button" class="hub-main-tile" data-hub-main="flowers">
+              <span class="hub-main-ico grad-wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2a3 3 0 0 1 3 3c0 1.6-3 4-3 4s-3-2.4-3-4a3 3 0 0 1 3-3z"></path>
+                  <path d="M12 22a3 3 0 0 1-3-3c0-1.6 3-4 3-4s3 2.4 3 4a3 3 0 0 1-3 3z"></path>
+                  <path d="M2 12a3 3 0 0 1 3-3c1.6 0 4 3 4 3s-2.4 3-4 3a3 3 0 0 1-3-3z"></path>
+                  <path d="M22 12a3 3 0 0 1-3 3c-1.6 0-4-3-4-3s2.4-3 4-3a3 3 0 0 1 3 3z"></path>
+                </svg>
+              </span>
+              <span class="hub-main-title">Flower Decor</span>
+              <span class="hub-main-sub">Stage, Cradle &amp; Haldi</span>
+            </button>
+          </div>
+
+          <!-- DYNAMIC SUB-ICONS PANEL FOR SELECTED MAIN ICON -->
+          <div class="sub-hub-panel" id="subHubPanel">
+            <div class="sub-hub-head">
+              <span class="sub-hub-title" id="subHubHeading">Decorations — Select Price Range</span>
+              <button type="button" class="btn btn-outline btn-xs" id="showAllHubBtn">Show All</button>
+            </div>
+            <div class="sub-icon-grid" id="subHubGrid"></div>
+          </div>
+
           <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-xs" data-dash-action="wishlist" id="compactWishBtn">♥ Saved (<span id="tileWishCount">0</span>)</button>
-            <button type="button" class="btn btn-outline btn-xs" data-dash-action="offers">🎁 Offers &le; ₹6,500</button>
             <button type="button" class="btn btn-outline btn-xs" data-dash-action="ideas">💡 Ideas</button>
             <button type="button" class="btn btn-outline btn-xs" id="openCustomQuoteBtn">📝 Custom Quote</button>
           </div>
@@ -2104,6 +2523,66 @@
               '• Welcome board & warm focus lighting',
               '• Full setup & dismantling across Rayachoti & Madanapalle'
             ].join('\n')
+          },
+          {
+            id: 's9',
+            category: 'Decorations',
+            occasion: 'Birthday',
+            venue: 'Indoor',
+            title: 'Compact Pastel Balloon Ring & Neon Setup (₹3k–₹5k Range)',
+            price: 4200,
+            photo: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1400&q=90',
+            details: [
+              '• 180 pastel & metallic balloons on 7ft circular arch',
+              '• Happy Birthday LED neon sign + foil number',
+              '• Cake pedestal & 2 warm LED lights',
+              '• Delivery, setup & dismantling included'
+            ].join('\n')
+          },
+          {
+            id: 's10',
+            category: 'Decorations',
+            occasion: 'Birthday',
+            venue: 'Indoor',
+            title: '3D Deluxe Theme Backdrop, Shimmer Wall & Plinths (₹10k–₹20k Range)',
+            price: 15500,
+            photo: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=90',
+            details: [
+              '• 12x10 ft 3D multi-layer theme cutout + sequin shimmer wall',
+              '• 450 organic chrome & pastel balloons + 3 cylinder cake plinths',
+              '• Custom 3D name board + 4 warm LED par lights',
+              '• Complete setup & dismantling included'
+            ].join('\n')
+          },
+          {
+            id: 's11',
+            category: 'Decorations',
+            occasion: 'Wedding / Engagement',
+            venue: 'Indoor',
+            title: 'Grand Luxury 3D Palace / Reception Stage Decor (₹20k–₹50k Range)',
+            price: 35000,
+            photo: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=90',
+            details: [
+              '• 24x12 ft grand 3D architectural stage with floral pillars',
+              '• Royal couple sofa, carpet walkway & chandelier truss lighting',
+              '• 8 warm LED par cans + entrance welcome arch',
+              '• Full crew setup & dismantling across Annamayya & Kadapa'
+            ].join('\n')
+          },
+          {
+            id: 's12',
+            category: 'Decorations',
+            occasion: 'Wedding / Engagement',
+            venue: 'Outdoor',
+            title: 'Bespoke Mega Theme Production (₹50k+ Depends on Theme)',
+            price: 65000,
+            photo: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1400&q=90',
+            details: [
+              '• Custom 3D theme design (Royal Palace, Floral Forest, Bollywood or Fairytale)',
+              '• Full venue ceiling drapes, LED truss lighting, walkway & grand entrance gate',
+              '• Dedicated event designer, cold pyros & DMX512 fog effects',
+              '• Final pricing tailored to venue size & theme complexity'
+            ].join('\n')
           }
         ],
         escalations: [],
@@ -2311,6 +2790,11 @@
         role: null,
         customer: { name: '', phone: '' },
         selectedCategory: 'All',
+        minPriceFilter: 0,
+        maxPriceFilter: Infinity,
+        subKeywordFilter: '',
+        activeMainHub: 'decorations',
+        activeSubHubId: '',
         selectedSlot: '',
         searchQuery: '',
         wishlistOnly: false,
@@ -2452,6 +2936,7 @@
         document.getElementById('customerBottomNav').classList.remove('hidden');
         document.getElementById('adminBottomNav').classList.add('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('helpDeskBtn').classList.remove('hidden');
         document.getElementById('adminLoginBtn').classList.add('hidden');
         document.getElementById('activeCustomerLabel').textContent = state.customer.name;
         applySavedFilters();
@@ -2506,7 +2991,10 @@
       function renderCustomerPackages() {
         var occ = document.getElementById('filterOccasion').value;
         var rawBudget = document.getElementById('filterMaxPrice').value.trim();
-        var maxPrice = rawBudget !== '' && Number(rawBudget) > 0 ? Number(rawBudget) : Infinity;
+        var inputMax = rawBudget !== '' && Number(rawBudget) > 0 ? Number(rawBudget) : Infinity;
+        var minPrice = Number(state.minPriceFilter) || 0;
+        var maxPrice = Math.min(inputMax, state.maxPriceFilter || Infinity);
+        var subKw = String(state.subKeywordFilter || '').trim().toLowerCase();
 
         var q = String(state.searchQuery || '').trim().toLowerCase();
         var wishCountEl = document.getElementById('tileWishCount');
@@ -2518,21 +3006,20 @@
           compactWishBtn.classList.toggle('active', !!state.wishlistOnly);
         }
 
-        var hasActiveFilter = (occ !== 'All') || (maxPrice !== Infinity) || (state.selectedCategory !== 'All') || !!q || state.wishlistOnly;
+        var hasActiveFilter = (occ !== 'All') || (maxPrice !== Infinity) || (minPrice > 0) || (state.selectedCategory !== 'All') || !!q || !!subKw || state.wishlistOnly;
         document.getElementById('filterResetRow').classList.toggle('hidden', !hasActiveFilter);
 
         var filtered = state.services.filter(function (s) {
           var sCat = String(s.category || '').trim();
           var sOcc = String(s.occasion || 'All').trim();
           var sPrice = Number(s.price) || 0;
+          var hay = (String(s.title || '') + ' ' + sCat + ' ' + sOcc + ' ' + String(s.details || '')).toLowerCase();
           if (state.wishlistOnly && state.wishlistIds.indexOf(s.id) === -1) return false;
           if (state.selectedCategory !== 'All' && sCat !== state.selectedCategory) return false;
           if (occ !== 'All' && sOcc !== 'All' && sOcc !== occ) return false;
-          if (sPrice > maxPrice) return false;
-          if (q) {
-            var hay = (String(s.title || '') + ' ' + sCat + ' ' + sOcc + ' ' + String(s.details || '')).toLowerCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
+          if (sPrice < minPrice || sPrice > maxPrice) return false;
+          if (subKw && hay.indexOf(subKw) === -1) return false;
+          if (q && hay.indexOf(q) === -1) return false;
           return true;
         });
 
@@ -3190,6 +3677,7 @@
         document.getElementById('adminView').classList.remove('hidden');
         document.getElementById('adminBottomNav').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('helpDeskBtn').classList.remove('hidden');
         document.getElementById('adminLoginBtn').classList.add('hidden');
         populateSettingsForm();
         renderAdminServices();
@@ -3604,6 +4092,7 @@
         document.getElementById('adminLoginCard').classList.add('hidden');
         document.getElementById('customerLoginCard').classList.remove('hidden');
         document.getElementById('logoutBtn').classList.add('hidden');
+        document.getElementById('helpDeskBtn').classList.add('hidden');
         document.getElementById('adminLoginBtn').classList.remove('hidden');
         document.getElementById('otpSection').classList.add('hidden');
         document.getElementById('sendOtpBtn').classList.remove('hidden');
@@ -3616,7 +4105,145 @@
         scrollTopPage();
       }
 
+      var HUB_CONFIG = {
+        decorations: {
+          heading: 'Decorations — Select Price Range',
+          items: [
+            { id: 'dec_3_5', name: '₹3k – ₹5k Decor', desc: 'Pastel ring, neon & cake table', grad: 'grad-events', cat: 'Decorations', min: 3000, max: 5000, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="6"/><path d="M12 16v6"/></svg>' },
+            { id: 'dec_5_10', name: '₹5k – ₹10k Decor', desc: '2D/3D theme & floral backdrops', grad: 'grad-offers', cat: 'Decorations', min: 5001, max: 10000, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>' },
+            { id: 'dec_10_20', name: '₹10k – ₹20k Decor', desc: '3D cutouts, shimmer wall & plinths', grad: 'grad-venues', cat: 'Decorations', min: 10001, max: 20000, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>' },
+            { id: 'dec_20_50', name: '₹20k – ₹50k Decor', desc: 'Grand reception & palace stage', grad: 'grad-wishlist', cat: 'Decorations', min: 20001, max: 50000, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20h18M5 20V8l7-4 7 4v12"/></svg>' },
+            { id: 'dec_50_plus', name: '₹50k+ Theme Decor', desc: 'Depends on custom theme & venue', grad: 'grad-ideas', cat: 'Decorations', min: 50001, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>' }
+          ]
+        },
+        activities: {
+          heading: 'Activities — Separate Event Fun Icons',
+          items: [
+            { id: 'act_bouncy', name: 'Bouncy & Mascots', desc: 'Inflatable castle, mascot & tattoos', grad: 'grad-events', cat: 'Activities', min: 0, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V9l4-4 4 4 4-4 4 4v11H4z"/></svg>' },
+            { id: 'act_entries', name: 'Grand Entries', desc: 'Cold pyro, low fog & helium blast', grad: 'grad-offers', cat: 'Special Entries', min: 0, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v6M6 6l3 4M18 6l-3 4M5 20h14"/></svg>' },
+            { id: 'act_stalls', name: 'Live Food Stalls', desc: 'Popcorn, cotton candy & ice cream', grad: 'grad-venues', cat: 'Catering & Stalls', min: 0, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9V5a4 4 0 0 1 8 0v4"/></svg>' },
+            { id: 'act_photo', name: 'Photo & DMX Rentals', desc: 'Candid photo, LED & fog rentals', grad: 'grad-ideas', cat: 'Photography & Rentals', min: 0, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/></svg>' }
+          ]
+        },
+        flowers: {
+          heading: 'Flower Decoration — Floral Setups & Details',
+          items: [
+            { id: 'flw_stage', name: 'Flower Stage Backdrop', desc: 'Artificial floral arch & fairy lights', grad: 'grad-wishlist', cat: 'Decorations', min: 0, max: Infinity, kw: 'flower',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 4a2.5 2.5 0 0 1 2.5 2.5c0 1.4-2.5 3.5-2.5 3.5S9.5 7.9 9.5 6.5A2.5 2.5 0 0 1 12 4z"/><path d="M12 20a2.5 2.5 0 0 1-2.5-2.5c0-1.4 2.5-3.5 2.5-3.5s2.5 2.1 2.5 3.5A2.5 2.5 0 0 1 12 20z"/></svg>' },
+            { id: 'flw_cradle', name: 'Cradle & Baby Shower', desc: 'Marigold & jasmine cradle floral arch', grad: 'grad-venues', cat: 'Decorations', min: 0, max: Infinity, kw: 'cradle',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 13c2 5 14 5 16 0"/><path d="M7 13V8a5 5 0 0 1 10 0v5"/></svg>' },
+            { id: 'flw_haldi', name: 'Haldi & Mehndi Floral', desc: 'Marigold Haldi decor, bridal mehndi', grad: 'grad-offers', cat: 'Makeup & Mehndi', min: 0, max: Infinity, kw: '',
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/></svg>' }
+          ]
+        }
+      };
+
+      function renderHubSubIcons() {
+        var cfg = HUB_CONFIG[state.activeMainHub] || HUB_CONFIG.decorations;
+        var headEl = document.getElementById('subHubHeading');
+        var gridEl = document.getElementById('subHubGrid');
+        if (!headEl || !gridEl) return;
+        headEl.textContent = cfg.heading;
+
+        var mainBtns = document.querySelectorAll('#hubMainGrid .hub-main-tile');
+        for (var i = 0; i < mainBtns.length; i++) {
+          mainBtns[i].classList.toggle('active', mainBtns[i].getAttribute('data-hub-main') === state.activeMainHub);
+        }
+
+        gridEl.innerHTML = cfg.items.map(function (it) {
+          var isAct = state.activeSubHubId === it.id;
+          return (
+            '<button type="button" class="sub-range-tile' + (isAct ? ' active' : '') + '" data-sub-hub="' + it.id + '">' +
+              '<span class="sub-range-ico ' + it.grad + '">' + it.svg + '</span>' +
+              '<div>' +
+                '<div class="sub-range-name">' + escapeHtml(it.name) + '</div>' +
+                '<div class="sub-range-desc">' + escapeHtml(it.desc) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function setupLampPullCord() {
+        var stage = document.getElementById('lampStage');
+        var cord = document.getElementById('lampCordBtn');
+        var hint = document.getElementById('lampHintText');
+        var bulb = document.getElementById('lampBulbRim');
+        var stopTop = document.getElementById('coneStopTop');
+        var stopMid = document.getElementById('coneStopMid');
+        var stopBot = document.getElementById('coneStopBot');
+        var knob = document.getElementById('cordKnob');
+        if (!stage || !cord) return;
+
+        var hues = [45, 185, 340, 145, 215];
+        var step = -1;
+
+        function applyHue(h) {
+          stage.style.setProperty('--hue', String(h));
+          if (bulb) bulb.setAttribute('fill', 'hsl(' + h + ', 95%, 68%)');
+          if (stopTop) stopTop.setAttribute('stop-color', 'hsl(' + h + ', 95%, 65%)');
+          if (stopMid) stopMid.setAttribute('stop-color', 'hsl(' + h + ', 95%, 55%)');
+          if (stopBot) stopBot.setAttribute('stop-color', 'hsl(' + h + ', 95%, 50%)');
+          if (knob) knob.setAttribute('stroke', 'hsl(' + h + ', 95%, 62%)');
+        }
+
+        function pullLampCord() {
+          step++;
+          var isOn = step < hues.length;
+          cord.classList.add('pulled');
+          setTimeout(function () { cord.classList.remove('pulled'); }, 220);
+
+          if (isOn) {
+            applyHue(hues[step]);
+            stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Pull cord again to switch glow color';
+          } else {
+            step = -1;
+            stage.style.setProperty('--lamp-on', '0');
+            if (hint) hint.textContent = 'Pull the cord';
+          }
+        }
+
+        cord.addEventListener('click', pullLampCord);
+        if (hint) hint.addEventListener('click', pullLampCord);
+        cord.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pullLampCord();
+          }
+        });
+
+        var tabLogin = document.getElementById('tabLoginModeBtn');
+        var tabDemo = document.getElementById('tabDemoModeBtn');
+        if (tabLogin) {
+          tabLogin.addEventListener('click', function () {
+            tabLogin.classList.add('active');
+            if (tabDemo) tabDemo.classList.remove('active');
+            stage.style.setProperty('--lamp-on', '1');
+          });
+        }
+        if (tabDemo) {
+          tabDemo.addEventListener('click', function () {
+            tabDemo.classList.add('active');
+            if (tabLogin) tabLogin.classList.remove('active');
+            stage.style.setProperty('--lamp-on', '1');
+            fillReviewerDemo();
+          });
+        }
+      }
+
       function initApp() {
+        setupLampPullCord();
+        renderHubSubIcons();
         document.getElementById('reviewerDemoBtn').addEventListener('click', fillReviewerDemo);
         document.getElementById('sendOtpBtn').addEventListener('click', sendOtp);
         document.getElementById('verifyOtpBtn').addEventListener('click', verifyOtp);
@@ -3884,20 +4511,28 @@
           if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
-        document.getElementById('resetFiltersBtn').addEventListener('click', function () {
+        function resetAllExploreFilters() {
           document.getElementById('filterOccasion').value = 'All';
           document.getElementById('filterMaxPrice').value = '';
           document.getElementById('dashSearchInput').value = '';
           state.searchQuery = '';
           state.wishlistOnly = false;
           state.selectedCategory = 'All';
+          state.minPriceFilter = 0;
+          state.maxPriceFilter = Infinity;
+          state.subKeywordFilter = '';
+          state.activeSubHubId = '';
           var chips = document.querySelectorAll('#categoryButtons .chip');
           for (var i = 0; i < chips.length; i++) {
             chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === 'All');
           }
+          renderHubSubIcons();
           saveFilters();
           renderCustomerPackages();
-        });
+        }
+        document.getElementById('resetFiltersBtn').addEventListener('click', resetAllExploreFilters);
+        var showAllHub = document.getElementById('showAllHubBtn');
+        if (showAllHub) showAllHub.addEventListener('click', resetAllExploreFilters);
 
         document.getElementById('slotMorningBtn').addEventListener('click', function () { selectSlot('Morning'); });
         document.getElementById('slotAfternoonBtn').addEventListener('click', function () { selectSlot('Afternoon'); });
@@ -4095,6 +4730,49 @@
           var adminJumpBtn = e.target.closest('[data-admin-jump]');
           if (adminJumpBtn) {
             switchAdminTab(adminJumpBtn.getAttribute('data-admin-jump'));
+            return;
+          }
+
+          var hubMainBtn = e.target.closest('[data-hub-main]');
+          if (hubMainBtn) {
+            state.activeMainHub = hubMainBtn.getAttribute('data-hub-main');
+            state.activeSubHubId = '';
+            state.minPriceFilter = 0;
+            state.maxPriceFilter = Infinity;
+            state.subKeywordFilter = '';
+            if (state.activeMainHub === 'decorations') state.selectedCategory = 'Decorations';
+            else if (state.activeMainHub === 'flowers') state.selectedCategory = 'Decorations';
+            else state.selectedCategory = 'All';
+            var chips = document.querySelectorAll('#categoryButtons .chip');
+            for (var i = 0; i < chips.length; i++) {
+              chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === state.selectedCategory);
+            }
+            renderHubSubIcons();
+            renderCustomerPackages();
+            return;
+          }
+
+          var subHubBtn = e.target.closest('[data-sub-hub]');
+          if (subHubBtn) {
+            var sid = subHubBtn.getAttribute('data-sub-hub');
+            var cfg = HUB_CONFIG[state.activeMainHub] || HUB_CONFIG.decorations;
+            var found = cfg.items.find(function (x) { return x.id === sid; });
+            if (found) {
+              state.activeSubHubId = found.id;
+              state.wishlistOnly = false;
+              state.selectedCategory = found.cat;
+              state.minPriceFilter = found.min;
+              state.maxPriceFilter = found.max;
+              state.subKeywordFilter = found.kw || '';
+              var chips = document.querySelectorAll('#categoryButtons .chip');
+              for (var i = 0; i < chips.length; i++) {
+                chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === found.cat);
+              }
+              renderHubSubIcons();
+              renderCustomerPackages();
+              var gridEl = document.getElementById('customerPackagesGrid');
+              if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
             return;
           }
 
@@ -4333,6 +5011,7 @@
           document.getElementById('customerBottomNav').classList.remove('hidden');
           document.getElementById('adminBottomNav').classList.add('hidden');
           document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('helpDeskBtn').classList.remove('hidden');
           document.getElementById('adminLoginBtn').classList.add('hidden');
           document.getElementById('activeCustomerLabel').textContent = state.customer.name;
           applySavedFilters();
@@ -4354,6 +5033,7 @@
           document.getElementById('adminView').classList.remove('hidden');
           document.getElementById('adminBottomNav').classList.remove('hidden');
           document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('helpDeskBtn').classList.remove('hidden');
           document.getElementById('adminLoginBtn').classList.add('hidden');
           populateSettingsForm();
           renderAdminServices();
