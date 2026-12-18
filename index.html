@@ -1567,12 +1567,143 @@
       border-bottom: none;
     }
     
+
+    /* === EMERALD STAGE VFX MODEL (REPLICATED FROM video_1.mp4) === */
+    body.stage-vfx-mode {
+      background: radial-gradient(circle at 50% 18%, #064e3b 0%, #022c22 45%, #030712 100%) !important;
+      color: #ecfdf5 !important;
+    }
+
+    body.stage-vfx-mode .mobile-frame {
+      background: linear-gradient(180deg, #041b17 0%, #071319 52%, #050a12 100%) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(16, 185, 129, 0.22) !important;
+    }
+
+    body.stage-vfx-mode .app-header {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 55%, #047857 100%) !important;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.24) !important;
+    }
+
+    body.stage-vfx-mode .bottom-nav {
+      background: rgba(6, 20, 19, 0.96) !important;
+      border-top-color: rgba(52, 211, 153, 0.3) !important;
+    }
+
+    body.stage-vfx-mode .nav-item {
+      color: #6ee7b7 !important;
+    }
+
+    body.stage-vfx-mode .nav-item.active {
+      color: #ffffff !important;
+    }
+
+    body.stage-vfx-mode .nav-item.active .nav-icon {
+      background: rgba(16, 185, 129, 0.26) !important;
+      color: #34d399 !important;
+    }
+
+    body.stage-vfx-mode .card,
+    body.stage-vfx-mode .srv-card,
+    body.stage-vfx-mode .sub-hub-panel,
+    body.stage-vfx-mode .kpi-mini,
+    body.stage-vfx-mode .admin-quick-tile,
+    body.stage-vfx-mode .split-box,
+    body.stage-vfx-mode .remark-box,
+    body.stage-vfx-mode .sheet-box {
+      background: rgba(9, 25, 24, 0.92) !important;
+      border-color: rgba(52, 211, 153, 0.26) !important;
+      color: #ecfdf5 !important;
+    }
+
+    body.stage-vfx-mode .v60-shell {
+      background: linear-gradient(155deg, rgba(6, 78, 59, 0.72) 0%, rgba(4, 47, 46, 0.85) 55%, rgba(3, 18, 22, 0.95) 100%) !important;
+      border-color: rgba(52, 211, 153, 0.38) !important;
+    }
+
+    body.stage-vfx-mode .v60-greeting,
+    body.stage-vfx-mode .v60-schedule-title,
+    body.stage-vfx-mode .v60-tile-val,
+    body.stage-vfx-mode .hub-main-title,
+    body.stage-vfx-mode .sub-range-name,
+    body.stage-vfx-mode .section-title,
+    body.stage-vfx-mode .srv-title {
+      color: #f0fdf4 !important;
+    }
+
+    body.stage-vfx-mode .v60-sub,
+    body.stage-vfx-mode .v60-tile-lbl,
+    body.stage-vfx-mode .hub-main-sub,
+    body.stage-vfx-mode .sub-range-desc,
+    body.stage-vfx-mode .srv-details,
+    body.stage-vfx-mode label {
+      color: #a7f3d0 !important;
+    }
+
+    body.stage-vfx-mode .v60-hero-card {
+      background: linear-gradient(135deg, #065f46 0%, #047857 50%, #022c22 100%) !important;
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28) !important;
+    }
+
+    body.stage-vfx-mode .v60-glass-tile,
+    body.stage-vfx-mode .v60-schedule-card,
+    body.stage-vfx-mode .hub-main-tile,
+    body.stage-vfx-mode .sub-range-tile,
+    body.stage-vfx-mode .v60-chip-btn {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border-color: rgba(52, 211, 153, 0.32) !important;
+      color: #ecfdf5 !important;
+    }
+
+    body.stage-vfx-mode input,
+    body.stage-vfx-mode select,
+    body.stage-vfx-mode textarea {
+      background: rgba(3, 18, 17, 0.92) !important;
+      border-color: rgba(52, 211, 153, 0.32) !important;
+      color: #ecfdf5 !important;
+    }
+
+    body.stage-vfx-mode .btn-primary,
+    body.stage-vfx-mode .chip.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #022c22 !important;
+      border-color: #34d399 !important;
+    }
+
+    body.stage-vfx-mode .lamp-stage {
+      --hue: 152;
+      --lamp-on: 1;
+      background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.36), #021411 72%) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+    }
+
+    .vfx-grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.18) 2px, transparent 3px),
+        radial-gradient(circle at 80% 22%, rgba(16, 185, 129, 0.22) 2px, transparent 3px),
+        linear-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+      background-size: 160px 160px, 190px 190px, 28px 28px, 28px 28px;
+    }
+
+    body.stage-vfx-mode .vfx-grid-overlay {
+      opacity: 1;
+    }
+
     .hidden {
       display: none !important;
     }
   </style>
 </head>
 <body>
+  <div class="vfx-grid-overlay" aria-hidden="true"></div>
   <div class="mobile-frame">
     <!-- STICKY NATIVE MOBILE APP TOP BAR -->
     <header class="app-header">
@@ -1584,6 +1715,7 @@
         </div>
       </div>
       <div class="header-btns">
+        <button type="button" id="stageVfxBtn" class="h-btn" title="Toggle Emerald Stage VFX">⚡ VFX</button>
         <button type="button" id="helpDeskBtn" class="h-btn hidden">Help</button>
         <button type="button" id="adminLoginBtn" class="h-btn">Admin</button>
         <button type="button" id="logoutBtn" class="h-btn hidden">Logout</button>
@@ -4549,6 +4681,16 @@
       }
 
       function initApp() {
+        var vfxBtn = document.getElementById('stageVfxBtn');
+        var savedVfx = false;
+        try { savedVfx = window.localStorage.getItem('partyhub_stage_vfx') !== 'off'; } catch (e) {}
+        if (savedVfx) document.body.classList.add('stage-vfx-mode');
+        if (vfxBtn) {
+          vfxBtn.addEventListener('click', function () {
+            var enabled = document.body.classList.toggle('stage-vfx-mode');
+            try { window.localStorage.setItem('partyhub_stage_vfx', enabled ? 'on' : 'off'); } catch (e) {}
+          });
+        }
         setupLampPullCord();
         renderHubSubIcons();
         document.getElementById('reviewerDemoBtn').addEventListener('click', fillReviewerDemo);
