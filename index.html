@@ -1949,6 +1949,67 @@
       }
     }
 
+
+    /* === ADMIN INSIDE THEME COLOR SYNC (--vfx-hue) === */
+    #adminLoginCard [data-admin-vfx-hue].active-hue {
+      background: hsla(var(--vfx-hue, 152), 90%, 52%, 0.28) !important;
+      border-color: hsl(var(--vfx-hue, 152), 90%, 60%) !important;
+      color: #ffffff !important;
+    }
+
+    body.stage-vfx-mode #adminView .app-header,
+    #adminView ~ #adminBottomNav,
+    body.stage-vfx-mode.admin-active .app-header {
+      background: linear-gradient(135deg, hsl(var(--vfx-hue, 152), 82%, 22%) 0%, hsl(var(--vfx-hue, 152), 80%, 34%) 100%) !important;
+    }
+
+    body.stage-vfx-mode #adminView .card,
+    body.stage-vfx-mode #adminView .kpi-mini,
+    body.stage-vfx-mode #adminView .split-box,
+    body.stage-vfx-mode #adminView .remark-box {
+      background: hsla(var(--vfx-hue, 152), 45%, 10%, 0.94) !important;
+      border-color: hsla(var(--vfx-hue, 152), 75%, 55%, 0.36) !important;
+      color: #f8fafc !important;
+    }
+
+    body.stage-vfx-mode #adminView .section-title,
+    body.stage-vfx-mode #adminView .gfx-banner-title,
+    body.stage-vfx-mode #adminView .cust-link,
+    body.stage-vfx-mode #adminView strong {
+      color: #ffffff !important;
+    }
+
+    body.stage-vfx-mode #adminView .gfx-banner {
+      background: linear-gradient(135deg, hsla(var(--vfx-hue, 152), 78%, 26%, 0.92) 0%, hsla(var(--vfx-hue, 152), 72%, 18%, 0.95) 100%) !important;
+      border-color: hsla(var(--vfx-hue, 152), 85%, 60%, 0.48) !important;
+    }
+
+    body.stage-vfx-mode #adminView .btn-primary,
+    body.stage-vfx-mode #adminView .badge {
+      background: linear-gradient(135deg, hsl(var(--vfx-hue, 152), 85%, 45%), hsl(var(--vfx-hue, 152), 80%, 35%)) !important;
+      color: #ffffff !important;
+      border-color: hsla(var(--vfx-hue, 152), 90%, 65%, 0.5) !important;
+    }
+
+    body.stage-vfx-mode #adminView input,
+    body.stage-vfx-mode #adminView select,
+    body.stage-vfx-mode #adminView textarea {
+      background: hsla(var(--vfx-hue, 152), 40%, 8%, 0.94) !important;
+      border-color: hsla(var(--vfx-hue, 152), 70%, 50%, 0.35) !important;
+      color: #f8fafc !important;
+    }
+
+    body.stage-vfx-mode #adminView .pay-table th {
+      background: hsla(var(--vfx-hue, 152), 75%, 28%, 0.9) !important;
+      color: #ffffff !important;
+    }
+
+    body.stage-vfx-mode #adminView .pay-table td {
+      background: hsla(var(--vfx-hue, 152), 35%, 12%, 0.9) !important;
+      color: #f1f5f9 !important;
+      border-color: hsla(var(--vfx-hue, 152), 55%, 45%, 0.3) !important;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -3396,6 +3457,28 @@
         escalations: Array.isArray(loaded.escalations) ? loaded.escalations : []
       };
 
+      function applyVfxHue(h) {
+        var hue = String(h || '152');
+        document.body.style.setProperty('--vfx-hue', hue);
+        var admStage = document.getElementById('adminLampStage');
+        var custStage = document.getElementById('lampStage');
+        var headerEl = document.querySelector('.app-header');
+        var adminNav = document.getElementById('adminBottomNav');
+        if (admStage) admStage.style.setProperty('--hue', hue);
+        if (custStage) custStage.style.setProperty('--hue', hue);
+        if (headerEl && document.body.classList.contains('stage-vfx-mode')) {
+          headerEl.style.background = 'linear-gradient(135deg, hsl(' + hue + ', 82%, 22%) 0%, hsl(' + hue + ', 80%, 34%) 100%)';
+        }
+        if (adminNav && document.body.classList.contains('stage-vfx-mode')) {
+          adminNav.style.borderTopColor = 'hsla(' + hue + ', 80%, 55%, 0.45)';
+        }
+        var btns = document.querySelectorAll('[data-admin-vfx-hue]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active-hue', btns[i].getAttribute('data-admin-vfx-hue') === hue);
+        }
+        try { window.localStorage.setItem('partyhub_vfx_hue', hue); } catch (err) {}
+      }
+
       function showMsg(elId, text) {
         var el = document.getElementById(elId);
         if (!el) return;
@@ -4343,6 +4426,7 @@
         document.getElementById('logoutBtn').classList.remove('hidden');
         document.getElementById('helpDeskBtn').classList.remove('hidden');
         document.getElementById('adminLoginBtn').classList.add('hidden');
+        try { applyVfxHue(window.localStorage.getItem('partyhub_vfx_hue') || '152'); } catch (e) {}
         populateSettingsForm();
         renderAdminServices();
         renderAdminBookings();
@@ -5070,15 +5154,11 @@
           });
         }
         try {
-          var savedHue = window.localStorage.getItem('partyhub_vfx_hue');
-          if (savedHue) {
-            document.body.style.setProperty('--vfx-hue', savedHue);
-            var admStage0 = document.getElementById('adminLampStage');
-            var custStage0 = document.getElementById('lampStage');
-            if (admStage0) admStage0.style.setProperty('--hue', savedHue);
-            if (custStage0) custStage0.style.setProperty('--hue', savedHue);
-          }
-        } catch (e) {}
+          var savedHue = window.localStorage.getItem('partyhub_vfx_hue') || '152';
+          applyVfxHue(savedHue);
+        } catch (e) {
+          applyVfxHue('152');
+        }
         setupLampPullCord();
         renderHubSubIcons();
         document.getElementById('reviewerDemoBtn').addEventListener('click', fillReviewerDemo);
@@ -5524,7 +5604,8 @@
                 };
               }
               saveData();
-              populateSettingsForm();
+              try { applyVfxHue(window.localStorage.getItem('partyhub_vfx_hue') || '152'); } catch (e) {}
+        populateSettingsForm();
               renderAdminServices();
               renderAdminBookings();
               renderAnalytics();
@@ -5627,13 +5708,7 @@
 
           var adminVfxHueBtn = e.target.closest('[data-admin-vfx-hue]');
           if (adminVfxHueBtn) {
-            var h = String(adminVfxHueBtn.getAttribute('data-admin-vfx-hue') || '152');
-            document.body.style.setProperty('--vfx-hue', h);
-            var admStage = document.getElementById('adminLampStage');
-            var custStage = document.getElementById('lampStage');
-            if (admStage) admStage.style.setProperty('--hue', h);
-            if (custStage) custStage.style.setProperty('--hue', h);
-            try { window.localStorage.setItem('partyhub_vfx_hue', h); } catch (err) {}
+            applyVfxHue(adminVfxHueBtn.getAttribute('data-admin-vfx-hue') || '152');
             return;
           }
 
@@ -5963,7 +6038,8 @@
           document.getElementById('logoutBtn').classList.remove('hidden');
         document.getElementById('helpDeskBtn').classList.remove('hidden');
           document.getElementById('adminLoginBtn').classList.add('hidden');
-          populateSettingsForm();
+          try { applyVfxHue(window.localStorage.getItem('partyhub_vfx_hue') || '152'); } catch (e) {}
+        populateSettingsForm();
           renderAdminServices();
           renderAdminBookings();
           renderAnalytics();
