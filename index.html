@@ -1955,7 +1955,7 @@
         </div>
       </div>
       <div class="header-btns">
-        <button type="button" id="stageVfxBtn" class="h-btn" title="Toggle Emerald Stage VFX">⚡ VFX</button>
+        <!-- VFX runs automatically in background -->
         <button type="button" id="helpDeskBtn" class="h-btn hidden">Help</button>
         <button type="button" id="adminLoginBtn" class="h-btn">Admin</button>
         <button type="button" id="logoutBtn" class="h-btn hidden">Logout</button>
@@ -2020,7 +2020,7 @@
 
               <div class="lamp-mode-tabs">
                 <button type="button" class="lamp-tab-btn active" id="tabLoginModeBtn">Login</button>
-                <button type="button" class="lamp-tab-btn" id="tabDemoModeBtn">Quick Demo</button>
+                <button type="button" class="lamp-tab-btn" id="tabDemoModeBtn">Quick</button>
               </div>
 
               <div id="custLoginMsg" class="alert-warn hidden"></div>
@@ -2309,39 +2309,42 @@
         </div>
       </section>
 
-      <!-- 3. ADMIN LOGIN SCREEN -->
-      <section id="adminLoginCard" class="hidden">
-        <div class="gfx-banner">
-          <div class="gfx-banner-icon grad-ideas">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="gfx-banner-title">Admin Studio Console</div>
-            <div class="gfx-banner-sub">Manage bookings, payment ledgers, services, graphs, and credentials.</div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="gfx-sec-head">
-            <span class="gfx-mini-ico grad-ideas">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
+      <!-- 3. ADMIN LOGIN SCREEN (VFX DARK STAGE, MOBILE-FIT, ZERO BLANK GAP) -->
+      <section id="adminLoginCard" class="hidden" style="margin-top:0; padding-top:0;">
+        <div class="lamp-stage" style="--hue:152; --lamp-on:1; padding:20px 14px 18px;">
+          <div class="lamp-brand-top" style="margin-bottom:14px;">
+            <div style="width:52px; height:52px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#10b981,#047857); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(16,185,129,0.45);">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-            </span>
-            <span>Admin Control Login</span>
+            </div>
+            <div class="lamp-brand-title" style="font-size:1.35rem;">Admin Control</div>
+            <div class="lamp-brand-sub" style="color:#6ee7b7;">PARTYHUB - SR EVENTS &bull; MANAGEMENT</div>
           </div>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Default Username: <strong>admin</strong> &bull; Password: <strong>2026</strong></p>
-          <div id="adminLoginMsg" class="alert-warn hidden"></div>
-          <label for="adminUser">Admin Username</label>
-          <input id="adminUser" type="text" placeholder="Enter admin username" autocomplete="username" />
-          <label for="adminPin">Admin Password</label>
-          <input id="adminPin" type="password" placeholder="Enter admin password" autocomplete="current-password" />
-          <div class="row-2">
-            <button type="button" id="doAdminLoginBtn" class="btn btn-primary">Login</button>
-            <button type="button" id="backToCustBtn" class="btn btn-outline">Cancel</button>
+
+          <div class="lamp-login-card" style="opacity:1; transform:none; border-color:rgba(52,211,153,0.5);">
+            <div id="adminLoginMsg" class="alert-warn hidden"></div>
+
+            <label for="adminUser" style="display:flex; align-items:center; gap:6px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34d399" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Admin Username</span>
+            </label>
+            <input id="adminUser" type="text" placeholder="Enter admin username" autocomplete="username" />
+
+            <label for="adminPin" style="display:flex; align-items:center; gap:6px;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#34d399" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Admin Password</span>
+            </label>
+            <input id="adminPin" type="password" placeholder="Enter admin password" autocomplete="current-password" />
+
+            <div class="row-2" style="margin-top:4px;">
+              <button type="button" id="doAdminLoginBtn" class="lamp-accent-btn">Login</button>
+              <button type="button" id="backToCustBtn" class="lamp-demo-btn" style="margin-top:0; height:100%;">Cancel</button>
+            </div>
+            <p style="font-size:0.7rem; color:#94a3b8; text-align:center; margin-top:10px;">
+              Default: <strong style="color:#6ee7b7;">admin</strong> / <strong style="color:#6ee7b7;">2026</strong>
+            </p>
           </div>
         </div>
       </section>
@@ -4282,7 +4285,7 @@
         alert('Payment of ₹' + payAmt.toLocaleString('en-IN') + ' recorded! Remaining Balance: ₹' + newBal.toLocaleString('en-IN'));
       }
 
-      function openAdminLogin() {
+      function openAdminLogin() { window.scrollTo(0, 0);
         showMsg('adminLoginMsg', '');
         document.getElementById('customerLoginCard').classList.add('hidden');
         document.getElementById('customerView').classList.add('hidden');
@@ -4960,7 +4963,7 @@
           if (document.body.classList.contains('stage-vfx-mode')) {
             applyHue(152);
             stage.style.setProperty('--lamp-on', '1');
-            if (hint) hint.textContent = 'Emerald VFX Active • Pull cord to cycle glow';
+            if (hint) hint.textContent = 'Pull cord to cycle glow';
           }
         }
         syncLampWithVfx();
@@ -4980,7 +4983,7 @@
             var vfxActive = document.body.classList.contains('stage-vfx-mode');
             stage.style.setProperty('--lamp-on', vfxActive ? '1' : '0');
             if (vfxActive) applyHue(152);
-            if (hint) hint.textContent = vfxActive ? 'Emerald VFX Active' : 'Pull the cord';
+            if (hint) hint.textContent = 'Pull the cord';
           }
         }
 
@@ -5014,9 +5017,7 @@
 
       function initApp() {
         var vfxBtn = document.getElementById('stageVfxBtn');
-        var savedVfx = false;
-        try { savedVfx = window.localStorage.getItem('partyhub_stage_vfx') !== 'off'; } catch (e) {}
-        if (savedVfx) document.body.classList.add('stage-vfx-mode');
+        document.body.classList.add('stage-vfx-mode');
         if (vfxBtn) {
           vfxBtn.addEventListener('click', function () {
             var enabled = document.body.classList.toggle('stage-vfx-mode');
@@ -5037,7 +5038,7 @@
                 if (cMid) cMid.setAttribute('stop-color', 'hsl(152, 95%, 55%)');
                 if (cBot) cBot.setAttribute('stop-color', 'hsl(152, 95%, 50%)');
                 if (knobEl) knobEl.setAttribute('stroke', 'hsl(152, 95%, 62%)');
-                if (hintEl) hintEl.textContent = 'Emerald VFX Active';
+                if (hintEl) hintEl.textContent = 'Pull the cord';
               } else {
                 st.style.setProperty('--hue', '45');
                 st.style.setProperty('--lamp-on', '0');
