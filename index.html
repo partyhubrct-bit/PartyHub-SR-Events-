@@ -1682,15 +1682,36 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 45;
       opacity: 0;
       transition: opacity 0.35s ease;
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.18) 2px, transparent 3px),
-        radial-gradient(circle at 80% 22%, rgba(16, 185, 129, 0.22) 2px, transparent 3px),
-        linear-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
-      background-size: 160px 160px, 190px 190px, 28px 28px, 28px 28px;
+        radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.32) 2.5px, transparent 4px),
+        radial-gradient(circle at 80% 22%, rgba(16, 185, 129, 0.36) 2.5px, transparent 4px),
+        radial-gradient(circle at 50% 65%, rgba(110, 231, 183, 0.24) 2px, transparent 4px),
+        linear-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+      background-size: 140px 140px, 180px 180px, 220px 220px, 28px 28px, 28px 28px;
+    }
+
+    @keyframes vfxPulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(16, 185, 129, 0.28), inset 0 0 18px rgba(52, 211, 153, 0.12); }
+      50% { box-shadow: 0 0 42px rgba(52, 211, 153, 0.55), inset 0 0 28px rgba(16, 185, 129, 0.24); }
+    }
+
+    body.stage-vfx-mode #customerLoginCard .lamp-stage {
+      --hue: 152;
+      --lamp-on: 1;
+      background: radial-gradient(circle at 50% 22%, rgba(16, 185, 129, 0.44), rgba(2, 44, 34, 0.94) 55%, #020b09 100%) !important;
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      animation: vfxPulseGlow 3.2s ease-in-out infinite;
+    }
+
+    body.stage-vfx-mode #customerLoginCard .lamp-login-card {
+      opacity: 1 !important;
+      transform: none !important;
+      border-color: rgba(52, 211, 153, 0.62) !important;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 26px rgba(16, 185, 129, 0.32) !important;
     }
 
     body.stage-vfx-mode .vfx-grid-overlay {
@@ -4688,10 +4709,8 @@
               '</div>' +
               '<div class="srv-details" style="margin:5px 0 8px; font-size:0.74rem;">' +
                 (matches.length
-                  ? '• Showing exact matching decoration packages above for this range.
-• Need a custom theme or backdrop size in this budget? Tap below to book or request a quote.'
-                  : '• No pre-set catalog item is currently inside this exact price bracket.
-• Tap below to add a custom range booking or request a tailored quote.') +
+                  ? '• Showing exact matching decoration packages above for this range.\n• Need a custom theme or backdrop size in this budget? Tap below to book or request a quote.'
+                  : '• No pre-set catalog item is currently inside this exact price bracket.\n• Tap below to add a custom range booking or request a tailored quote.') +
               '</div>' +
               '<button type="button" class="btn btn-success btn-xs" style="width:100%;" id="hubAddRangeCustomBtn">+ Book ' + escapeHtml(item.name || 'Range') + ' (₹' + refPrice.toLocaleString('en-IN') + ')</button>' +
             '</div>';
@@ -4726,8 +4745,7 @@
               title: (item.name || 'Decoration Package') + ' (Custom Quote)',
               price: refPrice,
               photo: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1400&q=90',
-              details: '• ' + (item.desc || 'Custom decoration package in selected price range') + '
-• Final details confirmed with PartyHub - SR Events team'
+              details: '• ' + (item.desc || 'Custom decoration package in selected price range') + '\n• Final details confirmed with PartyHub - SR Events team'
             });
             modal.classList.remove('open');
             renderCart();
@@ -4906,6 +4924,15 @@
           if (knob) knob.setAttribute('stroke', 'hsl(' + h + ', 95%, 62%)');
         }
 
+        function syncLampWithVfx() {
+          if (document.body.classList.contains('stage-vfx-mode')) {
+            applyHue(152);
+            stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Emerald VFX Active • Pull cord to cycle glow';
+          }
+        }
+        syncLampWithVfx();
+
         function pullLampCord() {
           step++;
           var isOn = step < hues.length;
@@ -4918,8 +4945,10 @@
             if (hint) hint.textContent = 'Pull cord again to switch glow color';
           } else {
             step = -1;
-            stage.style.setProperty('--lamp-on', '0');
-            if (hint) hint.textContent = 'Pull the cord';
+            var vfxActive = document.body.classList.contains('stage-vfx-mode');
+            stage.style.setProperty('--lamp-on', vfxActive ? '1' : '0');
+            if (vfxActive) applyHue(152);
+            if (hint) hint.textContent = vfxActive ? 'Emerald VFX Active' : 'Pull the cord';
           }
         }
 
@@ -4960,6 +4989,30 @@
           vfxBtn.addEventListener('click', function () {
             var enabled = document.body.classList.toggle('stage-vfx-mode');
             try { window.localStorage.setItem('partyhub_stage_vfx', enabled ? 'on' : 'off'); } catch (e) {}
+            var st = document.getElementById('lampStage');
+            var bRim = document.getElementById('lampBulbRim');
+            var cTop = document.getElementById('coneStopTop');
+            var cMid = document.getElementById('coneStopMid');
+            var cBot = document.getElementById('coneStopBot');
+            var knobEl = document.getElementById('cordKnob');
+            var hintEl = document.getElementById('lampHintText');
+            if (st) {
+              if (enabled) {
+                st.style.setProperty('--hue', '152');
+                st.style.setProperty('--lamp-on', '1');
+                if (bRim) bRim.setAttribute('fill', 'hsl(152, 95%, 68%)');
+                if (cTop) cTop.setAttribute('stop-color', 'hsl(152, 95%, 65%)');
+                if (cMid) cMid.setAttribute('stop-color', 'hsl(152, 95%, 55%)');
+                if (cBot) cBot.setAttribute('stop-color', 'hsl(152, 95%, 50%)');
+                if (knobEl) knobEl.setAttribute('stroke', 'hsl(152, 95%, 62%)');
+                if (hintEl) hintEl.textContent = 'Emerald VFX Active';
+              } else {
+                st.style.setProperty('--hue', '45');
+                st.style.setProperty('--lamp-on', '0');
+                if (bRim) bRim.setAttribute('fill', '#fde047');
+                if (hintEl) hintEl.textContent = 'Pull the cord';
+              }
+            }
           });
         }
         setupLampPullCord();
@@ -5000,7 +5053,7 @@
           saveFilters();
           renderCustomerPackages();
         });
-        document.getElementById('filterMaxPrice').addEventListener('input', function () {
+        var _mpInp = document.getElementById('filterMaxPrice'); if (_mpInp) _mpInp.addEventListener('input', function () {
           saveFilters();
           renderCustomerPackages();
         });
@@ -5303,7 +5356,7 @@
             renderCart();
           });
         }
-        document.getElementById('paymentMethodSelect').addEventListener('change', updatePaymentMethodInfo);
+        var _pmSel = document.getElementById('paymentMethodSelect'); if (_pmSel) _pmSel.addEventListener('change', updatePaymentMethodInfo);
         document.getElementById('confirmBookingBtn').addEventListener('click', confirmBooking);
 
         document.getElementById('adminDateFilter').addEventListener('change', renderAdminBookings);
@@ -5843,14 +5896,19 @@
         }
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () {
+      function bootPartyHub() {
+        try {
           initApp();
           restoreActiveSession();
-        });
+        } catch (err) {
+          console.error('PartyHub boot error:', err);
+          showMsg('custLoginMsg', 'App init notice: ' + (err && err.message ? err.message : 'Reload page'));
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootPartyHub);
       } else {
-        initApp();
-        restoreActiveSession();
+        bootPartyHub();
       }
     })();
   </script>
