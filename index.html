@@ -2010,6 +2010,103 @@
       border-color: hsla(var(--vfx-hue, 152), 55%, 45%, 0.3) !important;
     }
 
+
+    /* === CUSTOMER INSIDE VFX COLOR SYNC (--vfx-hue) === */
+    body.stage-vfx-mode #customerView .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      border-color: hsla(var(--vfx-hue, 152), 80%, 55%, 0.45) !important;
+    }
+
+    body.stage-vfx-mode #customerView .hero-banner,
+    body.stage-vfx-mode #customerView .gfx-banner {
+      background: linear-gradient(135deg, hsla(var(--vfx-hue, 152), 80%, 24%, 0.94) 0%, hsla(var(--vfx-hue, 152), 75%, 16%, 0.96) 100%) !important;
+      border-color: hsla(var(--vfx-hue, 152), 85%, 60%, 0.52) !important;
+    }
+
+    body.stage-vfx-mode #customerView .gfx-banner-title,
+    body.stage-vfx-mode #customerView .dash-welcome-title,
+    body.stage-vfx-mode #customerView .sub-hub-title,
+    body.stage-vfx-mode #customerView .section-title,
+    body.stage-vfx-mode #customerView .srv-title,
+    body.stage-vfx-mode #customerView .hub-main-title,
+    body.stage-vfx-mode #customerView .sub-range-name {
+      color: #f0fdf4 !important;
+    }
+
+    body.stage-vfx-mode #customerView .dash-welcome-sub,
+    body.stage-vfx-mode #customerView .gfx-banner-sub,
+    body.stage-vfx-mode #customerView .srv-price,
+    body.stage-vfx-mode #customerView .hub-main-sub,
+    body.stage-vfx-mode #customerView .sub-range-desc {
+      color: hsl(var(--vfx-hue, 152), 88%, 72%) !important;
+    }
+
+    body.stage-vfx-mode #customerView .card,
+    body.stage-vfx-mode #customerView .srv-card,
+    body.stage-vfx-mode #customerView .sub-hub-panel,
+    body.stage-vfx-mode #customerView .split-box,
+    body.stage-vfx-mode #customerView .remark-box {
+      background: hsla(var(--vfx-hue, 152), 45%, 10%, 0.94) !important;
+      border-color: hsla(var(--vfx-hue, 152), 75%, 55%, 0.36) !important;
+      color: #f8fafc !important;
+    }
+
+    body.stage-vfx-mode #customerView .hub-main-tile,
+    body.stage-vfx-mode #customerView .sub-range-tile,
+    body.stage-vfx-mode #customerView .chip {
+      background: hsla(var(--vfx-hue, 152), 50%, 14%, 0.88) !important;
+      border-color: hsla(var(--vfx-hue, 152), 75%, 55%, 0.36) !important;
+      color: #ecfdf5 !important;
+    }
+
+    body.stage-vfx-mode #customerView .hub-main-tile.active,
+    body.stage-vfx-mode #customerView .sub-range-tile.active,
+    body.stage-vfx-mode #customerView .chip.active,
+    body.stage-vfx-mode #customerView .btn-primary,
+    body.stage-vfx-mode #customerView .badge {
+      background: linear-gradient(135deg, hsl(var(--vfx-hue, 152), 85%, 45%), hsl(var(--vfx-hue, 152), 80%, 34%)) !important;
+      color: #ffffff !important;
+      border-color: hsla(var(--vfx-hue, 152), 92%, 68%, 0.65) !important;
+    }
+
+    body.stage-vfx-mode #customerView .hub-main-ico,
+    body.stage-vfx-mode #customerView .sub-range-ico,
+    body.stage-vfx-mode #customerView .gfx-banner-icon,
+    body.stage-vfx-mode #customerView .gfx-mini-ico {
+      background: linear-gradient(135deg, hsl(var(--vfx-hue, 152), 90%, 52%), hsl(var(--vfx-hue, 152), 82%, 34%)) !important;
+    }
+
+    body.stage-vfx-mode #customerView input,
+    body.stage-vfx-mode #customerView select,
+    body.stage-vfx-mode #customerView textarea {
+      background: hsla(var(--vfx-hue, 152), 40%, 8%, 0.94) !important;
+      border-color: hsla(var(--vfx-hue, 152), 70%, 50%, 0.35) !important;
+      color: #f8fafc !important;
+    }
+
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon {
+      background: hsla(var(--vfx-hue, 152), 85%, 45%, 0.25) !important;
+      color: hsl(var(--vfx-hue, 152), 92%, 68%) !important;
+    }
+
+    body.stage-vfx-mode #customerBottomNav .nav-item.active,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active {
+      color: hsl(var(--vfx-hue, 152), 92%, 72%) !important;
+    }
+
+    body.stage-vfx-mode #hubDetailsModal .sheet-box,
+    body.stage-vfx-mode #photoModal .sheet-box,
+    body.stage-vfx-mode #payBalanceModal .sheet-box,
+    body.stage-vfx-mode #helpModal .sheet-box,
+    body.stage-vfx-mode #customQuoteModal .sheet-box,
+    body.stage-vfx-mode #rescheduleModal .sheet-box,
+    body.stage-vfx-mode #receiptModal .sheet-box {
+      background: hsla(var(--vfx-hue, 152), 45%, 10%, 0.97) !important;
+      border-color: hsla(var(--vfx-hue, 152), 75%, 55%, 0.4) !important;
+      color: #f8fafc !important;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -3469,8 +3566,21 @@
         if (headerEl && document.body.classList.contains('stage-vfx-mode')) {
           headerEl.style.background = 'linear-gradient(135deg, hsl(' + hue + ', 82%, 22%) 0%, hsl(' + hue + ', 80%, 34%) 100%)';
         }
+        var custNav = document.getElementById('customerBottomNav');
+        var vfxOverlay = document.querySelector('.vfx-grid-overlay');
         if (adminNav && document.body.classList.contains('stage-vfx-mode')) {
           adminNav.style.borderTopColor = 'hsla(' + hue + ', 80%, 55%, 0.45)';
+        }
+        if (custNav && document.body.classList.contains('stage-vfx-mode')) {
+          custNav.style.borderTopColor = 'hsla(' + hue + ', 80%, 55%, 0.45)';
+        }
+        if (vfxOverlay) {
+          vfxOverlay.style.backgroundImage =
+            'radial-gradient(circle at 20% 15%, hsla(' + hue + ', 90%, 62%, 0.32) 2.5px, transparent 4px),' +
+            'radial-gradient(circle at 80% 22%, hsla(' + hue + ', 88%, 55%, 0.36) 2.5px, transparent 4px),' +
+            'radial-gradient(circle at 50% 65%, hsla(' + hue + ', 85%, 70%, 0.24) 2px, transparent 4px),' +
+            'linear-gradient(hsla(' + hue + ', 85%, 55%, 0.12) 1px, transparent 1px),' +
+            'linear-gradient(90deg, hsla(' + hue + ', 85%, 55%, 0.12) 1px, transparent 1px)';
         }
         var btns = document.querySelectorAll('[data-admin-vfx-hue]');
         for (var i = 0; i < btns.length; i++) {
@@ -3649,6 +3759,7 @@
         document.getElementById('helpDeskBtn').classList.remove('hidden');
         document.getElementById('adminLoginBtn').classList.add('hidden');
         document.getElementById('activeCustomerLabel').textContent = state.customer.name;
+        try { applyVfxHue(window.localStorage.getItem('partyhub_vfx_hue') || '152'); } catch (e) {}
         applySavedFilters();
         if (!document.getElementById('bookingDate').value) {
           document.getElementById('bookingDate').value = new Date().toISOString().split('T')[0];
@@ -6017,6 +6128,7 @@
         document.getElementById('helpDeskBtn').classList.remove('hidden');
           document.getElementById('adminLoginBtn').classList.add('hidden');
           document.getElementById('activeCustomerLabel').textContent = state.customer.name;
+        try { applyVfxHue(window.localStorage.getItem('partyhub_vfx_hue') || '152'); } catch (e) {}
           applySavedFilters();
           if (!document.getElementById('bookingDate').value) {
             document.getElementById('bookingDate').value = new Date().toISOString().split('T')[0];
