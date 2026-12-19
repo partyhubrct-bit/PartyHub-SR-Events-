@@ -1844,6 +1844,23 @@
       border-radius: 99px;
     }
 
+
+    .hub-detail-card {
+      background: #f8fafc;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .hub-detail-img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      background: #0f172a;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -2603,6 +2620,25 @@
         <div style="font-size:0.8rem;">
           <strong>Complete Event Details (Included with Price):</strong>
           <p id="modalDetails" class="srv-details" style="margin-top:4px;"></p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- HUB ICON DETAILS POP-UP MODAL (CUSTOMER) -->
+    <div id="hubDetailsModal" class="sheet-backdrop">
+      <div class="sheet-box" id="hubDetailsModalBox">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+          <div>
+            <div id="hubDetailsTitle" style="font-size:0.98rem; font-weight:800;"></div>
+            <div id="hubDetailsDesc" style="font-size:0.74rem; color:var(--muted);"></div>
+          </div>
+          <button type="button" id="closeHubDetailsBtn" class="btn btn-outline btn-xs">✕ Close</button>
+        </div>
+        <div id="hubDetailsList"></div>
+        <div class="row-2" style="margin-top:8px;">
+          <button type="button" id="hubFilterInExploreBtn" class="btn btn-outline">Filter on Page</button>
+          <button type="button" id="hubOpenCustomQuoteBtn" class="btn btn-primary">Custom Quote</button>
         </div>
       </div>
     </div>
@@ -4604,6 +4640,50 @@
         document.getElementById('photoModal').classList.add('open');
       }
 
+      function openHubDetailsPopup(item) {
+        var modal = document.getElementById('hubDetailsModal');
+        var titleEl = document.getElementById('hubDetailsTitle');
+        var descEl = document.getElementById('hubDetailsDesc');
+        var listEl = document.getElementById('hubDetailsList');
+        if (!modal || !titleEl || !descEl || !listEl) return;
+
+        titleEl.textContent = item.name || 'Service Details';
+        descEl.textContent = item.desc || '';
+
+        var kw = String(item.kw || '').toLowerCase();
+        var minP = Number(item.min) || 0;
+        var maxP = item.max !== undefined ? Number(item.max) : Infinity;
+        var cat = String(item.cat || 'All');
+
+        var matches = (state.services || []).filter(function (s) {
+          var sp = Number(s.price || 0);
+          var hay = (String(s.title || '') + ' ' + String(s.category || '') + ' ' + String(s.details || '')).toLowerCase();
+          if (kw) return hay.indexOf(kw) !== -1 || (cat !== 'All' && s.category === cat);
+          if (maxP !== Infinity || minP > 0) return s.category === 'Decorations' && sp >= minP && sp <= maxP;
+          return cat === 'All' || s.category === cat;
+        });
+
+        if (!matches.length) {
+          matches = (state.services || []).filter(function (s) { return cat === 'All' || s.category === cat; });
+        }
+
+        listEl.innerHTML = matches.map(function (srv) {
+          return (
+            '<div class="hub-detail-card">' +
+              (srv.photo ? '<img class="hub-detail-img" src="' + srv.photo + '" alt="' + escapeHtml(srv.title) + '" />' : '') +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">' +
+                '<strong style="font-size:0.86rem;">' + escapeHtml(srv.title) + '</strong>' +
+                '<span class="badge">₹' + Number(srv.price || 0).toLocaleString('en-IN') + '</span>' +
+              '</div>' +
+              '<div class="srv-details" style="margin:5px 0 8px; font-size:0.74rem;">' + escapeHtml(srv.details || '') + '</div>' +
+              '<button type="button" class="btn btn-primary btn-xs" style="width:100%;" data-add-cart="' + srv.id + '">+ Add to Cart &amp; Book</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        modal.classList.add('open');
+      }
+
       function openServiceModal(serviceId) {
         var s = state.services.find(function (item) { return item.id === serviceId; });
         if (!s) return;
@@ -5308,6 +5388,33 @@
           if (e.target.id === 'helpModal') document.getElementById('helpModal').classList.remove('open');
         });
 
+        var closeHubDetBtn = document.getElementById('closeHubDetailsBtn');
+        if (closeHubDetBtn) {
+          closeHubDetBtn.addEventListener('click', function () {
+            document.getElementById('hubDetailsModal').classList.remove('open');
+          });
+        }
+        var hubDetModal = document.getElementById('hubDetailsModal');
+        if (hubDetModal) {
+          hubDetModal.addEventListener('click', function (e) {
+            if (e.target.id === 'hubDetailsModal') hubDetModal.classList.remove('open');
+          });
+        }
+        var hubFilterBtn = document.getElementById('hubFilterInExploreBtn');
+        if (hubFilterBtn) {
+          hubFilterBtn.addEventListener('click', function () {
+            document.getElementById('hubDetailsModal').classList.remove('open');
+            var gridEl = document.getElementById('customerPackagesGrid');
+            if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        var hubQuoteBtn = document.getElementById('hubOpenCustomQuoteBtn');
+        if (hubQuoteBtn) {
+          hubQuoteBtn.addEventListener('click', function () {
+            document.getElementById('hubDetailsModal').classList.remove('open');
+            document.getElementById('customQuoteModal').classList.add('open');
+          });
+        }
         document.getElementById('closePhotoModalBtn').addEventListener('click', function () {
           document.getElementById('photoModal').classList.remove('open');
         });
@@ -5369,6 +5476,18 @@
             }
             renderHubSubIcons();
             renderCustomerPackages();
+            var mainCfg = HUB_CONFIG[state.activeMainHub];
+            if (mainCfg && mainCfg.items && mainCfg.items.length) {
+              openHubDetailsPopup({
+                id: 'main_' + state.activeMainHub,
+                name: mainCfg.heading,
+                desc: 'Tap any option below to inspect details or add directly to cart.',
+                cat: state.selectedCategory,
+                min: 0,
+                max: Infinity,
+                kw: state.activeMainHub === 'flowers' ? 'flower' : ''
+              });
+            }
             return;
           }
 
@@ -5381,7 +5500,7 @@
               var srvId = sid.replace('srv_icon_', '');
               var cs = (state.services || []).find(function (s) { return s.id === srvId; });
               if (cs) {
-                found = { id: sid, cat: cs.category || 'Decorations', min: 0, max: Infinity, kw: cs.title };
+                found = { id: sid, name: cs.title, desc: '₹' + Number(cs.price || 0).toLocaleString('en-IN') + ' • ' + (cs.category || 'Service'), cat: cs.category || 'Decorations', min: 0, max: Infinity, kw: cs.title };
               }
             }
             if (found) {
@@ -5397,8 +5516,7 @@
               }
               renderHubSubIcons();
               renderCustomerPackages();
-              var gridEl = document.getElementById('customerPackagesGrid');
-              if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              openHubDetailsPopup(found);
             }
             return;
           }
@@ -5450,6 +5568,7 @@
             var srv = state.services.find(function (s) { return s.id === addBtn.getAttribute('data-add-cart'); });
             if (srv) {
               state.cart.push(srv);
+              var hdm = document.getElementById('hubDetailsModal'); if (hdm) hdm.classList.remove('open');
               renderCart();
               switchCustomerTab('cart');
             }
