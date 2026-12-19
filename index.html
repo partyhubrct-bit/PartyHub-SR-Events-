@@ -1882,6 +1882,61 @@
       background: #0f172a;
     }
 
+    /* === MOBILE-FIT ADMIN LAYOUT (NO BLANK TOP GAP) === */
+    #adminView {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    #adminTabBookings > .kpi-row:first-child {
+      margin-top: 0 !important;
+    }
+    #adminView .card {
+      padding: 11px;
+      margin-bottom: 9px;
+      border-radius: 14px;
+    }
+    #adminView .kpi-row {
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    #adminView .kpi-mini {
+      padding: 8px 5px;
+    }
+    #adminView .kpi-mini strong {
+      font-size: 0.86rem;
+    }
+    #adminView .pay-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #adminView .app-body,
+    .app-body {
+      padding: 10px 10px 84px;
+    }
+    @media (max-width: 420px) {
+      .mobile-frame {
+        max-width: 100%;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+      .app-header {
+        padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
+      }
+      .brand-name {
+        font-size: 0.94rem;
+      }
+      .h-btn {
+        padding: 5px 8px;
+        font-size: 0.71rem;
+      }
+      #adminView .row-2 {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
     .hidden {
       display: none !important;
     }
@@ -2293,29 +2348,6 @@
 
       <!-- 4. ADMIN APP SCREENS -->
       <section id="adminView" class="hidden">
-        
-
-        <!-- V20 Goals & Targets Tab -->
-        <div id="adminTabGoals" class="hidden">
-          <div class="v20-panel-card">
-            <div class="section-title"><span>Monthly Revenue &amp; Booking Goals</span><span class="badge">V20 Targets</span></div>
-            <div id="v20GoalsContainer"></div>
-          </div>
-        </div>
-
-        <!-- V20 Reviews & Support Escalations Tab -->
-        <div id="adminTabReviews" class="hidden">
-          <div class="v20-panel-card">
-            <div class="section-title"><span>Customer Highlights &amp; Support Queue</span><span class="badge">Desk</span></div>
-            <div class="split-box" style="margin-bottom:8px;">
-              <strong>Rating Summary:</strong> 4.9 / 5 across Rayachoti &amp; Madanapalle events<br />
-              &bull; Theme punctuality &amp; DMX fog entries rated highest<br />
-              &bull; Escalations &amp; reschedule requests appear below
-            </div>
-            <div id="v20SupportEscalations"></div>
-          </div>
-        </div>
-
         <!-- Admin Tab 1: Customer Bookings, Complete Payment & Balance Tracking -->
         <div id="adminTabBookings">
           <div class="kpi-row" id="adminBookingsSummaryKpi"></div>
@@ -4291,7 +4323,7 @@
         renderAdminServices();
         renderAdminBookings();
         renderAnalytics();
-        switchAdminTab('bookings');
+        switchAdminTab('bookings'); window.scrollTo(0, 0);
       }
 
       function compressImageFile(file, callback) {
