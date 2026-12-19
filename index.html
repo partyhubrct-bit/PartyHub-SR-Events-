@@ -2286,6 +2286,24 @@
       color: #1e293b !important;
     }
 
+  
+    #adminPayReqModal .sheet-box,
+    #adminPayReqModal .split-box {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    #adminPayReqModal label,
+    #adminPayReqModal strong {
+      color: #0f172a !important;
+    }
+    #adminPayReqModal select,
+    #adminPayReqModal textarea {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -6190,12 +6208,38 @@
             var pb = state.bookings.find(function (x) { return x.id === reviewPayReqBtn.getAttribute('data-review-payreq'); });
             if (pb) {
               var pr = pb.paymentRequest || { amount: Math.round(Number(pb.totalPrice || 0) * 0.2), status: 'pending', remark: '' };
+              var chosenItems = Array.isArray(pb.items) ? pb.items : [];
+              var itemsHtml = chosenItems.length
+                ? chosenItems.map(function (it, idx) {
+                    return (
+                      '<div style="margin-top:6px; padding:7px 9px; background:#ffffff; border:1px solid #cbd5e1; border-radius:9px; color:#0f172a;">' +
+                        '<div style="font-weight:800; font-size:0.78rem;">' + (idx + 1) + '. ' + escapeHtml(it.title || 'Decoration Package') + ' — ₹' + Number(it.price || 0).toLocaleString('en-IN') + '</div>' +
+                        (it.details ? '<div style="font-size:0.72rem; color:#334155; white-space:pre-line; margin-top:3px;">' + escapeHtml(it.details) + '</div>' : '') +
+                      '</div>'
+                    );
+                  }).join('')
+                : '<div style="font-size:0.75rem; color:#64748b; margin-top:4px;">Custom event (no catalog item listed).</div>';
+
+              var paidNow = Number(pb.paidAmount || 0);
+              var totalNow = Number(pb.totalPrice || 0);
+              var balNow = Math.max(0, totalNow - paidNow);
+
               document.getElementById('adminPayReqBkId').value = pb.id;
               document.getElementById('adminPayReqSummary').innerHTML =
-                '<strong>' + escapeHtml(pb.customerName) + '</strong> (' + escapeHtml(pb.customerPhone) + ')<br />' +
-                'Event: ' + escapeHtml(pb.date) + ' &bull; ' + escapeHtml(pb.slot) + ' (' + escapeHtml(pb.city) + ')<br />' +
-                'Total: ₹' + Number(pb.totalPrice || 0).toLocaleString('en-IN') + ' | <strong>Requested Advance: ₹' + Number(pr.amount || 0).toLocaleString('en-IN') + '</strong>' +
-                (pr.customerNote ? '<br />Customer Note: ' + escapeHtml(pr.customerNote) : '');
+                '<div style="line-height:1.5; color:#0f172a;">' +
+                  '<strong>Customer:</strong> ' + escapeHtml(pb.customerName) + ' (' + escapeHtml(pb.customerPhone) + ')<br />' +
+                  '<strong>Date &amp; Slot:</strong> ' + escapeHtml(pb.date || '-') + ' &bull; ' + escapeHtml(pb.slot || '-') + ' (' + escapeHtml(pb.exactTime || '-') + ')<br />' +
+                  '<strong>District / City:</strong> ' + escapeHtml(pb.city || '-') + ', ' + escapeHtml(pb.district || '-') + '<br />' +
+                  '<strong>Venue:</strong> ' + escapeHtml(pb.venueAddress || pb.city || '-') + '<br />' +
+                  (pb.travelFee ? '<strong>Travel Charge:</strong> ₹' + Number(pb.travelFee).toLocaleString('en-IN') + ' (' + escapeHtml(pb.travelLabel || '') + ')<br />' : '') +
+                  '<strong>Total:</strong> ₹' + totalNow.toLocaleString('en-IN') +
+                  ' &bull; <strong>Paid:</strong> ₹' + paidNow.toLocaleString('en-IN') +
+                  ' &bull; <strong>Balance:</strong> ₹' + balNow.toLocaleString('en-IN') + '<br />' +
+                  '<strong>Requested Advance:</strong> ₹' + Number(pr.amount || 0).toLocaleString('en-IN') +
+                  (pb.eSign ? ' &bull; <strong>E-Sign:</strong> ' + escapeHtml(pb.eSign) : '') +
+                  (pr.customerNote ? '<br /><strong>Customer Note:</strong> ' + escapeHtml(pr.customerNote) : '') +
+                '</div>' +
+                '<div style="margin-top:8px;"><strong style="color:#0f172a;">Selected Decoration(s) &amp; Inclusions:</strong>' + itemsHtml + '</div>';
               document.getElementById('adminPayReqDecision').value = pr.status === 'rejected' ? 'rejected' : 'accepted';
               document.getElementById('adminPayReqRemark').value = pr.remark || '';
               document.getElementById('adminPayReqModal').classList.add('open');
