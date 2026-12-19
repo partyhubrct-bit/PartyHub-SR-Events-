@@ -1700,11 +1700,23 @@
     }
 
     body.stage-vfx-mode #customerLoginCard .lamp-stage {
-      --hue: 152;
+      --hue: var(--vfx-hue, 152);
       --lamp-on: 1;
-      background: radial-gradient(circle at 50% 22%, rgba(16, 185, 129, 0.44), rgba(2, 44, 34, 0.94) 55%, #020b09 100%) !important;
-      border-color: rgba(52, 211, 153, 0.65) !important;
+      background: radial-gradient(circle at 50% 22%, hsla(var(--hue), 88%, 50%, 0.42), rgba(2, 20, 18, 0.94) 58%, #02090c 100%) !important;
+      border-color: hsla(var(--hue), 85%, 60%, 0.62) !important;
       animation: vfxPulseGlow 3.2s ease-in-out infinite;
+    }
+
+    #adminLampStage {
+      --hue: var(--vfx-hue, 152);
+      --lamp-on: 1;
+      background: radial-gradient(circle at 50% 20%, hsla(var(--hue), 90%, 52%, 0.42), rgba(10, 18, 28, 0.95) 60%, #050811 100%) !important;
+      border-color: hsla(var(--hue), 85%, 60%, 0.58) !important;
+    }
+
+    #adminLampStage .lamp-login-card {
+      border-color: hsla(var(--hue), 85%, 60%, 0.55) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px hsla(var(--hue), 90%, 52%, 0.28) !important;
     }
 
     body.stage-vfx-mode #customerLoginCard .lamp-login-card {
@@ -2310,7 +2322,14 @@
 
       <!-- 3. ADMIN LOGIN SCREEN (VFX DARK STAGE, MOBILE-FIT, ZERO BLANK GAP) -->
       <section id="adminLoginCard" class="hidden" style="margin-top:0; padding-top:0;">
-        <div class="lamp-stage" style="--hue:152; --lamp-on:1; padding:20px 14px 18px;">
+        <div id="adminLampStage" class="lamp-stage" style="padding:20px 14px 18px;">
+          <div style="display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" class="v60-chip-btn" data-admin-vfx-hue="152">Emerald</button>
+            <button type="button" class="v60-chip-btn" data-admin-vfx-hue="215">Cobalt</button>
+            <button type="button" class="v60-chip-btn" data-admin-vfx-hue="340">Rose</button>
+            <button type="button" class="v60-chip-btn" data-admin-vfx-hue="45">Gold</button>
+            <button type="button" class="v60-chip-btn" data-admin-vfx-hue="270">Violet</button>
+          </div>
           <div class="lamp-brand-top" style="margin-bottom:14px;">
             <div style="width:52px; height:52px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg,#10b981,#047857); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(16,185,129,0.45);">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5050,6 +5069,16 @@
             }
           });
         }
+        try {
+          var savedHue = window.localStorage.getItem('partyhub_vfx_hue');
+          if (savedHue) {
+            document.body.style.setProperty('--vfx-hue', savedHue);
+            var admStage0 = document.getElementById('adminLampStage');
+            var custStage0 = document.getElementById('lampStage');
+            if (admStage0) admStage0.style.setProperty('--hue', savedHue);
+            if (custStage0) custStage0.style.setProperty('--hue', savedHue);
+          }
+        } catch (e) {}
         setupLampPullCord();
         renderHubSubIcons();
         document.getElementById('reviewerDemoBtn').addEventListener('click', fillReviewerDemo);
@@ -5593,6 +5622,18 @@
             state.escalations = state.escalations.filter(function (x) { return x.id !== rid; });
             saveData();
             renderAdminBookings();
+            return;
+          }
+
+          var adminVfxHueBtn = e.target.closest('[data-admin-vfx-hue]');
+          if (adminVfxHueBtn) {
+            var h = String(adminVfxHueBtn.getAttribute('data-admin-vfx-hue') || '152');
+            document.body.style.setProperty('--vfx-hue', h);
+            var admStage = document.getElementById('adminLampStage');
+            var custStage = document.getElementById('lampStage');
+            if (admStage) admStage.style.setProperty('--hue', h);
+            if (custStage) custStage.style.setProperty('--hue', h);
+            try { window.localStorage.setItem('partyhub_vfx_hue', h); } catch (err) {}
             return;
           }
 
