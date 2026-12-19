@@ -1961,66 +1961,9 @@
 
         <!-- Customer Tab 1: Explore & Book -->
         <div id="custScreenExplore">
-          <div class="v60-shell" id="v60CustomerDash">
-            <div class="v60-topbar">
-              <div>
-                <div class="v60-greeting">Good evening, <span id="activeCustomerLabel"></span></div>
-                <div class="v60-sub">PartyHub &bull; SR Events V60 Studio</div>
-              </div>
-              <div class="v60-pill-row">
-                <button type="button" class="v60-chip-btn" onclick="document.querySelector('[data-cust-tab=cart]').click()">🛒 Cart</button>
-                <button type="button" class="v60-chip-btn" onclick="document.querySelector('[data-cust-tab=bookings]').click()">📋 My Events</button>
-              </div>
-            </div>
-
-            <div class="v60-hero-card">
-              <div class="v60-hero-top">
-                <span class="v60-hero-badge">CELEBRATION WORKSPACE</span>
-                <span class="v60-hero-badge">20 / 70 / 10 PLAN</span>
-              </div>
-              <div class="v60-hero-headline">Plan your event smoothly</div>
-              <div class="v60-hero-metric" id="v60CustPipelineVal">₹0 Due</div>
-              <div class="v60-hero-subpills">
-                <button type="button" class="v60-glass-subpill" onclick="document.querySelector('[data-cust-tab=bookings]').click()">
-                  <span>My Bookings</span>
-                  <strong id="v60CustBookingCount">0</strong>
-                </button>
-                <button type="button" class="v60-glass-subpill" onclick="document.querySelector('[data-cust-tab=bookings]').click()">
-                  <span>Amount Paid</span>
-                  <strong id="v60CustPaidVal">₹0</strong>
-                </button>
-                <button type="button" class="v60-glass-subpill" onclick="document.querySelector('[data-cust-tab=cart]').click()">
-                  <span>Cart Items</span>
-                  <strong id="v60CustCartCount">0</strong>
-                </button>
-              </div>
-            </div>
-
-            <div class="v60-glass-grid">
-              <button type="button" class="v60-glass-tile" onclick="document.getElementById('eventSetupCard').scrollIntoView({behavior:'smooth',block:'start'})">
-                <div class="v60-tile-lbl">Event Date &amp; Slot</div>
-                <div class="v60-tile-val" id="v60CustNextSlot">Select Slot</div>
-                <div class="v60-tile-hint">Morning / Afternoon</div>
-              </button>
-              <button type="button" class="v60-glass-tile" onclick="document.querySelector('[data-cust-tab=bookings]').click()">
-                <div class="v60-tile-lbl">Payment Request Status</div>
-                <div class="v60-tile-val" id="v60CustReqStatus">No Request</div>
-                <div class="v60-tile-hint">View Remarks &amp; UPI</div>
-              </button>
-            </div>
-
-            <div class="v60-schedule-card">
-              <div class="v60-schedule-title">
-                <span>Recent Event &amp; Approval Feed</span>
-                <button type="button" class="v60-chip-btn" onclick="document.querySelector('[data-cust-tab=bookings]').click()">Open All</button>
-              </div>
-              <div id="v60CustFeedList">
-                <div class="v60-sched-item">
-                  <span>Pick a Decoration, Activity, or Flower package below</span>
-                  <strong>Ready</strong>
-                </div>
-              </div>
-            </div>
+          <div class="dash-welcome">
+            <div class="dash-welcome-title">Welcome, <span id="activeCustomerLabel"></span>!</div>
+            <div class="dash-welcome-sub">PartyHub - SR Events</div>
           </div>
 <!-- 3 MAIN CATEGORY PARENT ICONS -->
           <div class="hub-main-grid" id="hubMainGrid">
@@ -2122,8 +2065,7 @@
               <input id="customExactTime" type="time" />
             </div>
 
-            <div class="row-2">
-              <div>
+            <div>
                 <label for="filterOccasion">Occasion</label>
                 <select id="filterOccasion">
                   <option value="All">All Occasions</option>
@@ -2134,11 +2076,7 @@
                   <option value="Baby Shower / Cradle">Baby Shower / Cradle</option>
                 </select>
               </div>
-              <div>
-                <label for="filterMaxPrice">Max Budget (₹)</label>
-                <input id="filterMaxPrice" type="number" placeholder="Any budget" />
-              </div>
-            </div>
+</div>
 
             <div id="filterResetRow" class="hidden" style="margin-top:2px;">
               <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-xs" style="width:100%;">Reset Occasion &amp; Budget Filters</button>
@@ -2187,13 +2125,8 @@
             <div id="cartItemsBox" style="font-size:0.82rem; color:var(--muted);">Your cart is empty. Add any service from Explore.</div>
 
             <div id="checkoutBox" class="hidden" style="margin-top:10px;">
-              <label for="travelZoneSelect">Venue Location / Travel Charge</label>
-              <select id="travelZoneSelect">
-                <option value="0">Rayachoti / Madanapalle Town Limits — Free (₹0)</option>
-                <option value="500">Nearby Mandal (within 30 km) — +₹500</option>
-                <option value="1200">Outstation Annamayya / Kadapa Town (30–75 km) — +₹1,200</option>
-                <option value="2000">Long-Distance / Custom Outstation (75+ km) — +₹2,000</option>
-              </select>
+              <label for="travelZoneSelect">Transport / Distance Charge</label>
+              <select id="travelZoneSelect"></select>
 
               <div class="split-box" id="paymentSplitBox"></div>
 
@@ -2322,57 +2255,7 @@
 
       <!-- 4. ADMIN APP SCREENS -->
       <section id="adminView" class="hidden">
-        <div class="v20-admin-shell" id="v20AdminShell">
-          <div class="v20-admin-header">
-            <div class="v20-admin-brand">
-              <div>
-                <div class="v20-admin-title">PartyHub Admin Studio</div>
-                <div class="v20-admin-sub">Rayachoti &amp; Madanapalle Operations</div>
-              </div>
-            </div>
-            <span class="v20-admin-badge">V20 CONSOLE</span>
-          </div>
-
-          <div class="v20-nav-strip" id="v20AdminNavStrip">
-            <button type="button" class="v20-nav-pill active" data-admin-jump="bookings">Overview &amp; Bookings</button>
-            <button type="button" class="v20-nav-pill" data-admin-jump="analytics">Analytics</button>
-            <button type="button" class="v20-nav-pill" data-admin-jump="services">Services &amp; Catalog</button>
-            <button type="button" class="v20-nav-pill" data-admin-jump="goals">Goals &amp; Targets</button>
-            <button type="button" class="v20-nav-pill" data-admin-jump="reviews">Reviews &amp; Support</button>
-            <button type="button" class="v20-nav-pill" data-admin-jump="settings">Settings</button>
-          </div>
-
-          <div class="v20-kpi-grid">
-            <div class="v20-kpi-card">
-              <span>TOTAL BOOKINGS VALUE</span>
-              <strong id="v20AdminTotalVal">₹0</strong>
-              <em id="v20AdminPendingBadge">0 Pending</em>
-            </div>
-            <div class="v20-kpi-card">
-              <span>COLLECTED REVENUE</span>
-              <strong id="v20AdminCollectedVal">₹0</strong>
-              <em id="v20AdminDueVal">₹0 Due</em>
-            </div>
-            <div class="v20-kpi-card">
-              <span>ACTIVE PACKAGES</span>
-              <strong id="v20AdminSrvCount">0</strong>
-              <em>AP Catalog</em>
-            </div>
-            <div class="v20-kpi-card">
-              <span>PAYMENT REQUESTS</span>
-              <strong id="v20AdminReqCount">0</strong>
-              <em>20/70/10 Flow</em>
-            </div>
-          </div>
-
-          <div class="v20-schedule-card" style="background:rgba(15,23,42,0.75); border-color:rgba(148,163,184,0.24); color:#f8fafc;">
-            <div class="v20-schedule-title" style="color:#f8fafc;">
-              <span>Live Booking &amp; Approval Feed</span>
-              <button type="button" class="v20-nav-pill" style="padding:3px 8px; font-size:0.66rem;" data-admin-jump="bookings">Manage</button>
-            </div>
-            <div id="v20AdminFeedList"></div>
-          </div>
-        </div>
+        
 
         <!-- V20 Goals & Targets Tab -->
         <div id="adminTabGoals" class="hidden">
@@ -2629,6 +2512,32 @@
               <input id="cfgDmxFogFree" type="checkbox" style="width:auto; margin:0;" />
               <span>MAX LED DMX512 fog &amp; bubble machine free for auto-booking</span>
             </label>
+
+            <div class="card" style="margin-top:10px; background:#f8fafc;">
+              <div class="section-title">Transport &amp; Custom KM Fee (Admin Only)</div>
+              <div class="row-2">
+                <div>
+                  <label for="cfgKm15Fee">15–30 km Fee (₹)</label>
+                  <input id="cfgKm15Fee" type="number" min="0" value="500" />
+                </div>
+                <div>
+                  <label for="cfgKm3075Fee">30–75 km Fee (₹)</label>
+                  <input id="cfgKm3075Fee" type="number" min="0" value="1200" />
+                </div>
+              </div>
+              <div class="row-2">
+                <div>
+                  <label for="cfgKm75Fee">75+ km Fee (₹)</label>
+                  <input id="cfgKm75Fee" type="number" min="0" value="2000" />
+                </div>
+                <div>
+                  <label for="cfgCustomTransportFee">Custom Transport Fee (₹)</label>
+                  <input id="cfgCustomTransportFee" type="number" min="0" value="0" />
+                </div>
+              </div>
+              <label for="cfgCustomTransportLabel">Custom Transport Label</label>
+              <input id="cfgCustomTransportLabel" type="text" placeholder="e.g., Custom Outstation Route" />
+            </div>
 
             <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;">Save Settings</button>
           </div>
@@ -2960,7 +2869,12 @@
           bank: 'PartyHub - SR Events | Rayachoti & Madanapalle Branches | Ph: 9398934021',
           botEndpoint: '',
           zohoEndpoint: '',
-          dmxFogFree: true
+          dmxFogFree: true,
+          km15Fee: 500,
+          km3075Fee: 1200,
+          km75Fee: 2000,
+          customTransportFee: 0,
+          customTransportLabel: ''
         },
         adminAuth: {
           username: 'admin',
@@ -3593,7 +3507,7 @@
 
       function renderCustomerPackages() {
         var occ = document.getElementById('filterOccasion').value;
-        var rawBudget = document.getElementById('filterMaxPrice').value.trim();
+        var _mpEl = document.getElementById('filterMaxPrice'); var rawBudget = _mpEl ? _mpEl.value.trim() : '';
         var inputMax = rawBudget !== '' && Number(rawBudget) > 0 ? Number(rawBudget) : Infinity;
         var minPrice = Number(state.minPriceFilter) || 0;
         var maxPrice = Math.min(inputMax, state.maxPriceFilter || Infinity);
@@ -3674,7 +3588,39 @@
         }
       }
 
+      function refreshTransportOptions() {
+        var sel = document.getElementById('travelZoneSelect');
+        if (!sel) return;
+        var cityEl = document.getElementById('filterCity');
+        var city = cityEl ? String(cityEl.value || '').toLowerCase() : 'rayachoti';
+        var isLocal = (city === 'rayachoti' || city === 'madanapalle');
+        var s = state.settings || {};
+        var f15 = Number(s.km15Fee ?? 500);
+        var f3075 = Number(s.km3075Fee ?? 1200);
+        var f75 = Number(s.km75Fee ?? 2000);
+        var fCustom = Number(s.customTransportFee ?? 0);
+        var lblCustom = s.customTransportLabel || 'Custom Transport (Admin Adjusted)';
+        var prevVal = sel.value;
+
+        var opts = [];
+        if (isLocal) {
+          opts.push('<option value="0">Local Area (' + escapeHtml(cityEl ? cityEl.value : 'Town') + ') — No Transport Charge (₹0)</option>');
+        } else {
+          opts.push('<option value="' + f15 + '">Out of City (15–30 km) — +₹' + f15.toLocaleString('en-IN') + '</option>');
+          opts.push('<option value="' + f3075 + '">Out of City (30–75 km) — +₹' + f3075.toLocaleString('en-IN') + '</option>');
+          opts.push('<option value="' + f75 + '">Out of City (75+ km) — +₹' + f75.toLocaleString('en-IN') + '</option>');
+        }
+        if (state.role === 'admin') {
+          opts.push('<option value="' + fCustom + '">' + escapeHtml(lblCustom) + ' — +₹' + fCustom.toLocaleString('en-IN') + '</option>');
+        }
+        sel.innerHTML = opts.join('');
+        if (prevVal && Array.from(sel.options).some(function (o) { return o.value === prevVal; })) {
+          sel.value = prevVal;
+        }
+      }
+
       function renderCart() {
+        refreshTransportOptions();
         if (state.role === 'customer') saveSession();
         var box = document.getElementById('cartItemsBox');
         var checkout = document.getElementById('checkoutBox');
@@ -4372,6 +4318,7 @@
           saveData();
           resetServiceForm();
           renderAdminServices();
+          renderHubSubIcons();
         };
 
         if (fileInput.files && fileInput.files[0]) {
@@ -4683,6 +4630,11 @@
         document.getElementById('cfgBotEndpoint').value = state.settings.botEndpoint || '';
         document.getElementById('cfgZohoEndpoint').value = state.settings.zohoEndpoint || '';
         document.getElementById('cfgDmxFogFree').checked = state.settings.dmxFogFree !== false;
+        if (document.getElementById('cfgKm15Fee')) document.getElementById('cfgKm15Fee').value = state.settings.km15Fee ?? 500;
+        if (document.getElementById('cfgKm3075Fee')) document.getElementById('cfgKm3075Fee').value = state.settings.km3075Fee ?? 1200;
+        if (document.getElementById('cfgKm75Fee')) document.getElementById('cfgKm75Fee').value = state.settings.km75Fee ?? 2000;
+        if (document.getElementById('cfgCustomTransportFee')) document.getElementById('cfgCustomTransportFee').value = state.settings.customTransportFee ?? 0;
+        if (document.getElementById('cfgCustomTransportLabel')) document.getElementById('cfgCustomTransportLabel').value = state.settings.customTransportLabel || '';
       }
 
       function logoutAll(isTimeout) {
@@ -4764,7 +4716,26 @@
           mainBtns[i].classList.toggle('active', mainBtns[i].getAttribute('data-hub-main') === state.activeMainHub);
         }
 
-        gridEl.innerHTML = cfg.items.map(function (it) {
+        var hubItems = cfg.items.slice();
+        if (state.activeMainHub === 'decorations') {
+          var customSrvs = (state.services || []).filter(function (s) {
+            return String(s.id || '').indexOf('s_') === 0;
+          });
+          customSrvs.forEach(function (cs) {
+            hubItems.push({
+              id: 'srv_icon_' + cs.id,
+              name: cs.title,
+              desc: '₹' + Number(cs.price || 0).toLocaleString('en-IN') + ' • ' + (cs.category || 'Service'),
+              grad: 'grad-events',
+              cat: cs.category || 'Decorations',
+              min: 0,
+              max: Infinity,
+              kw: cs.title,
+              svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>'
+            });
+          });
+        }
+        gridEl.innerHTML = hubItems.map(function (it) {
           var isAct = state.activeSubHubId === it.id;
           return (
             '<button type="button" class="sub-range-tile' + (isAct ? ' active' : '') + '" data-sub-hub="' + it.id + '">' +
@@ -5156,7 +5127,7 @@
 
         function resetAllExploreFilters() {
           document.getElementById('filterOccasion').value = 'All';
-          document.getElementById('filterMaxPrice').value = '';
+          var _mpReset = document.getElementById('filterMaxPrice'); if (_mpReset) _mpReset.value = '';
           var _dsR = document.getElementById('dashSearchInput'); if (_dsR) _dsR.value = '';
           state.searchQuery = '';
           state.wishlistOnly = false;
@@ -5258,7 +5229,13 @@
           state.settings.botEndpoint = document.getElementById('cfgBotEndpoint').value.trim();
           state.settings.zohoEndpoint = document.getElementById('cfgZohoEndpoint').value.trim();
           state.settings.dmxFogFree = document.getElementById('cfgDmxFogFree').checked;
+          if (document.getElementById('cfgKm15Fee')) state.settings.km15Fee = Math.max(0, Number(document.getElementById('cfgKm15Fee').value) || 0);
+          if (document.getElementById('cfgKm3075Fee')) state.settings.km3075Fee = Math.max(0, Number(document.getElementById('cfgKm3075Fee').value) || 0);
+          if (document.getElementById('cfgKm75Fee')) state.settings.km75Fee = Math.max(0, Number(document.getElementById('cfgKm75Fee').value) || 0);
+          if (document.getElementById('cfgCustomTransportFee')) state.settings.customTransportFee = Math.max(0, Number(document.getElementById('cfgCustomTransportFee').value) || 0);
+          if (document.getElementById('cfgCustomTransportLabel')) state.settings.customTransportLabel = document.getElementById('cfgCustomTransportLabel').value.trim();
           saveData();
+          refreshTransportOptions();
           alert('Help Desk & Payment settings saved.');
         });
 
@@ -5400,6 +5377,13 @@
             var sid = subHubBtn.getAttribute('data-sub-hub');
             var cfg = HUB_CONFIG[state.activeMainHub] || HUB_CONFIG.decorations;
             var found = cfg.items.find(function (x) { return x.id === sid; });
+            if (!found && sid.indexOf('srv_icon_') === 0) {
+              var srvId = sid.replace('srv_icon_', '');
+              var cs = (state.services || []).find(function (s) { return s.id === srvId; });
+              if (cs) {
+                found = { id: sid, cat: cs.category || 'Decorations', min: 0, max: Infinity, kw: cs.title };
+              }
+            }
             if (found) {
               state.activeSubHubId = found.id;
               state.wishlistOnly = false;
