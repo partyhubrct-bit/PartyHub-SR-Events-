@@ -2321,6 +2321,38 @@
       color: #b91c1c !important;
     }
 
+  
+    /* === FIX #1002006637: DARK GREEN/EMERALD TEXT ON LIGHT BOOKING CARDS === */
+    #customerView #customerMyBookings [style*="color:var(--success)"],
+    #customerView #customerMyBookings strong[style*="color:var(--success)"],
+    #customerView #customerMyBookings div[style*="color:var(--success)"],
+    body.stage-vfx-mode #customerView #customerMyBookings [style*="color:var(--success)"],
+    body.stage-vfx-mode #customerView #customerMyBookings strong[style*="color:var(--success)"],
+    body.stage-vfx-mode #customerView #customerMyBookings div[style*="color:var(--success)"] {
+      color: #065f46 !important;
+      font-weight: 800 !important;
+      text-shadow: none !important;
+      background: #dcfce7 !important;
+      padding: 1px 5px !important;
+      border-radius: 5px !important;
+    }
+
+    #customerView #customerMyBookings [style*="color:var(--danger)"],
+    body.stage-vfx-mode #customerView #customerMyBookings [style*="color:var(--danger)"] {
+      color: #991b1b !important;
+      font-weight: 800 !important;
+      background: #fee2e2 !important;
+      padding: 1px 5px !important;
+      border-radius: 5px !important;
+    }
+
+    #customerView #customerMyBookings .btn-outline,
+    body.stage-vfx-mode #customerView #customerMyBookings .btn-outline {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
+    }
+
   </style>
 </head>
 <body>
