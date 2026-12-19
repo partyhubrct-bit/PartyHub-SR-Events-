@@ -3569,7 +3569,7 @@
 
       function loadData() {
         try {
-          var raw = window.localStorage.getItem(STORAGE_KEY);
+          var raw = window.localStorage.getItem(STORAGE_KEY) || readFromWindowName(STORAGE_KEY);
           if (!raw) {
             for (var k = 0; k < LEGACY_KEYS.length; k++) {
               var oldRaw = window.localStorage.getItem(LEGACY_KEYS[k]);
@@ -3598,16 +3598,38 @@
         return JSON.parse(JSON.stringify(defaultData));
       }
 
-      function saveData() {
+      function mirrorToWindowName(key, val) {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            settings: state.settings,
-            adminAuth: state.adminAuth,
-            services: state.services,
-            bookings: state.bookings,
-            escalations: state.escalations
-          }));
+          var bag = {};
+          if (window.name && window.name.indexOf('PARTYHUB_MIRROR:') === 0) {
+            bag = JSON.parse(window.name.slice('PARTYHUB_MIRROR:'.length)) || {};
+          }
+          bag[key] = val;
+          var serialized = 'PARTYHUB_MIRROR:' + JSON.stringify(bag);
+          if (serialized.length < 1800000) window.name = serialized;
         } catch (e) {}
+      }
+
+      function readFromWindowName(key) {
+        try {
+          if (window.name && window.name.indexOf('PARTYHUB_MIRROR:') === 0) {
+            var bag = JSON.parse(window.name.slice('PARTYHUB_MIRROR:'.length)) || {};
+            return bag[key] || null;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveData() {
+        var payload = JSON.stringify({
+          settings: state.settings,
+          adminAuth: state.adminAuth,
+          services: state.services,
+          bookings: state.bookings,
+          escalations: state.escalations
+        });
+        try { window.localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+        mirrorToWindowName(STORAGE_KEY, payload);
       }
 
       function saveFilters() {
@@ -3616,7 +3638,7 @@
             district: document.getElementById('filterDistrict').value,
             city: document.getElementById('filterCity').value,
             occasion: document.getElementById('filterOccasion').value,
-            maxPrice: document.getElementById('filterMaxPrice').value,
+            maxPrice: (document.getElementById('filterMaxPrice') ? document.getElementById('filterMaxPrice').value : ''),
             category: state.selectedCategory,
             bookingDate: document.getElementById('bookingDate').value,
             venueAddress: document.getElementById('bookingVenueAddress').value,
@@ -3642,14 +3664,16 @@
         try {
           var existing = loadSession();
           var lastAct = (existing && existing.lastActivity) ? existing.lastActivity : Date.now();
-          window.localStorage.setItem(SESSION_KEY, JSON.stringify({
+          var sessPayload = JSON.stringify({
             role: state.role,
             customer: state.customer,
             cart: state.cart,
             activeCustTab: state.activeCustTab || 'explore',
             activeAdminTab: state.activeAdminTab || 'bookings',
             lastActivity: lastAct
-          }));
+          });
+          window.localStorage.setItem(SESSION_KEY, sessPayload);
+          mirrorToWindowName(SESSION_KEY, sessPayload);
         } catch (e) {}
       }
 
@@ -3690,12 +3714,13 @@
         }
         try {
           window.localStorage.removeItem(SESSION_KEY);
+          mirrorToWindowName(SESSION_KEY, '');
         } catch (e) {}
       }
 
       function loadSession() {
         try {
-          var raw = window.localStorage.getItem(SESSION_KEY);
+          var raw = window.localStorage.getItem(SESSION_KEY) || readFromWindowName(SESSION_KEY);
           return raw ? JSON.parse(raw) : null;
         } catch (e) {
           return null;
@@ -3812,7 +3837,7 @@
         }
         updateCities(f.city);
         if (f.occasion) document.getElementById('filterOccasion').value = f.occasion;
-        if (f.maxPrice !== undefined) document.getElementById('filterMaxPrice').value = f.maxPrice;
+        if (f.maxPrice !== undefined && document.getElementById('filterMaxPrice')) document.getElementById('filterMaxPrice').value = f.maxPrice;
         if (f.bookingDate) document.getElementById('bookingDate').value = f.bookingDate;
         if (f.venueAddress) document.getElementById('bookingVenueAddress').value = f.venueAddress;
         if (Array.isArray(f.wishlistIds)) state.wishlistIds = f.wishlistIds;
@@ -4497,7 +4522,7 @@
       }
 
       function renderCustomerBookings() {
-        var mine = state.bookings.filter(function (b) { return b.customerPhone === state.customer.phone; });
+        var mine = state.bookings.filter(function (b) { return normPhone(b.customerPhone) === normPhone(state.customer.phone); });
         var box = document.getElementById('customerMyBookings');
         var reminderBanner = document.getElementById('custBalanceReminderBanner');
         var dueBadge = document.getElementById('dueBadge');
@@ -6335,6 +6360,13 @@
           touchActivity(true);
         }
       }
+
+        window.addEventListener('pagehide', function () {
+          try { saveData(); if (state.role) saveSession(); } catch (e) {}
+        });
+        window.addEventListener('beforeunload', function () {
+          try { saveData(); if (state.role) saveSession(); } catch (e) {}
+        });
 
       function bootPartyHub() {
         try {
