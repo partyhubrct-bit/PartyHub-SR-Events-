@@ -2221,6 +2221,71 @@
     .hidden {
       display: none !important;
     }
+  
+    /* === FINAL GLOBAL READABILITY FIX (APPLIES TO ALL SCREENS & MODALS) === */
+    #custScreenBookings .gfx-sec-head,
+    #custScreenBookings .gfx-sec-head span,
+    #customerMyBookings .gfx-sec-head,
+    #customerMyBookings .gfx-sec-head span {
+      color: #ffffff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    #customerMyBookings .srv-details,
+    #customerMyBookings [class*="srv-details"],
+    #customerMyBookings div[style*="background:#fff"] .srv-details,
+    #customerMyBookings div[style*="background:#f8fafc"] .srv-details {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+    }
+
+    #customerMyBookings .remark-box {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+
+    #customerLoginCard,
+    #customerLoginCard label,
+    #customerLoginCard .lamp-subtext,
+    #customerLoginCard .lamp-hint,
+    #adminLoginCard,
+    #adminLoginCard label,
+    #adminLoginCard .lamp-subtext,
+    #adminLoginCard .lamp-hint {
+      color: #f1f5f9 !important;
+      opacity: 1 !important;
+    }
+
+    #customerLoginCard .lamp-kicker,
+    #adminLoginCard .lamp-brand-sub {
+      color: #fde047 !important;
+      opacity: 1 !important;
+    }
+
+    body.stage-vfx-mode .section-title,
+    body.stage-vfx-mode .gfx-sec-head,
+    body.stage-vfx-mode .gfx-banner-title,
+    body.stage-vfx-mode .gfx-banner-sub {
+      color: #ffffff !important;
+      opacity: 1 !important;
+    }
+
+    body.stage-vfx-mode .srv-details {
+      color: #e2e8f0 !important;
+      opacity: 1 !important;
+    }
+
+    /* Keep white/light cards inside My Events crisp dark text */
+    body.stage-vfx-mode #customerMyBookings > div > div[style*="background:#f8fafc"],
+    body.stage-vfx-mode #customerMyBookings div[style*="background:#fff"] {
+      color: #0f172a !important;
+    }
+    body.stage-vfx-mode #customerMyBookings div[style*="background:#fff"] .srv-details {
+      color: #1e293b !important;
+    }
+
   </style>
 </head>
 <body>
