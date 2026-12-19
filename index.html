@@ -2304,6 +2304,23 @@
       border-color: #94a3b8 !important;
     }
 
+  
+    #adminEscalationsBox .esc-card,
+    #adminEscalationsBox .esc-card * {
+      color: #0f172a !important;
+    }
+    #adminEscalationsBox .esc-card strong[style*="92400e"],
+    #adminEscalationsBox .esc-card .esc-list,
+    #adminEscalationsBox .esc-card .esc-list li {
+      color: #92400e !important;
+    }
+    #adminEscalationsBox .esc-card .btn-success {
+      color: #ffffff !important;
+    }
+    #adminEscalationsBox .esc-card .btn-danger {
+      color: #b91c1c !important;
+    }
+
   </style>
 </head>
 <body>
@@ -4929,21 +4946,38 @@
           var escs = Array.isArray(state.escalations) ? state.escalations : [];
           escBox.innerHTML = escs.map(function (esc) {
             var d = esc.draft || {};
+            var dItems = Array.isArray(d.items) ? d.items : [];
+            var itemLines = dItems.length
+              ? dItems.map(function (it, idx) {
+                  return (
+                    '<div style="margin-top:4px; padding:6px 8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; color:#0f172a;">' +
+                      '<div style="font-weight:800; font-size:0.76rem;">' + (idx + 1) + '. ' + escapeHtml(it.title || 'Decoration') + ' — ₹' + Number(it.price || 0).toLocaleString('en-IN') + '</div>' +
+                      (it.details ? '<div style="font-size:0.7rem; color:#334155; white-space:pre-line; margin-top:2px;">' + escapeHtml(it.details) + '</div>' : '') +
+                    '</div>'
+                  );
+                }).join('')
+              : '<div style="font-size:0.73rem; color:#475569; margin-top:4px;">Custom event (no decoration item attached).</div>';
+
             var issueItems = (esc.issues || []).map(function (iss) {
               return '<li>' + escapeHtml(iss) + '</li>';
             }).join('');
             return (
-              '<div class="esc-card">' +
+              '<div class="esc-card" style="background:#ffffff !important; color:#0f172a !important; border:2px solid #f59e0b !important;">' +
                 '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                  '<strong style="font-size:0.84rem; color:#92400e;">Needs Your Decision</strong>' +
-                  '<span class="badge badge-due">₹' + Number(esc.total || 0).toLocaleString('en-IN') + '</span>' +
+                  '<strong style="font-size:0.86rem; color:#92400e !important;">Needs Your Decision</strong>' +
+                  '<span class="badge badge-due">Total ₹' + Number(esc.total || 0).toLocaleString('en-IN') + '</span>' +
                 '</div>' +
-                '<div style="font-size:0.76rem; margin-top:4px;">' +
-                  '<strong>' + escapeHtml(d.customerName) + '</strong> (' + escapeHtml(d.customerPhone) + ') &bull; ' +
-                  escapeHtml(d.date) + ' ' + escapeHtml(d.slot) + ' ' + escapeHtml(d.exactTime) + '<br />' +
-                  escapeHtml(d.city) + ' &bull; ' + escapeHtml(d.venueAddress) +
+                '<div style="font-size:0.76rem; margin-top:6px; line-height:1.48; color:#0f172a !important;">' +
+                  '<strong>Customer:</strong> ' + escapeHtml(d.customerName || '-') + ' (' + escapeHtml(d.customerPhone || '-') + ')<br />' +
+                  '<strong>Date &amp; Slot:</strong> ' + escapeHtml(d.date || '-') + ' &bull; ' + escapeHtml(d.slot || '-') + ' (' + escapeHtml(d.exactTime || '-') + ')<br />' +
+                  '<strong>Location:</strong> ' + escapeHtml(d.city || '-') + ', ' + escapeHtml(d.district || '-') + '<br />' +
+                  '<strong>Venue:</strong> ' + escapeHtml(d.venueAddress || d.city || '-') + '<br />' +
+                  '<strong>Requested Advance:</strong> ₹' + Number(d.paidAmount || 0).toLocaleString('en-IN') +
+                  (d.travelFee ? ' &bull; <strong>Travel:</strong> ₹' + Number(d.travelFee).toLocaleString('en-IN') : '') +
+                  (d.eSign ? ' &bull; <strong>E-Sign:</strong> ' + escapeHtml(d.eSign) : '') +
                 '</div>' +
-                '<ul class="esc-list">' + issueItems + '</ul>' +
+                '<div style="margin-top:6px;"><strong style="font-size:0.75rem; color:#0f172a !important;">Chosen Decoration(s):</strong>' + itemLines + '</div>' +
+                '<ul class="esc-list" style="color:#92400e !important; margin-top:7px;">' + issueItems + '</ul>' +
                 '<div style="display:flex; gap:6px;">' +
                   '<button type="button" class="btn btn-success btn-xs" data-esc-approve="' + esc.id + '">Approve &amp; Book</button>' +
                   '<button type="button" class="btn btn-danger btn-xs" data-esc-reject="' + esc.id + '">Reject</button>' +
