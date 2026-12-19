@@ -4663,11 +4663,8 @@
           return cat === 'All' || s.category === cat;
         });
 
-        if (!matches.length) {
-          matches = (state.services || []).filter(function (s) { return cat === 'All' || s.category === cat; });
-        }
-
-        listEl.innerHTML = matches.map(function (srv) {
+        var isPriceRange = (maxP !== Infinity || minP > 0);
+        var htmlCards = matches.map(function (srv) {
           return (
             '<div class="hub-detail-card">' +
               (srv.photo ? '<img class="hub-detail-img" src="' + srv.photo + '" alt="' + escapeHtml(srv.title) + '" />' : '') +
@@ -4680,6 +4677,63 @@
             '</div>'
           );
         }).join('');
+
+        if (isPriceRange) {
+          var refPrice = maxP !== Infinity ? maxP : Math.max(minP, 50000);
+          var rangeNote =
+            '<div class="hub-detail-card" style="background:#f0f9ff; border-color:#7dd3fc;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                '<strong style="font-size:0.85rem;">' + escapeHtml(item.name || 'Custom Range Decor') + '</strong>' +
+                '<span class="badge">' + (maxP !== Infinity ? ('₹' + minP.toLocaleString('en-IN') + '–₹' + maxP.toLocaleString('en-IN')) : '₹50k+ Theme') + '</span>' +
+              '</div>' +
+              '<div class="srv-details" style="margin:5px 0 8px; font-size:0.74rem;">' +
+                (matches.length
+                  ? '• Showing exact matching decoration packages above for this range.
+• Need a custom theme or backdrop size in this budget? Tap below to book or request a quote.'
+                  : '• No pre-set catalog item is currently inside this exact price bracket.
+• Tap below to add a custom range booking or request a tailored quote.') +
+              '</div>' +
+              '<button type="button" class="btn btn-success btn-xs" style="width:100%;" id="hubAddRangeCustomBtn">+ Book ' + escapeHtml(item.name || 'Range') + ' (₹' + refPrice.toLocaleString('en-IN') + ')</button>' +
+            '</div>';
+          htmlCards = htmlCards + rangeNote;
+        } else if (!matches.length) {
+          var fallback = (state.services || []).filter(function (s) { return cat === 'All' || s.category === cat; });
+          htmlCards = fallback.map(function (srv) {
+            return (
+              '<div class="hub-detail-card">' +
+                (srv.photo ? '<img class="hub-detail-img" src="' + srv.photo + '" alt="' + escapeHtml(srv.title) + '" />' : '') +
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">' +
+                  '<strong style="font-size:0.86rem;">' + escapeHtml(srv.title) + '</strong>' +
+                  '<span class="badge">₹' + Number(srv.price || 0).toLocaleString('en-IN') + '</span>' +
+                '</div>' +
+                '<div class="srv-details" style="margin:5px 0 8px; font-size:0.74rem;">' + escapeHtml(srv.details || '') + '</div>' +
+                '<button type="button" class="btn btn-primary btn-xs" style="width:100%;" data-add-cart="' + srv.id + '">+ Add to Cart &amp; Book</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        listEl.innerHTML = htmlCards;
+
+        var rangeBtn = document.getElementById('hubAddRangeCustomBtn');
+        if (rangeBtn) {
+          rangeBtn.addEventListener('click', function () {
+            state.cart.push({
+              id: 'range_' + (item.id || Date.now()),
+              category: 'Decorations',
+              occasion: 'Custom',
+              venue: 'Indoor',
+              title: (item.name || 'Decoration Package') + ' (Custom Quote)',
+              price: refPrice,
+              photo: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1400&q=90',
+              details: '• ' + (item.desc || 'Custom decoration package in selected price range') + '
+• Final details confirmed with PartyHub - SR Events team'
+            });
+            modal.classList.remove('open');
+            renderCart();
+            switchCustomerTab('cart');
+          });
+        }
 
         modal.classList.add('open');
       }
