@@ -2159,17 +2159,16 @@
             </div>
 
             <div>
-                <label for="filterOccasion">Occasion</label>
-                <select id="filterOccasion">
-                  <option value="All">All Occasions</option>
-                  <option value="Birthday">Birthday</option>
-                  <option value="Anniversary">Anniversary</option>
-                  <option value="Wedding / Engagement">Wedding / Engagement</option>
-                  <option value="Haldi / Mehndi / Bride-to-Be">Haldi / Mehndi</option>
-                  <option value="Baby Shower / Cradle">Baby Shower / Cradle</option>
-                </select>
-              </div>
-</div>
+              <label for="filterOccasion">Occasion</label>
+              <select id="filterOccasion">
+                <option value="All">All Occasions</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Wedding / Engagement">Wedding / Engagement</option>
+                <option value="Haldi / Mehndi / Bride-to-Be">Haldi / Mehndi</option>
+                <option value="Baby Shower / Cradle">Baby Shower / Cradle</option>
+              </select>
+            </div>
 
             <div id="filterResetRow" class="hidden" style="margin-top:2px;">
               <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-xs" style="width:100%;">Reset Occasion &amp; Budget Filters</button>
@@ -4285,14 +4284,17 @@
         alert('Payment of ₹' + payAmt.toLocaleString('en-IN') + ' recorded! Remaining Balance: ₹' + newBal.toLocaleString('en-IN'));
       }
 
-      function openAdminLogin() { window.scrollTo(0, 0);
+      function openAdminLogin() {
         showMsg('adminLoginMsg', '');
         document.getElementById('customerLoginCard').classList.add('hidden');
         document.getElementById('customerView').classList.add('hidden');
         document.getElementById('customerBottomNav').classList.add('hidden');
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('adminBottomNav').classList.add('hidden');
         document.getElementById('adminLoginCard').classList.remove('hidden');
         document.getElementById('adminUser').value = (state.adminAuth && state.adminAuth.username) ? state.adminAuth.username : 'admin';
         document.getElementById('adminPin').value = '';
+        window.scrollTo(0, 0);
       }
 
       function backToCustomerLogin() {
