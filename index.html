@@ -1697,6 +1697,153 @@
       opacity: 1;
     }
 
+
+    /* === ADMIN DASHBOARD V20 THEME (REPLICATED FROM video_1.mp4) === */
+    .v20-admin-shell {
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 20px;
+      padding: 11px;
+      margin-bottom: 11px;
+      color: #f8fafc;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.35);
+    }
+
+    .v20-admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .v20-admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v20-admin-badge {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .v20-admin-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .v20-admin-sub {
+      font-size: 0.66rem;
+      color: #94a3b8;
+    }
+
+    .v20-nav-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .v20-nav-strip::-webkit-scrollbar { display: none; }
+
+    .v20-nav-pill {
+      flex-shrink: 0;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v20-nav-pill.active {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .v20-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .v20-kpi-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 13px;
+      padding: 9px 10px;
+    }
+
+    .v20-kpi-card span {
+      display: block;
+      font-size: 0.64rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .v20-kpi-card strong {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+
+    .v20-kpi-card em {
+      display: block;
+      font-style: normal;
+      font-size: 0.62rem;
+      color: #34d399;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .v20-panel-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .v20-goal-row {
+      margin-bottom: 8px;
+    }
+
+    .v20-goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .v20-goal-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .v20-goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 99px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1875,16 +2022,7 @@
               </div>
             </div>
           </div>
-
-          <div class="dash-search-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-            </svg>
-            <input id="dashSearchInput" class="dash-search-input" type="search" placeholder="Search themes, balloons, cold pyro, stalls..." />
-          </div>
-
-          <!-- 3 MAIN CATEGORY PARENT ICONS -->
+<!-- 3 MAIN CATEGORY PARENT ICONS -->
           <div class="hub-main-grid" id="hubMainGrid">
             <button type="button" class="hub-main-tile active" data-hub-main="decorations">
               <span class="hub-main-ico grad-offers">
@@ -1933,8 +2071,6 @@
           </div>
 
           <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-xs" data-dash-action="wishlist" id="compactWishBtn">♥ Saved (<span id="tileWishCount">0</span>)</button>
-            <button type="button" class="btn btn-outline btn-xs" data-dash-action="ideas">💡 Ideas</button>
             <button type="button" class="btn btn-outline btn-xs" id="openCustomQuoteBtn">📝 Custom Quote</button>
           </div>
 
@@ -2186,92 +2322,77 @@
 
       <!-- 4. ADMIN APP SCREENS -->
       <section id="adminView" class="hidden">
-        <div class="v60-shell" id="v60AdminDash">
-          <div class="v60-topbar">
-            <div>
-              <div class="v60-greeting">Admin V60 Command Center</div>
-              <div class="v60-sub">Bookings, Payment Requests &amp; Revenue</div>
+        <div class="v20-admin-shell" id="v20AdminShell">
+          <div class="v20-admin-header">
+            <div class="v20-admin-brand">
+              <div>
+                <div class="v20-admin-title">PartyHub Admin Studio</div>
+                <div class="v20-admin-sub">Rayachoti &amp; Madanapalle Operations</div>
+              </div>
             </div>
-            <div class="v60-pill-row">
-              <button type="button" class="v60-chip-btn" data-admin-jump="bookings">📅 Bookings</button>
-              <button type="button" class="v60-chip-btn" data-admin-jump="analytics">📊 Graphs</button>
+            <span class="v20-admin-badge">V20 CONSOLE</span>
+          </div>
+
+          <div class="v20-nav-strip" id="v20AdminNavStrip">
+            <button type="button" class="v20-nav-pill active" data-admin-jump="bookings">Overview &amp; Bookings</button>
+            <button type="button" class="v20-nav-pill" data-admin-jump="analytics">Analytics</button>
+            <button type="button" class="v20-nav-pill" data-admin-jump="services">Services &amp; Catalog</button>
+            <button type="button" class="v20-nav-pill" data-admin-jump="goals">Goals &amp; Targets</button>
+            <button type="button" class="v20-nav-pill" data-admin-jump="reviews">Reviews &amp; Support</button>
+            <button type="button" class="v20-nav-pill" data-admin-jump="settings">Settings</button>
+          </div>
+
+          <div class="v20-kpi-grid">
+            <div class="v20-kpi-card">
+              <span>TOTAL BOOKINGS VALUE</span>
+              <strong id="v20AdminTotalVal">₹0</strong>
+              <em id="v20AdminPendingBadge">0 Pending</em>
+            </div>
+            <div class="v20-kpi-card">
+              <span>COLLECTED REVENUE</span>
+              <strong id="v20AdminCollectedVal">₹0</strong>
+              <em id="v20AdminDueVal">₹0 Due</em>
+            </div>
+            <div class="v20-kpi-card">
+              <span>ACTIVE PACKAGES</span>
+              <strong id="v20AdminSrvCount">0</strong>
+              <em>AP Catalog</em>
+            </div>
+            <div class="v20-kpi-card">
+              <span>PAYMENT REQUESTS</span>
+              <strong id="v20AdminReqCount">0</strong>
+              <em>20/70/10 Flow</em>
             </div>
           </div>
 
-          <div class="v60-hero-card">
-            <div class="v60-hero-top">
-              <span class="v60-hero-badge">LIVE EVENT PIPELINE</span>
-              <span class="v60-hero-badge" id="v60AdminPendingBadge">0 Pending</span>
+          <div class="v20-schedule-card" style="background:rgba(15,23,42,0.75); border-color:rgba(148,163,184,0.24); color:#f8fafc;">
+            <div class="v20-schedule-title" style="color:#f8fafc;">
+              <span>Live Booking &amp; Approval Feed</span>
+              <button type="button" class="v20-nav-pill" style="padding:3px 8px; font-size:0.66rem;" data-admin-jump="bookings">Manage</button>
             </div>
-            <div class="v60-hero-headline">Total Event Bookings Value</div>
-            <div class="v60-hero-metric" id="v60AdminTotalVal">₹0</div>
-            <div class="v60-hero-subpills">
-              <button type="button" class="v60-glass-subpill" data-admin-jump="bookings">
-                <span>Collected</span>
-                <strong id="v60AdminCollectedVal">₹0</strong>
-              </button>
-              <button type="button" class="v60-glass-subpill" data-admin-jump="bookings">
-                <span>Balance Due</span>
-                <strong id="v60AdminDueVal">₹0</strong>
-              </button>
-              <button type="button" class="v60-glass-subpill" data-admin-jump="services">
-                <span>Packages</span>
-                <strong id="v60AdminSrvCount">0</strong>
-              </button>
-            </div>
-          </div>
-
-          <div class="v60-schedule-card">
-            <div class="v60-schedule-title">
-              <span>Upcoming Bookings &amp; Payment Requests</span>
-              <button type="button" class="v60-chip-btn" data-admin-jump="settings">⚙️ Config</button>
-            </div>
-            <div id="v60AdminFeedList"></div>
+            <div id="v20AdminFeedList"></div>
           </div>
         </div>
 
-        <div class="admin-tile-grid">
-          <button type="button" class="admin-quick-tile" data-admin-jump="bookings">
-            <span class="gfx-mini-ico grad-events" style="width:34px; height:34px; border-radius:10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </span>
-            <div><strong>Bookings &amp; Pay</strong><span class="sub">Ledgers &amp; dues</span></div>
-          </button>
+        <!-- V20 Goals & Targets Tab -->
+        <div id="adminTabGoals" class="hidden">
+          <div class="v20-panel-card">
+            <div class="section-title"><span>Monthly Revenue &amp; Booking Goals</span><span class="badge">V20 Targets</span></div>
+            <div id="v20GoalsContainer"></div>
+          </div>
+        </div>
 
-          <button type="button" class="admin-quick-tile" data-admin-jump="services">
-            <span class="gfx-mini-ico grad-offers" style="width:34px; height:34px; border-radius:10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path>
-              </svg>
-            </span>
-            <div><strong>Services</strong><span class="sub">Themes &amp; pricing</span></div>
-          </button>
-
-          <button type="button" class="admin-quick-tile" data-admin-jump="analytics">
-            <span class="gfx-mini-ico grad-wishlist" style="width:34px; height:34px; border-radius:10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-            </span>
-            <div><strong>Graphs</strong><span class="sub">Daily &amp; monthly</span></div>
-          </button>
-
-          <button type="button" class="admin-quick-tile" data-admin-jump="settings">
-            <span class="gfx-mini-ico grad-venues" style="width:34px; height:34px; border-radius:10px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-            </span>
-            <div><strong>Settings</strong><span class="sub">Login &amp; UPI</span></div>
-          </button>
+        <!-- V20 Reviews & Support Escalations Tab -->
+        <div id="adminTabReviews" class="hidden">
+          <div class="v20-panel-card">
+            <div class="section-title"><span>Customer Highlights &amp; Support Queue</span><span class="badge">Desk</span></div>
+            <div class="split-box" style="margin-bottom:8px;">
+              <strong>Rating Summary:</strong> 4.9 / 5 across Rayachoti &amp; Madanapalle events<br />
+              &bull; Theme punctuality &amp; DMX fog entries rated highest<br />
+              &bull; Escalations &amp; reschedule requests appear below
+            </div>
+            <div id="v20SupportEscalations"></div>
+          </div>
         </div>
 
         <!-- Admin Tab 1: Customer Bookings, Complete Payment & Balance Tracking -->
@@ -2673,6 +2794,13 @@
 
         <label for="cqNotes">Custom Requirements (Backdrop size, theme, items)</label>
         <textarea id="cqNotes" placeholder="Describe stage size, theme colors, cold pyros, fog machine, or food stalls..."></textarea>
+
+        <label for="cqDesignFile">Upload Custom Design Image / Reference</label>
+        <input id="cqDesignFile" type="file" accept="image/*,.pdf" />
+        <div id="cqDesignPreviewWrap" class="hidden" style="margin-bottom:8px;">
+          <img id="cqDesignPreviewImg" src="" alt="Custom Design Preview" style="width:100%; max-height:160px; object-fit:contain; border-radius:10px; border:1px solid #cbd5e1; background:#0f172a;" />
+          <div id="cqDesignFileName" style="font-size:0.72rem; color:var(--muted); margin-top:3px;"></div>
+        </div>
 
         <button type="button" id="sendCustomQuoteBtn" class="btn btn-success" style="width:100%;">Send Custom Quote via WhatsApp</button>
       </div>
@@ -3317,6 +3445,33 @@
         scrollTopPage();
       }
 
+      function renderAdminGoals() {
+        var el = document.getElementById('v20GoalsContainer');
+        if (!el) return;
+        var collected = state.bookings.reduce(function (s, b) { return s + Number(b.paidAmount || 0); }, 0);
+        var target = 250000;
+        var pct = Math.min(100, Math.round((collected / target) * 100));
+        var approvedCnt = state.bookings.filter(function (b) { return b.adminApproved; }).length;
+        var appPct = Math.min(100, Math.round((approvedCnt / Math.max(1, state.bookings.length)) * 100));
+        el.innerHTML =
+          '<div class="v20-goal-row"><div class="v20-goal-top"><span>Monthly Collection Target</span><span>₹' + collected.toLocaleString('en-IN') + ' / ₹' + target.toLocaleString('en-IN') + ' (' + pct + '%)</span></div><div class="v20-goal-track"><div class="v20-goal-fill" style="width:' + pct + '%;"></div></div></div>' +
+          '<div class="v20-goal-row"><div class="v20-goal-top"><span>Countersigned E-Agreements</span><span>' + approvedCnt + ' / ' + state.bookings.length + ' (' + appPct + '%)</span></div><div class="v20-goal-track"><div class="v20-goal-fill" style="width:' + appPct + '%;"></div></div></div>';
+      }
+
+      function renderAdminReviewsSupport() {
+        var el = document.getElementById('v20SupportEscalations');
+        if (!el) return;
+        var escs = Array.isArray(state.escalations) ? state.escalations : [];
+        if (!escs.length) {
+          el.innerHTML = '<div style="font-size:0.78rem; color:var(--muted);">No open support escalations right now.</div>';
+          return;
+        }
+        el.innerHTML = escs.map(function (esc) {
+          var d = esc.draft || {};
+          return '<div class="esc-card"><strong>' + escapeHtml(d.customerName || 'Customer') + '</strong> (' + escapeHtml(d.date || '') + ')<br /><span style="font-size:0.74rem;">' + escapeHtml((esc.issues || []).join(', ')) + '</span></div>';
+        }).join('');
+      }
+
       function switchAdminTab(tab) {
         state.activeAdminTab = tab;
         saveSession();
@@ -3324,11 +3479,22 @@
         document.getElementById('adminTabServices').classList.toggle('hidden', tab !== 'services');
         document.getElementById('adminTabAnalytics').classList.toggle('hidden', tab !== 'analytics');
         document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+        var goalsEl = document.getElementById('adminTabGoals');
+        var revEl = document.getElementById('adminTabReviews');
+        if (goalsEl) goalsEl.classList.toggle('hidden', tab !== 'goals');
+        if (revEl) revEl.classList.toggle('hidden', tab !== 'reviews');
+
         var btns = document.querySelectorAll('#adminBottomNav .nav-item');
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.toggle('active', btns[i].getAttribute('data-admin-tab') === tab);
         }
+        var pills = document.querySelectorAll('#v20AdminNavStrip .v20-nav-pill');
+        for (var j = 0; j < pills.length; j++) {
+          pills[j].classList.toggle('active', pills[j].getAttribute('data-admin-jump') === tab);
+        }
         if (tab === 'analytics') renderAnalytics();
+        if (tab === 'goals') renderAdminGoals();
+        if (tab === 'reviews') renderAdminReviewsSupport();
         scrollTopPage();
       }
 
@@ -4739,7 +4905,7 @@
         });
         document.getElementById('bookingVenueAddress').addEventListener('input', saveFilters);
 
-        document.getElementById('dashSearchInput').addEventListener('input', function () {
+        var _dsEl = document.getElementById('dashSearchInput'); if (_dsEl) _dsEl.addEventListener('input', function () {
           state.searchQuery = this.value;
           renderCustomerPackages();
         });
@@ -4922,6 +5088,31 @@
         document.getElementById('customQuoteModal').addEventListener('click', function (e) {
           if (e.target.id === 'customQuoteModal') document.getElementById('customQuoteModal').classList.remove('open');
         });
+        var cqFileInput = document.getElementById('cqDesignFile');
+        var cqUploadedName = '';
+        if (cqFileInput) {
+          cqFileInput.addEventListener('change', function () {
+            var file = cqFileInput.files && cqFileInput.files[0];
+            var wrap = document.getElementById('cqDesignPreviewWrap');
+            var img = document.getElementById('cqDesignPreviewImg');
+            var nameEl = document.getElementById('cqDesignFileName');
+            if (!file) {
+              cqUploadedName = '';
+              if (wrap) wrap.classList.add('hidden');
+              return;
+            }
+            cqUploadedName = file.name;
+            if (nameEl) nameEl.textContent = 'Attached: ' + file.name + ' (please attach this file in WhatsApp chat)';
+            if (wrap) wrap.classList.remove('hidden');
+            if (img && file.type && file.type.indexOf('image/') === 0) {
+              var reader = new FileReader();
+              reader.onload = function (ev) { img.src = ev.target.result; };
+              reader.readAsDataURL(file);
+            } else if (img) {
+              img.removeAttribute('src');
+            }
+          });
+        }
         document.getElementById('sendCustomQuoteBtn').addEventListener('click', function () {
           var waNum = document.getElementById('cqBranch').value;
           var occ = document.getElementById('cqOccasion').value.trim() || 'Custom Event';
@@ -4929,14 +5120,17 @@
           var notes = document.getElementById('cqNotes').value.trim();
           var city = document.getElementById('filterCity').value || 'Rayachoti';
           var dt = document.getElementById('bookingDate').value || 'Flexible Date';
-          if (!notes) {
-            alert('Please enter your custom event requirements.');
+          var fileObj = cqFileInput && cqFileInput.files && cqFileInput.files[0] ? cqFileInput.files[0] : null;
+          var fileName = fileObj ? fileObj.name : cqUploadedName;
+          if (!notes && !fileName) {
+            alert('Please enter your custom event requirements or upload a design file.');
             return;
           }
           var msg = 'Custom Quote Request (' + state.customer.name + ' - ' + state.customer.phone + ')\n' +
             'City: ' + city + ' | Date: ' + dt + '\n' +
             'Occasion: ' + occ + ' | Budget: ₹' + bud + '\n' +
-            'Details: ' + notes;
+            'Details: ' + (notes || 'See uploaded custom design') +
+            (fileName ? '\nCustom Design File: ' + fileName + ' (will attach in chat)' : '');
           window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
           document.getElementById('customQuoteModal').classList.remove('open');
         });
@@ -4963,7 +5157,7 @@
         function resetAllExploreFilters() {
           document.getElementById('filterOccasion').value = 'All';
           document.getElementById('filterMaxPrice').value = '';
-          document.getElementById('dashSearchInput').value = '';
+          var _dsR = document.getElementById('dashSearchInput'); if (_dsR) _dsR.value = '';
           state.searchQuery = '';
           state.wishlistOnly = false;
           state.selectedCategory = 'All';
