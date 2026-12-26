@@ -4107,7 +4107,11 @@
           if (state.selectedCategory !== 'All' && sCat !== state.selectedCategory) return false;
           if (occ !== 'All' && sOcc !== 'All' && sOcc !== occ) return false;
           if (sPrice < minPrice || sPrice > maxPrice) return false;
-          if (subKw && hay.indexOf(subKw) === -1) return false;
+          if (subKw) {
+            var kwList = subKw.split('|').filter(Boolean);
+            var anyHit = kwList.some(function (k) { return hay.indexOf(k) !== -1; });
+            if (!anyHit && !(state.activeMainHub === 'flowers' && sCat === 'Makeup & Mehndi')) return false;
+          }
           if (q && hay.indexOf(q) === -1) return false;
           return true;
         });
@@ -4557,14 +4561,28 @@
         }
 
         if (verdict.mode === 'pause') {
-          state.escalations.unshift({
+          var escRec = {
             id: 'esc_' + Date.now(),
             createdAt: Date.now(),
             issues: verdict.issues,
             total: verdict.total,
             draft: draft
-          });
-          alert('Checking availability — team will confirm shortly.\nFlagged: ' + verdict.issues.join(', '));
+          };
+          state.escalations.unshift(escRec);
+          saveData();
+          var escWa = getBranchWhatsapp(draft.city);
+          var escItems = (draft.items || []).map(function (i) { return i.title + ' (₹' + Number(i.price || 0).toLocaleString('en-IN') + ')'; }).join(', ');
+          var escMsg = [
+            '*PartyHub - SR Events — Confirmation Request (Needs Decision)*',
+            'Customer: ' + draft.customerName + ' (' + draft.customerPhone + ')',
+            'Date & Slot: ' + draft.date + ' | ' + draft.slot + ' (' + draft.exactTime + ')',
+            'Venue: ' + (draft.venueAddress || draft.city) + ', ' + draft.city,
+            'Decoration: ' + (escItems || 'Custom Event'),
+            'Total: ₹' + Number(verdict.total || 0).toLocaleString('en-IN') + ' | Requested Advance: ₹' + Number(draft.paidAmount || 0).toLocaleString('en-IN'),
+            'Flags: ' + verdict.issues.join(', ')
+          ].join('\n');
+          alert('Confirmation request sent to Admin! Flagged: ' + verdict.issues.join(', '));
+          openWhatsAppNotify(escWa, escMsg);
         } else {
           var newBk = buildBookingRecord(draft, verdict.total, 'auto');
           state.bookings.unshift(newBk);
@@ -5214,10 +5232,17 @@
 
         var matches = (state.services || []).filter(function (s) {
           var sp = Number(s.price || 0);
-          var hay = (String(s.title || '') + ' ' + String(s.category || '') + ' ' + String(s.details || '')).toLowerCase();
-          if (kw) return hay.indexOf(kw) !== -1 || (cat !== 'All' && s.category === cat);
-          if (maxP !== Infinity || minP > 0) return s.category === 'Decorations' && sp >= minP && sp <= maxP;
-          return cat === 'All' || s.category === cat;
+          var sCat = String(s.category || '');
+          var hay = (String(s.title || '') + ' ' + sCat + ' ' + String(s.details || '')).toLowerCase();
+          if (kw) {
+            var parts = kw.split('|').filter(Boolean);
+            var hit = parts.some(function (p) { return hay.indexOf(p) !== -1; });
+            if (item.strictOnly) return hit || (sCat === 'Makeup & Mehndi' && state.activeMainHub === 'flowers');
+            return hit;
+          }
+          if (maxP !== Infinity || minP > 0) return sCat === 'Decorations' && sp >= minP && sp <= maxP;
+          if (state.activeMainHub === 'activities') return sCat === 'Activities' || sCat === 'Special Entries' || sCat === 'Catering & Stalls';
+          return cat === 'All' || sCat === cat;
         });
 
         var isPriceRange = (maxP !== Infinity || minP > 0);
@@ -5251,7 +5276,7 @@
               '<button type="button" class="btn btn-success btn-xs" style="width:100%;" id="hubAddRangeCustomBtn">+ Book ' + escapeHtml(item.name || 'Range') + ' (₹' + refPrice.toLocaleString('en-IN') + ')</button>' +
             '</div>';
           htmlCards = htmlCards + rangeNote;
-        } else if (!matches.length) {
+        } else if (!matches.length && !item.strictOnly) {
           var fallback = (state.services || []).filter(function (s) { return cat === 'All' || s.category === cat; });
           htmlCards = fallback.map(function (srv) {
             return (
@@ -5295,11 +5320,23 @@
       function openServiceModal(serviceId) {
         var s = state.services.find(function (item) { return item.id === serviceId; });
         if (!s) return;
+        var dtVal = (document.getElementById('bookingDate') && document.getElementById('bookingDate').value) || 'Not selected';
+        var distVal = (document.getElementById('filterDistrict') && document.getElementById('filterDistrict').value) || 'Annamayya District';
+        var cityVal = (document.getElementById('filterCity') && document.getElementById('filterCity').value) || 'Rayachoti';
+        var venueVal = (document.getElementById('bookingVenueAddress') && document.getElementById('bookingVenueAddress').value.trim()) || 'Not entered yet';
+        var slotVal = state.selectedSlot ? (state.selectedSlot + (document.getElementById('customExactTime').value ? ' (' + document.getElementById('customExactTime').value + ')' : '')) : 'Not selected';
+
         document.getElementById('modalTitle').textContent = s.title;
         document.getElementById('modalMeta').textContent = s.category + ' (' + (s.occasion || 'All') + ') | Price: ₹' + Number(s.price).toLocaleString('en-IN');
         document.getElementById('modalImage').src = s.photo;
         document.getElementById('modalGalleryStrip').innerHTML = '';
-        document.getElementById('modalPaymentBox').classList.add('hidden');
+        var payBox = document.getElementById('modalPaymentBox');
+        payBox.classList.remove('hidden');
+        payBox.innerHTML =
+          '<strong>Event &amp; Venue Details:</strong><br />' +
+          'Date: <strong>' + escapeHtml(dtVal) + '</strong> &bull; Slot: <strong>' + escapeHtml(slotVal) + '</strong><br />' +
+          'Location: <strong>' + escapeHtml(cityVal) + ', ' + escapeHtml(distVal) + '</strong><br />' +
+          'Venue: <strong>' + escapeHtml(venueVal) + '</strong>';
         document.getElementById('modalDetails').textContent = s.details;
         document.getElementById('photoModal').classList.add('open');
       }
@@ -6120,10 +6157,16 @@
             state.activeSubHubId = '';
             state.minPriceFilter = 0;
             state.maxPriceFilter = Infinity;
-            state.subKeywordFilter = '';
-            if (state.activeMainHub === 'decorations') state.selectedCategory = 'Decorations';
-            else if (state.activeMainHub === 'flowers') state.selectedCategory = 'Decorations';
-            else state.selectedCategory = 'All';
+            if (state.activeMainHub === 'decorations') {
+              state.selectedCategory = 'Decorations';
+              state.subKeywordFilter = '';
+            } else if (state.activeMainHub === 'flowers') {
+              state.selectedCategory = 'Decorations';
+              state.subKeywordFilter = 'flower|floral|cradle|haldi|mehndi|marigold|jasmine';
+            } else {
+              state.selectedCategory = 'Activities';
+              state.subKeywordFilter = '';
+            }
             var chips = document.querySelectorAll('#categoryButtons .chip');
             for (var i = 0; i < chips.length; i++) {
               chips[i].classList.toggle('active', chips[i].getAttribute('data-cat') === state.selectedCategory);
@@ -6139,7 +6182,8 @@
                 cat: state.selectedCategory,
                 min: 0,
                 max: Infinity,
-                kw: state.activeMainHub === 'flowers' ? 'flower' : ''
+                kw: state.activeMainHub === 'flowers' ? 'flower|floral|cradle|haldi|mehndi|marigold|jasmine' : '',
+                strictOnly: true
               });
             }
             return;
