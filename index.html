@@ -2353,6 +2353,442 @@
       border: 1px solid #94a3b8 !important;
     }
 
+  
+    /* =====================================================================
+       PARTYHUB - SR EVENTS — V15 BENTO INDIGO/LAVENDER ANIMATED DESIGN
+       (Modeled after Admin Dashboard V15 in video_1.mp4)
+       ===================================================================== */
+    @keyframes v15FadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes v15SlideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes v15Pop {
+      0%   { opacity: 0; transform: scale(0.94); }
+      70%  { transform: scale(1.015); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    html,
+    body,
+    body.stage-vfx-mode {
+      background: radial-gradient(circle at 12% 8%, #e0e7ff 0%, #f3f1fb 42%, #eef2ff 100%) !important;
+      color: #1e1b4b !important;
+    }
+
+    .vfx-grid-overlay {
+      display: none !important;
+      opacity: 0 !important;
+    }
+
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      background: #f5f3ff !important;
+      border-color: rgba(99, 102, 241, 0.18) !important;
+      box-shadow: 0 22px 60px rgba(49, 46, 129, 0.14) !important;
+    }
+
+    /* Sticky Top Bar — Deep Indigo V15 Rail */
+    body .app-header,
+    body.stage-vfx-mode .app-header,
+    body.stage-vfx-mode.admin-active .app-header {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #4f46e5 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 0 8px 24px rgba(49, 46, 129, 0.24) !important;
+    }
+
+    body .app-header .h-btn {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 10px !important;
+      transition: transform 0.18s ease, background 0.18s ease !important;
+    }
+    body .app-header .h-btn:hover {
+      background: rgba(255, 255, 255, 0.26) !important;
+    }
+
+    /* Bottom Navigation — Crisp White Pill Bar */
+    body .bottom-nav,
+    body.stage-vfx-mode .bottom-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(14px) !important;
+      border-top: 1px solid #e0e7ff !important;
+      box-shadow: 0 -8px 24px rgba(49, 46, 129, 0.08) !important;
+    }
+    body .nav-item,
+    body.stage-vfx-mode .nav-item {
+      color: #64748b !important;
+      transition: color 0.18s ease, transform 0.18s ease !important;
+    }
+    body .nav-item.active,
+    body.stage-vfx-mode .nav-item.active,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active {
+      color: #312e81 !important;
+    }
+    body .nav-item.active .nav-icon,
+    body.stage-vfx-mode .nav-item.active .nav-icon,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon {
+      background: #e0e7ff !important;
+      color: #4338ca !important;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18) !important;
+    }
+
+    /* Animated Bento Cards Across Entire App */
+    body .card,
+    body .srv-card,
+    body .sub-hub-panel,
+    body .kpi-mini,
+    body .admin-quick-tile,
+    body .split-box,
+    body .remark-box,
+    body.stage-vfx-mode .card,
+    body.stage-vfx-mode .srv-card,
+    body.stage-vfx-mode .sub-hub-panel,
+    body.stage-vfx-mode .kpi-mini,
+    body.stage-vfx-mode .split-box,
+    body.stage-vfx-mode .remark-box,
+    body.stage-vfx-mode #customerView .card,
+    body.stage-vfx-mode #customerView .srv-card,
+    body.stage-vfx-mode #customerView .sub-hub-panel,
+    body.stage-vfx-mode #customerView .split-box,
+    body.stage-vfx-mode #customerView .remark-box,
+    body.stage-vfx-mode #adminView .card,
+    body.stage-vfx-mode #adminView .kpi-mini,
+    body.stage-vfx-mode #adminView .split-box,
+    body.stage-vfx-mode #adminView .remark-box {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e0e7ff !important;
+      border-radius: 18px !important;
+      box-shadow: 0 8px 22px rgba(49, 46, 129, 0.06) !important;
+      animation: v15FadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    /* V15 Hero Banners (Deep Indigo Gradient) */
+    body .gfx-banner,
+    body.stage-vfx-mode .gfx-banner,
+    body.stage-vfx-mode #customerView .gfx-banner,
+    body.stage-vfx-mode #adminView .gfx-banner {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 60%, #6366f1 100%) !important;
+      border: 1px solid rgba(165, 180, 252, 0.35) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 12px 28px rgba(49, 46, 129, 0.22) !important;
+      animation: v15SlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    body .gfx-banner-title,
+    body.stage-vfx-mode .gfx-banner-title,
+    body.stage-vfx-mode #customerView .gfx-banner-title,
+    body.stage-vfx-mode #adminView .gfx-banner-title {
+      color: #ffffff !important;
+      text-shadow: none !important;
+    }
+    body .gfx-banner-sub,
+    body.stage-vfx-mode .gfx-banner-sub,
+    body.stage-vfx-mode #customerView .gfx-banner-sub,
+    body.stage-vfx-mode #adminView .gfx-banner-sub {
+      color: #e0e7ff !important;
+      text-shadow: none !important;
+    }
+
+    /* Headings & Labels — High-Contrast Indigo/Slate */
+    body .dash-welcome-title,
+    body .section-title,
+    body .gfx-sec-head,
+    body .srv-title,
+    body .hub-main-title,
+    body .sub-range-name,
+    body .sub-hub-title,
+    body.stage-vfx-mode .dash-welcome-title,
+    body.stage-vfx-mode .section-title,
+    body.stage-vfx-mode .gfx-sec-head,
+    body.stage-vfx-mode .srv-title,
+    body.stage-vfx-mode .hub-main-title,
+    body.stage-vfx-mode .sub-range-name,
+    body.stage-vfx-mode .sub-hub-title,
+    body.stage-vfx-mode #customerView .section-title,
+    body.stage-vfx-mode #customerView .srv-title,
+    body.stage-vfx-mode #customerView .hub-main-title,
+    body.stage-vfx-mode #customerView .sub-range-name,
+    body.stage-vfx-mode #customerView .sub-hub-title,
+    body.stage-vfx-mode #adminView .section-title,
+    body.stage-vfx-mode #adminView .cust-link,
+    body.stage-vfx-mode #adminView strong {
+      color: #1e1b4b !important;
+      text-shadow: none !important;
+    }
+
+    body #custScreenBookings .gfx-sec-head,
+    body #custScreenBookings .gfx-sec-head span,
+    body #customerMyBookings .gfx-sec-head,
+    body #customerMyBookings .gfx-sec-head span {
+      color: #1e1b4b !important;
+      text-shadow: none !important;
+    }
+
+    body .dash-welcome-sub,
+    body .srv-price,
+    body.stage-vfx-mode #customerView .dash-welcome-sub,
+    body.stage-vfx-mode #customerView .srv-price {
+      color: #4338ca !important;
+    }
+
+    body .srv-details,
+    body .hub-main-sub,
+    body .sub-range-desc,
+    body label,
+    body.stage-vfx-mode .srv-details,
+    body.stage-vfx-mode .hub-main-sub,
+    body.stage-vfx-mode .sub-range-desc,
+    body.stage-vfx-mode label,
+    body.stage-vfx-mode #customerView .hub-main-sub,
+    body.stage-vfx-mode #customerView .sub-range-desc {
+      color: #334155 !important;
+    }
+
+    /* Hub Main & Sub Tiles — V15 Bento Tiles */
+    body .hub-main-tile,
+    body .sub-range-tile,
+    body .chip,
+    body.stage-vfx-mode #customerView .hub-main-tile,
+    body.stage-vfx-mode #customerView .sub-range-tile,
+    body.stage-vfx-mode #customerView .chip {
+      background: #ffffff !important;
+      border: 1.5px solid #e0e7ff !important;
+      color: #1e1b4b !important;
+      border-radius: 16px !important;
+      box-shadow: 0 6px 16px rgba(49, 46, 129, 0.06) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    body .hub-main-tile:active,
+    body .sub-range-tile:active,
+    body .chip:active {
+      transform: scale(0.96) !important;
+    }
+    body .hub-main-tile.active,
+    body .sub-range-tile.active,
+    body.stage-vfx-mode #customerView .hub-main-tile.active,
+    body.stage-vfx-mode #customerView .sub-range-tile.active {
+      background: #eef2ff !important;
+      border-color: #4f46e5 !important;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18) !important;
+    }
+
+    /* Primary Buttons & Chips */
+    body .btn-primary,
+    body .chip.active,
+    body.stage-vfx-mode .btn-primary,
+    body.stage-vfx-mode .chip.active,
+    body.stage-vfx-mode #customerView .btn-primary,
+    body.stage-vfx-mode #customerView .chip.active,
+    body.stage-vfx-mode #adminView .btn-primary {
+      background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.26) !important;
+    }
+
+    body .btn-success {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+      color: #ffffff !important;
+    }
+
+    body .btn-outline {
+      background: #ffffff !important;
+      color: #312e81 !important;
+      border: 1px solid #c7d2fe !important;
+    }
+
+    body .badge,
+    body.stage-vfx-mode #customerView .badge,
+    body.stage-vfx-mode #adminView .badge {
+      background: #eef2ff !important;
+      color: #3730a3 !important;
+      border: 1px solid #c7d2fe !important;
+    }
+    body .badge-paid {
+      background: #dcfce7 !important;
+      color: #065f46 !important;
+      border-color: #86efac !important;
+    }
+    body .badge-due {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #fcd34d !important;
+    }
+    body .badge-rejected {
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+      border-color: #fca5a5 !important;
+    }
+
+    /* Inputs, Selects, Textareas — Clean White Bento Fields */
+    body input,
+    body select,
+    body textarea,
+    body.stage-vfx-mode input,
+    body.stage-vfx-mode select,
+    body.stage-vfx-mode textarea,
+    body.stage-vfx-mode #customerView input,
+    body.stage-vfx-mode #customerView select,
+    body.stage-vfx-mode #customerView textarea,
+    body.stage-vfx-mode #adminView input,
+    body.stage-vfx-mode #adminView select,
+    body.stage-vfx-mode #adminView textarea {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 12px !important;
+    }
+    body input:focus,
+    body select:focus,
+    body textarea:focus {
+      background: #ffffff !important;
+      border-color: #4f46e5 !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16) !important;
+    }
+
+    /* Cart Screen V15 Override (Crisp Light Bento) */
+    body #custScreenCart,
+    body.stage-vfx-mode #custScreenCart,
+    body.stage-vfx-mode #custScreenCart .card,
+    body.stage-vfx-mode #custScreenCart .split-box,
+    body.stage-vfx-mode #cartItemsBox,
+    body.stage-vfx-mode #checkoutBox,
+    body.stage-vfx-mode #paymentSplitBox,
+    body.stage-vfx-mode #unlockedPaymentSection,
+    body.stage-vfx-mode #officialPaymentInfo {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #e0e7ff !important;
+    }
+    body.stage-vfx-mode #custScreenCart .alert-info,
+    body.stage-vfx-mode #officialPaymentInfo {
+      background: #eef2ff !important;
+      color: #312e81 !important;
+      border-color: #c7d2fe !important;
+    }
+    body.stage-vfx-mode #custScreenCart .alert-warn {
+      background: #fffbeb !important;
+      color: #92400e !important;
+      border-color: #fde68a !important;
+    }
+    body.stage-vfx-mode #custScreenCart .split-row strong,
+    body.stage-vfx-mode #custScreenCart label,
+    body.stage-vfx-mode #custScreenCart .gfx-sec-head {
+      color: #1e1b4b !important;
+    }
+
+    /* Admin Payment Tables — Crisp Indigo Headers */
+    body .pay-table th,
+    body.stage-vfx-mode #adminView .pay-table th {
+      background: #eef2ff !important;
+      color: #312e81 !important;
+      border-color: #c7d2fe !important;
+    }
+    body .pay-table td,
+    body.stage-vfx-mode #adminView .pay-table td {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    /* Analytics Bar Chart — V15 Indigo Gradient */
+    body .bar-fill {
+      background: linear-gradient(90deg, #4338ca, #6366f1, #818cf8) !important;
+    }
+
+    /* Customer & Admin Login Stages — Re-skinned to V15 Animated Indigo Bento */
+    body #customerLoginCard .lamp-stage,
+    body.stage-vfx-mode #customerLoginCard .lamp-stage,
+    body #adminLampStage {
+      background: linear-gradient(160deg, #1e1b4b 0%, #312e81 52%, #4338ca 100%) !important;
+      border: 1px solid rgba(199, 210, 254, 0.35) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 22px 50px rgba(30, 27, 75, 0.28) !important;
+      animation: v15Pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    body #customerLoginCard .lamp-brand-title,
+    body #adminLampStage .lamp-brand-title {
+      color: #ffffff !important;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+    }
+    body #customerLoginCard .lamp-brand-sub,
+    body #adminLampStage .lamp-brand-sub {
+      color: #c7d2fe !important;
+    }
+    body #customerLoginCard .lamp-login-card,
+    body.stage-vfx-mode #customerLoginCard .lamp-login-card,
+    body #adminLampStage .lamp-login-card {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      opacity: 1 !important;
+      transform: none !important;
+      border: 1px solid #e0e7ff !important;
+      border-radius: 20px !important;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22) !important;
+    }
+    body #customerLoginCard .lamp-welcome,
+    body #customerLoginCard .lamp-tab-btn.active,
+    body #customerLoginCard label,
+    body #adminLoginCard label {
+      color: #1e1b4b !important;
+    }
+    body #customerLoginCard .lamp-kicker {
+      color: #4f46e5 !important;
+    }
+    body #customerLoginCard .lamp-subtext,
+    body #customerLoginCard .lamp-tab-btn,
+    body #customerLoginCard .lamp-hint,
+    body #adminLoginCard p {
+      color: #475569 !important;
+    }
+    body #customerLoginCard .lamp-tab-btn.active::after {
+      background: #4f46e5 !important;
+    }
+    body #customerLoginCard .lamp-accent-btn,
+    body #adminLoginCard .lamp-accent-btn {
+      background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32) !important;
+    }
+    body #customerLoginCard .lamp-demo-btn,
+    body #adminLoginCard .lamp-demo-btn {
+      background: #eef2ff !important;
+      color: #312e81 !important;
+      border: 1px solid #c7d2fe !important;
+    }
+
+    /* Modals — Crisp Animated White Bottom Sheets */
+    body .sheet-box,
+    body.stage-vfx-mode #hubDetailsModal .sheet-box,
+    body.stage-vfx-mode #photoModal .sheet-box,
+    body.stage-vfx-mode #payBalanceModal .sheet-box,
+    body.stage-vfx-mode #helpModal .sheet-box,
+    body.stage-vfx-mode #customQuoteModal .sheet-box,
+    body.stage-vfx-mode #rescheduleModal .sheet-box,
+    body.stage-vfx-mode #receiptModal .sheet-box {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-top: 3px solid #6366f1 !important;
+      box-shadow: 0 -14px 40px rgba(30, 27, 75, 0.18) !important;
+      animation: v15FadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+
+    body #customerMyBookings .remark-box {
+      background: #eef2ff !important;
+      color: #1e1b4b !important;
+      border: 1px solid #c7d2fe !important;
+    }
+
   </style>
 </head>
 <body>
