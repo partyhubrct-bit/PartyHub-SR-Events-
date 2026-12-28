@@ -3099,6 +3099,216 @@
       display: none !important;
     }
 
+  
+    /* === NATIVE MOBILE APP SCREEN FRAMING (DESKTOP & MOBILE) === */
+    html, body {
+      background: #e2e8f0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
+      min-height: 100vh !important;
+      overflow-x: hidden !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      width: 100% !important;
+      max-width: 430px !important;
+      min-height: 100vh !important;
+      margin: 0 auto !important;
+      border-radius: 28px !important;
+      overflow: hidden !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22) !important;
+      border: 1px solid #cbd5e1 !important;
+      background: var(--app-bg, #f6f7fb) !important;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px 0 !important;
+      }
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        min-height: calc(100vh - 32px) !important;
+        max-height: 940px !important;
+      }
+      .app-body {
+        overflow-y: auto !important;
+        max-height: calc(100vh - 150px) !important;
+      }
+      .bottom-nav,
+      #customerBottomNav,
+      #adminBottomNav {
+        position: sticky !important;
+        bottom: 0 !important;
+        left: auto !important;
+        transform: none !important;
+        max-width: 430px !important;
+        width: 100% !important;
+        border-radius: 0 0 26px 26px !important;
+      }
+    }
+
+    /* Compact spacing so login & screens feel crisp inside a single mobile frame */
+    #customerLoginCard .lamp-svg {
+      width: 155px !important;
+      height: 165px !important;
+    }
+    #customerLoginCard .lamp-stage,
+    #adminLampStage {
+      padding: 10px 10px 14px !important;
+    }
+    #customerLoginCard .lamp-login-card,
+    #adminLampStage .lamp-login-card {
+      padding: 14px 14px !important;
+    }
+
+    /* === FULL-PAGE THEME COLOR SYNC (EVERYWHERE: BG, HEADER, CARDS, BORDERS, BUTTONS, TEXT, TABLES, MODALS) === */
+    :root {
+      --app-accent: #4f46e5;
+      --app-accent-soft: #eef2ff;
+      --app-accent-border: #c7d2fe;
+      --app-bg: #f5f6ff;
+    }
+
+    html,
+    body,
+    body.stage-vfx-mode {
+      background: var(--app-accent-soft) !important;
+    }
+
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame,
+    body .app-body {
+      background: var(--app-bg) !important;
+    }
+
+    body .app-header,
+    body.stage-vfx-mode .app-header,
+    body.stage-vfx-mode.admin-active .app-header,
+    body #adminView .app-header {
+      background: var(--app-accent) !important;
+      color: #ffffff !important;
+      border-bottom-color: var(--app-accent-border) !important;
+    }
+    body .app-header .brand-name,
+    body .app-header .brand-loc,
+    body .app-header .h-btn {
+      color: #ffffff !important;
+    }
+    body .app-header .h-btn {
+      background: rgba(255, 255, 255, 0.2) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+    }
+    body .app-header .brand-avatar {
+      background: rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+    }
+
+    body .card,
+    body .srv-card,
+    body .sub-hub-panel,
+    body .kpi-mini,
+    body .split-box,
+    body .remark-box,
+    body.stage-vfx-mode .card,
+    body.stage-vfx-mode .srv-card,
+    body.stage-vfx-mode .sub-hub-panel,
+    body.stage-vfx-mode .kpi-mini,
+    body.stage-vfx-mode .split-box,
+    body.stage-vfx-mode .remark-box,
+    body.stage-vfx-mode #customerView .card,
+    body.stage-vfx-mode #customerView .srv-card,
+    body.stage-vfx-mode #customerView .sub-hub-panel,
+    body.stage-vfx-mode #customerView .split-box,
+    body.stage-vfx-mode #customerView .remark-box,
+    body.stage-vfx-mode #adminView .card,
+    body.stage-vfx-mode #adminView .kpi-mini,
+    body.stage-vfx-mode #adminView .split-box,
+    body.stage-vfx-mode #adminView .remark-box {
+      border-color: var(--app-accent-border) !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body .gfx-banner,
+    body.stage-vfx-mode .gfx-banner,
+    body.stage-vfx-mode #customerView .gfx-banner,
+    body.stage-vfx-mode #adminView .gfx-banner,
+    body .btn-primary,
+    body .chip.active,
+    body #customerLoginCard .lamp-accent-btn,
+    body #adminLoginCard .lamp-accent-btn,
+    body.stage-vfx-mode .btn-primary,
+    body.stage-vfx-mode .chip.active,
+    body.stage-vfx-mode #customerView .btn-primary,
+    body.stage-vfx-mode #customerView .chip.active,
+    body.stage-vfx-mode #adminView .btn-primary {
+      background: var(--app-accent) !important;
+      color: #ffffff !important;
+      border-color: var(--app-accent) !important;
+    }
+
+    body .btn-outline,
+    body .chip,
+    body .badge,
+    body.stage-vfx-mode #customerView .badge,
+    body.stage-vfx-mode #adminView .badge {
+      background: var(--app-accent-soft) !important;
+      color: var(--app-accent) !important;
+      border-color: var(--app-accent-border) !important;
+    }
+
+    body .nav-item.active,
+    body .nav-item.active .nav-icon,
+    body .srv-price,
+    body .section-title,
+    body .dash-welcome-sub,
+    body .cust-link,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon {
+      color: var(--app-accent) !important;
+    }
+
+    body .nav-item.active .nav-icon,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon,
+    body .hub-main-tile.active,
+    body .sub-range-tile.active {
+      background: var(--app-accent-soft) !important;
+      border-color: var(--app-accent) !important;
+    }
+
+    body .bar-fill {
+      background: var(--app-accent) !important;
+    }
+
+    body .pay-table th,
+    body.stage-vfx-mode #adminView .pay-table th {
+      background: var(--app-accent-soft) !important;
+      color: var(--app-accent) !important;
+      border-color: var(--app-accent-border) !important;
+    }
+
+    body .sheet-box,
+    body.stage-vfx-mode #hubDetailsModal .sheet-box,
+    body.stage-vfx-mode #photoModal .sheet-box,
+    body.stage-vfx-mode #payBalanceModal .sheet-box,
+    body.stage-vfx-mode #helpModal .sheet-box,
+    body.stage-vfx-mode #customQuoteModal .sheet-box,
+    body.stage-vfx-mode #rescheduleModal .sheet-box,
+    body.stage-vfx-mode #receiptModal .sheet-box {
+      border-top: 4px solid var(--app-accent) !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
   </style>
 </head>
 <body>
@@ -7303,8 +7513,21 @@
     (function () {
       var accent = '#4f46e5';
       try { accent = window.localStorage.getItem('partyhub_app_accent') || '#4f46e5'; } catch (e) {}
+      var THEME_PALETTES = {
+        '#4f46e5': { soft: '#eef2ff', border: '#c7d2fe', bg: '#f5f6ff' },
+        '#0284c7': { soft: '#e0f2fe', border: '#bae6fd', bg: '#f0f9ff' },
+        '#059669': { soft: '#ecfdf5', border: '#a7f3d0', bg: '#f2fcf8' },
+        '#e11d48': { soft: '#ffe4e6', border: '#fecdd3', bg: '#fff5f7' },
+        '#7c3aed': { soft: '#f3e8ff', border: '#ddd6fe', bg: '#faf5ff' },
+        '#d97706': { soft: '#fef3c7', border: '#fde68a', bg: '#fffbeb' }
+      };
       function applyAppAccent(hex) {
-        document.documentElement.style.setProperty('--app-accent', hex);
+        var pal = THEME_PALETTES[hex] || { soft: '#eef2ff', border: '#c7d2fe', bg: '#f5f6ff' };
+        var root = document.documentElement.style;
+        root.setProperty('--app-accent', hex);
+        root.setProperty('--app-accent-soft', pal.soft);
+        root.setProperty('--app-accent-border', pal.border);
+        root.setProperty('--app-bg', pal.bg);
         try { window.localStorage.setItem('partyhub_app_accent', hex); } catch (e) {}
       }
       applyAppAccent(accent);
