@@ -2789,6 +2789,311 @@
       border: 1px solid #c7d2fe !important;
     }
 
+  
+    /* === PARTYHUB DEMO SHOWCASE MODE (V15 REEL RECORDER) === */
+    .showcase-bar {
+      position: sticky;
+      top: 58px;
+      z-index: 25;
+      margin: 0 0 10px 0;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(49, 46, 129, 0.12);
+      animation: v15SlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .showcase-bar .sc-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #312e81;
+    }
+    .showcase-bar .sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    body.showcase-recording .app-header,
+    body.showcase-recording .bottom-nav {
+      box-shadow: 0 0 0 2px #4f46e5 !important;
+    }
+    .showcase-toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(30, 27, 75, 0.32);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .showcase-toast.show {
+      opacity: 1;
+    }
+
+  
+    /* =====================================================================
+       PARTYHUB - SR EVENTS — CLEAN & SIMPLE PROMO-VIDEO UI THEME
+       (Bright airy white/lavender canvas, clean indigo accents, soft shadows)
+       ===================================================================== */
+    html,
+    body,
+    body.stage-vfx-mode {
+      background: #f6f7fb !important;
+      color: #18181b !important;
+    }
+
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      background: #f6f7fb !important;
+      border-left: 1px solid #e4e4e7 !important;
+      border-right: 1px solid #e4e4e7 !important;
+      box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Simple Clean Top Header */
+    body .app-header,
+    body.stage-vfx-mode .app-header,
+    body.stage-vfx-mode.admin-active .app-header {
+      background: #ffffff !important;
+      color: #18181b !important;
+      border-bottom: 1px solid #e4e4e7 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    }
+    body .app-header .brand-avatar {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 12px !important;
+    }
+    body .app-header .brand-name {
+      color: #18181b !important;
+      font-weight: 800 !important;
+    }
+    body .app-header .brand-loc {
+      color: #71717a !important;
+    }
+    body .app-header .h-btn {
+      background: #f4f4f5 !important;
+      color: #18181b !important;
+      border: 1px solid #e4e4e7 !important;
+      border-radius: 999px !important;
+      padding: 6px 12px !important;
+      font-weight: 700 !important;
+    }
+    body .app-header #adminLoginBtn {
+      background: #eef2ff !important;
+      color: #4338ca !important;
+      border-color: #c7d2fe !important;
+    }
+    body .app-header #logoutBtn {
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+      border-color: #fecaca !important;
+    }
+
+    /* Simple Bottom Navigation */
+    body .bottom-nav,
+    body.stage-vfx-mode .bottom-nav {
+      background: #ffffff !important;
+      border-top: 1px solid #e4e4e7 !important;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04) !important;
+    }
+    body .nav-item,
+    body.stage-vfx-mode .nav-item {
+      color: #71717a !important;
+    }
+    body .nav-item.active,
+    body.stage-vfx-mode .nav-item.active,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active {
+      color: #4f46e5 !important;
+    }
+    body .nav-item.active .nav-icon,
+    body.stage-vfx-mode .nav-item.active .nav-icon,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon {
+      background: #eef2ff !important;
+      color: #4f46e5 !important;
+      box-shadow: none !important;
+    }
+
+    /* Clean Simple Login Page (Customer & Admin) */
+    body #customerLoginCard .lamp-stage,
+    body.stage-vfx-mode #customerLoginCard .lamp-stage,
+    body #adminLampStage {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 10px 4px 16px !important;
+    }
+    body #customerLoginCard .lamp-brand-title,
+    body #adminLampStage .lamp-brand-title {
+      color: #18181b !important;
+      font-size: 1.45rem !important;
+      text-shadow: none !important;
+    }
+    body #customerLoginCard .lamp-brand-sub,
+    body #adminLampStage .lamp-brand-sub {
+      color: #71717a !important;
+      letter-spacing: 0.14em !important;
+    }
+    /* Keep the lamp subtle and compact on the light canvas */
+    body #customerLoginCard .lamp-visual-wrap {
+      transform: scale(0.86);
+      margin-bottom: -14px;
+    }
+    body #customerLoginCard .lamp-hint {
+      color: #71717a !important;
+    }
+    body #customerLoginCard .lamp-login-card,
+    body.stage-vfx-mode #customerLoginCard .lamp-login-card,
+    body #adminLampStage .lamp-login-card {
+      background: #ffffff !important;
+      border: 1px solid #e4e4e7 !important;
+      border-radius: 22px !important;
+      padding: 20px 18px !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+    }
+    body #adminLampStage [data-admin-vfx-hue] {
+      display: none !important;
+    }
+
+    /* Simple Cards, Banners & Inputs */
+    body .card,
+    body .srv-card,
+    body .sub-hub-panel,
+    body .kpi-mini,
+    body .split-box,
+    body .remark-box,
+    body.stage-vfx-mode .card,
+    body.stage-vfx-mode .srv-card,
+    body.stage-vfx-mode .sub-hub-panel,
+    body.stage-vfx-mode .kpi-mini,
+    body.stage-vfx-mode .split-box,
+    body.stage-vfx-mode .remark-box,
+    body.stage-vfx-mode #customerView .card,
+    body.stage-vfx-mode #customerView .srv-card,
+    body.stage-vfx-mode #customerView .sub-hub-panel,
+    body.stage-vfx-mode #customerView .split-box,
+    body.stage-vfx-mode #customerView .remark-box,
+    body.stage-vfx-mode #adminView .card,
+    body.stage-vfx-mode #adminView .kpi-mini,
+    body.stage-vfx-mode #adminView .split-box,
+    body.stage-vfx-mode #adminView .remark-box {
+      background: #ffffff !important;
+      border: 1px solid #eceef2 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+      color: #18181b !important;
+    }
+
+    body .gfx-banner,
+    body.stage-vfx-mode .gfx-banner,
+    body.stage-vfx-mode #customerView .gfx-banner,
+    body.stage-vfx-mode #adminView .gfx-banner {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+      border: none !important;
+      border-radius: 18px !important;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18) !important;
+    }
+
+    body .btn-primary,
+    body .chip.active,
+    body #customerLoginCard .lamp-accent-btn,
+    body #adminLoginCard .lamp-accent-btn,
+    body.stage-vfx-mode .btn-primary,
+    body.stage-vfx-mode .chip.active,
+    body.stage-vfx-mode #customerView .btn-primary,
+    body.stage-vfx-mode #customerView .chip.active,
+    body.stage-vfx-mode #adminView .btn-primary {
+      background: #4f46e5 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 12px !important;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22) !important;
+    }
+
+    body .btn-outline {
+      background: #ffffff !important;
+      color: #3730a3 !important;
+      border: 1px solid #e4e4e7 !important;
+      border-radius: 12px !important;
+    }
+
+    body input,
+    body select,
+    body textarea,
+    body.stage-vfx-mode input,
+    body.stage-vfx-mode select,
+    body.stage-vfx-mode textarea,
+    body.stage-vfx-mode #customerView input,
+    body.stage-vfx-mode #customerView select,
+    body.stage-vfx-mode #customerView textarea,
+    body.stage-vfx-mode #adminView input,
+    body.stage-vfx-mode #adminView select,
+    body.stage-vfx-mode #adminView textarea {
+      background: #f9fafb !important;
+      color: #18181b !important;
+      border: 1px solid #e4e4e7 !important;
+      border-radius: 12px !important;
+      padding: 10px 12px !important;
+    }
+
+    body .srv-img-wrap {
+      height: 190px !important;
+    }
+    body .srv-content {
+      padding: 14px !important;
+    }
+    body .srv-title {
+      font-size: 0.96rem !important;
+      color: #18181b !important;
+    }
+    body .srv-price {
+      color: #4f46e5 !important;
+      font-size: 1.08rem !important;
+    }
+
+    body .hub-main-tile,
+    body .sub-range-tile {
+      background: #ffffff !important;
+      border: 1px solid #eceef2 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03) !important;
+    }
+    body .hub-main-tile.active,
+    body .sub-range-tile.active {
+      background: #eef2ff !important;
+      border-color: #6366f1 !important;
+    }
+
+    /* Simple Admin Dashboard KPIs & Escalation Cards */
+    body #adminBookingsSummaryKpi .kpi-mini {
+      padding: 12px 8px !important;
+    }
+    body #adminBookingsSummaryKpi .kpi-mini strong {
+      font-size: 0.95rem !important;
+      color: #18181b !important;
+    }
+    body #adminEscalationsBox .esc-card {
+      background: #fffbeb !important;
+      border: 1.5px solid #fcd34d !important;
+      border-radius: 16px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2813,6 +3118,17 @@
 
     <!-- NATURALLY SCROLLABLE APP VIEWPORT -->
     <main class="app-body" id="appBody">
+
+    <div id="showcaseToast" class="showcase-toast" aria-live="polite"></div>
+    <div id="demoShowcaseBar" class="showcase-bar hidden">
+      <span class="sc-label" id="showcaseStatusText">Reel Mode: Ready</span>
+      <div class="sc-actions">
+        <button type="button" class="btn btn-primary btn-xs" id="playShowcaseBtn">Play Reel</button>
+        <button type="button" class="btn btn-success btn-xs" id="recordShowcaseBtn">Record WebM</button>
+        <button type="button" class="btn btn-outline btn-xs" id="exitShowcaseBtn">Exit</button>
+      </div>
+    </div>
+
 
       <!-- 1. FRONT PAGE: ONLY CUSTOMER LOGIN (INTERACTIVE PULL-CORD LAMP DESIGN) + TOP ADMIN BUTTON -->
       <section id="customerLoginCard">
@@ -6972,6 +7288,188 @@
       } else {
         bootPartyHub();
       }
+
+      // === DEMO SHOWCASE & REEL RECORDER (FOR 9:16 PROMO VIDEOS) ===
+      (function () {
+        var reelTimer = null;
+        var recorder = null;
+        var recordedChunks = [];
+        var recStream = null;
+
+        function toast(msg) {
+          var el = document.getElementById('showcaseToast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toast._t);
+          toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+        }
+
+        function setShowcaseVisible(show) {
+          var bar = document.getElementById('demoShowcaseBar');
+          if (!bar) return;
+          bar.classList.toggle('hidden', !show);
+        }
+
+        function stopReel() {
+          if (reelTimer) {
+            clearTimeout(reelTimer);
+            reelTimer = null;
+          }
+          var lbl = document.getElementById('showcaseStatusText');
+          if (lbl) lbl.textContent = 'Reel Mode: Ready';
+        }
+
+        function runReelSequence() {
+          stopReel();
+          var lbl = document.getElementById('showcaseStatusText');
+          var steps = [
+            {
+              label: '1/5 Customer Login',
+              fn: function () { logoutAll(false); }
+            },
+            {
+              label: '2/5 Decorations Hub',
+              fn: function () {
+                if (state.role !== 'customer') {
+                  document.getElementById('custName').value = 'PartyHub Guest';
+                  document.getElementById('custPhone').value = '9999999999';
+                  sendOtp();
+                  verifyOtp();
+                }
+                switchCustomerTab('explore');
+                var b = document.querySelector('[data-hub-main="decorations"]');
+                if (b) b.click();
+                var m = document.getElementById('hubDetailsModal');
+                if (m) m.classList.remove('open');
+              }
+            },
+            {
+              label: '3/5 Activities Hub',
+              fn: function () {
+                var b = document.querySelector('[data-hub-main="activities"]');
+                if (b) b.click();
+                var m = document.getElementById('hubDetailsModal');
+                if (m) m.classList.remove('open');
+              }
+            },
+            {
+              label: '4/5 Cart & E-Agreement',
+              fn: function () {
+                if (!state.cart.length && state.services.length) {
+                  state.cart.push(state.services[0]);
+                  renderCart();
+                }
+                switchCustomerTab('cart');
+              }
+            },
+            {
+              label: '5/5 Admin Bookings',
+              fn: function () {
+                openAdminLogin();
+                document.getElementById('adminUser').value = (state.adminAuth && state.adminAuth.username) || 'admin';
+                document.getElementById('adminPin').value = (state.adminAuth && state.adminAuth.password) || '2026';
+                handleAdminLogin();
+              }
+            }
+          ];
+
+          var idx = 0;
+          function next() {
+            if (idx >= steps.length) {
+              stopReel();
+              toast('Showcase reel finished');
+              return;
+            }
+            var step = steps[idx++];
+            if (lbl) lbl.textContent = 'Reel: ' + step.label;
+            toast(step.label);
+            try { step.fn(); } catch (e) {}
+            reelTimer = setTimeout(next, 2400);
+          }
+          next();
+        }
+
+        function toggleRecording() {
+          var btn = document.getElementById('recordShowcaseBtn');
+          if (recorder && recorder.state === 'recording') {
+            recorder.stop();
+            return;
+          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || typeof MediaRecorder === 'undefined') {
+            toast('Screen recording not supported here; use phone/OS recorder');
+            return;
+          }
+          navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false })
+            .then(function (stream) {
+              recStream = stream;
+              recordedChunks = [];
+              recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+              recorder.ondataavailable = function (e) {
+                if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+              };
+              recorder.onstop = function () {
+                document.body.classList.remove('showcase-recording');
+                if (btn) btn.textContent = 'Record WebM';
+                if (recStream) {
+                  recStream.getTracks().forEach(function (t) { t.stop(); });
+                  recStream = null;
+                }
+                if (recordedChunks.length) {
+                  var blob = new Blob(recordedChunks, { type: 'video/webm' });
+                  var url = URL.createObjectURL(blob);
+                  var a = document.createElement('a');
+                  a.href = url;
+                  a.download = 'partyhub-v15-showcase.webm';
+                  a.click();
+                  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                  toast('Saved partyhub-v15-showcase.webm');
+                }
+              };
+              document.body.classList.add('showcase-recording');
+              if (btn) btn.textContent = 'Stop & Save';
+              recorder.start();
+              runReelSequence();
+            })
+            .catch(function () {
+              toast('Recording cancelled');
+            });
+        }
+
+        // Add a subtle Showcase toggle button in the top header
+        var hdrBtns = document.querySelector('.header-btns');
+        if (hdrBtns && !document.getElementById('showcaseToggleBtn')) {
+          var scBtn = document.createElement('button');
+          scBtn.type = 'button';
+          scBtn.id = 'showcaseToggleBtn';
+          scBtn.className = 'h-btn';
+          scBtn.textContent = 'Reel';
+          scBtn.title = 'Demo Showcase Mode';
+          hdrBtns.insertBefore(scBtn, hdrBtns.firstChild);
+          scBtn.addEventListener('click', function () {
+            var bar = document.getElementById('demoShowcaseBar');
+            var openNow = bar && bar.classList.contains('hidden');
+            setShowcaseVisible(!!openNow);
+            if (!openNow) stopReel();
+          });
+        }
+
+        var playBtn = document.getElementById('playShowcaseBtn');
+        var recBtn = document.getElementById('recordShowcaseBtn');
+        var exitBtn = document.getElementById('exitShowcaseBtn');
+        if (playBtn) playBtn.addEventListener('click', runReelSequence);
+        if (recBtn) recBtn.addEventListener('click', toggleRecording);
+        if (exitBtn) exitBtn.addEventListener('click', function () {
+          if (recorder && recorder.state === 'recording') recorder.stop();
+          stopReel();
+          setShowcaseVisible(false);
+        });
+
+        if (window.location.hash === '#showcase' || window.location.search.indexOf('showcase=1') !== -1) {
+          setShowcaseVisible(true);
+        }
+      })();
+
     })();
   </script>
 </body>
