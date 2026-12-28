@@ -3487,6 +3487,61 @@
       padding: 6px 8px !important;
     }
 
+  
+    /* === STRICT SCREEN VISIBILITY & MOBILE-FIT LOCK === */
+    section.hidden,
+    div.hidden,
+    nav.hidden,
+    header.hidden {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+
+    #adminLoginCard:not(.hidden) ~ #customerView,
+    #adminLoginCard:not(.hidden) ~ #adminView,
+    #customerLoginCard:not(.hidden) ~ #adminLoginCard,
+    #customerLoginCard:not(.hidden) ~ #adminView {
+      display: none !important;
+    }
+
+    /* Hard mobile-app viewport lock: no full-page website scrolling */
+    html, body {
+      width: 100% !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+    }
+
+    @media (min-width: 520px) {
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        height: min(840px, calc(100dvh - 24px)) !important;
+        max-height: min(840px, calc(100dvh - 24px)) !important;
+      }
+    }
+
+    .app-body,
+    body .app-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      overscroll-behavior: contain !important;
+    }
+
   </style>
 </head>
 <body>
@@ -7764,6 +7819,67 @@
           });
         }
       }
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      function enforceExclusiveScreens() {
+        var custLogin = document.getElementById('customerLoginCard');
+        var custView = document.getElementById('customerView');
+        var admLogin = document.getElementById('adminLoginCard');
+        var admView = document.getElementById('adminView');
+        var custNav = document.getElementById('customerBottomNav');
+        var admNav = document.getElementById('adminBottomNav');
+        var logoutBtn = document.getElementById('logoutBtn');
+        var adminBtn = document.getElementById('adminLoginBtn');
+
+        var pairs = [custLogin, custView, admLogin, admView];
+        var visible = null;
+        for (var i = 0; i < pairs.length; i++) {
+          if (pairs[i] && !pairs[i].classList.contains('hidden')) {
+            visible = pairs[i];
+            break;
+          }
+        }
+        if (visible === admLogin) {
+          if (custLogin) custLogin.classList.add('hidden');
+          if (custView) custView.classList.add('hidden');
+          if (admView) admView.classList.add('hidden');
+          if (custNav) custNav.classList.add('hidden');
+          if (admNav) admNav.classList.add('hidden');
+          if (adminBtn) adminBtn.classList.add('hidden');
+          if (logoutBtn) logoutBtn.classList.add('hidden');
+        } else if (visible === admView) {
+          if (custLogin) custLogin.classList.add('hidden');
+          if (custView) custView.classList.add('hidden');
+          if (admLogin) admLogin.classList.add('hidden');
+          if (custNav) custNav.classList.add('hidden');
+          if (admNav) admNav.classList.remove('hidden');
+        } else if (visible === custView) {
+          if (custLogin) custLogin.classList.add('hidden');
+          if (admLogin) admLogin.classList.add('hidden');
+          if (admView) admView.classList.add('hidden');
+          if (admNav) admNav.classList.add('hidden');
+          if (custNav) custNav.classList.remove('hidden');
+        } else {
+          if (custView) custView.classList.add('hidden');
+          if (admLogin) admLogin.classList.add('hidden');
+          if (admView) admView.classList.add('hidden');
+          if (custNav) custNav.classList.add('hidden');
+          if (admNav) admNav.classList.add('hidden');
+        }
+        var appBody = document.getElementById('appBody');
+        if (appBody) appBody.scrollTop = 0;
+      }
+
+      document.addEventListener('click', function () {
+        setTimeout(enforceExclusiveScreens, 0);
+      }, true);
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(enforceExclusiveScreens, 20);
+      });
     })();
   </script>
 
