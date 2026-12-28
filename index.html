@@ -3099,7 +3099,394 @@
       display: none !important;
     }
 
-  </style>
+  
+    /* === NATIVE MOBILE APP SCREEN FRAMING (DESKTOP & MOBILE) === */
+    html, body {
+      background: #e2e8f0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
+      min-height: 100vh !important;
+      overflow-x: hidden !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      width: 100% !important;
+      max-width: 430px !important;
+      min-height: 100vh !important;
+      margin: 0 auto !important;
+      border-radius: 28px !important;
+      overflow: hidden !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22) !important;
+      border: 1px solid #cbd5e1 !important;
+      background: var(--app-bg, #f6f7fb) !important;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px 0 !important;
+      }
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        min-height: calc(100vh - 32px) !important;
+        max-height: 940px !important;
+      }
+      .app-body {
+        overflow-y: auto !important;
+        max-height: calc(100vh - 150px) !important;
+      }
+      .bottom-nav,
+      #customerBottomNav,
+      #adminBottomNav {
+        position: sticky !important;
+        bottom: 0 !important;
+        left: auto !important;
+        transform: none !important;
+        max-width: 430px !important;
+        width: 100% !important;
+        border-radius: 0 0 26px 26px !important;
+      }
+    }
+
+    /* Compact spacing so login & screens feel crisp inside a single mobile frame */
+    #customerLoginCard .lamp-svg {
+      width: 155px !important;
+      height: 165px !important;
+    }
+    #customerLoginCard .lamp-stage,
+    #adminLampStage {
+      padding: 10px 10px 14px !important;
+    }
+    #customerLoginCard .lamp-login-card,
+    #adminLampStage .lamp-login-card {
+      padding: 14px 14px !important;
+    }
+
+    /* === FULL-PAGE THEME COLOR SYNC (EVERYWHERE: BG, HEADER, CARDS, BORDERS, BUTTONS, TEXT, TABLES, MODALS) === */
+    :root {
+      --app-accent: #4f46e5;
+      --app-accent-soft: #eef2ff;
+      --app-accent-border: #c7d2fe;
+      --app-bg: #f5f6ff;
+    }
+
+    html,
+    body,
+    body.stage-vfx-mode {
+      background: var(--app-accent-soft) !important;
+    }
+
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame,
+    body .app-body {
+      background: var(--app-bg) !important;
+    }
+
+    body .app-header,
+    body.stage-vfx-mode .app-header,
+    body.stage-vfx-mode.admin-active .app-header,
+    body #adminView .app-header {
+      background: var(--app-accent) !important;
+      color: #ffffff !important;
+      border-bottom-color: var(--app-accent-border) !important;
+    }
+    body .app-header .brand-name,
+    body .app-header .brand-loc,
+    body .app-header .h-btn {
+      color: #ffffff !important;
+    }
+    body .app-header .h-btn {
+      background: rgba(255, 255, 255, 0.2) !important;
+      border-color: rgba(255, 255, 255, 0.38) !important;
+    }
+    body .app-header .brand-avatar {
+      background: rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+    }
+
+    body .card,
+    body .srv-card,
+    body .sub-hub-panel,
+    body .kpi-mini,
+    body .split-box,
+    body .remark-box,
+    body.stage-vfx-mode .card,
+    body.stage-vfx-mode .srv-card,
+    body.stage-vfx-mode .sub-hub-panel,
+    body.stage-vfx-mode .kpi-mini,
+    body.stage-vfx-mode .split-box,
+    body.stage-vfx-mode .remark-box,
+    body.stage-vfx-mode #customerView .card,
+    body.stage-vfx-mode #customerView .srv-card,
+    body.stage-vfx-mode #customerView .sub-hub-panel,
+    body.stage-vfx-mode #customerView .split-box,
+    body.stage-vfx-mode #customerView .remark-box,
+    body.stage-vfx-mode #adminView .card,
+    body.stage-vfx-mode #adminView .kpi-mini,
+    body.stage-vfx-mode #adminView .split-box,
+    body.stage-vfx-mode #adminView .remark-box {
+      border-color: var(--app-accent-border) !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    body .gfx-banner,
+    body.stage-vfx-mode .gfx-banner,
+    body.stage-vfx-mode #customerView .gfx-banner,
+    body.stage-vfx-mode #adminView .gfx-banner,
+    body .btn-primary,
+    body .chip.active,
+    body #customerLoginCard .lamp-accent-btn,
+    body #adminLoginCard .lamp-accent-btn,
+    body.stage-vfx-mode .btn-primary,
+    body.stage-vfx-mode .chip.active,
+    body.stage-vfx-mode #customerView .btn-primary,
+    body.stage-vfx-mode #customerView .chip.active,
+    body.stage-vfx-mode #adminView .btn-primary {
+      background: var(--app-accent) !important;
+      color: #ffffff !important;
+      border-color: var(--app-accent) !important;
+    }
+
+    body .btn-outline,
+    body .chip,
+    body .badge,
+    body.stage-vfx-mode #customerView .badge,
+    body.stage-vfx-mode #adminView .badge {
+      background: var(--app-accent-soft) !important;
+      color: var(--app-accent) !important;
+      border-color: var(--app-accent-border) !important;
+    }
+
+    body .nav-item.active,
+    body .nav-item.active .nav-icon,
+    body .srv-price,
+    body .section-title,
+    body .dash-welcome-sub,
+    body .cust-link,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon {
+      color: var(--app-accent) !important;
+    }
+
+    body .nav-item.active .nav-icon,
+    body.stage-vfx-mode #customerBottomNav .nav-item.active .nav-icon,
+    body.stage-vfx-mode #adminBottomNav .nav-item.active .nav-icon,
+    body .hub-main-tile.active,
+    body .sub-range-tile.active {
+      background: var(--app-accent-soft) !important;
+      border-color: var(--app-accent) !important;
+    }
+
+    body .bar-fill {
+      background: var(--app-accent) !important;
+    }
+
+    body .pay-table th,
+    body.stage-vfx-mode #adminView .pay-table th {
+      background: var(--app-accent-soft) !important;
+      color: var(--app-accent) !important;
+      border-color: var(--app-accent-border) !important;
+    }
+
+    body .sheet-box,
+    body.stage-vfx-mode #hubDetailsModal .sheet-box,
+    body.stage-vfx-mode #photoModal .sheet-box,
+    body.stage-vfx-mode #payBalanceModal .sheet-box,
+    body.stage-vfx-mode #helpModal .sheet-box,
+    body.stage-vfx-mode #customQuoteModal .sheet-box,
+    body.stage-vfx-mode #rescheduleModal .sheet-box,
+    body.stage-vfx-mode #receiptModal .sheet-box {
+      border-top: 4px solid var(--app-accent) !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+  
+    /* =====================================================================
+       PARTYHUB - SR EVENTS — ONE-PAGE MOBILE FIT + LAMP-SIDE LIGHT & ROPE GATE
+       ===================================================================== */
+    html, body {
+      height: 100vh !important;
+      max-height: 100vh !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: var(--app-accent-soft, #eef2ff) !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      width: 100% !important;
+      max-width: 420px !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      margin: 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      border-radius: 0 !important;
+      box-shadow: 0 20px 54px rgba(15, 23, 42, 0.22) !important;
+      background: var(--app-bg, #f5f6ff) !important;
+    }
+
+    @media (min-width: 520px) {
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        height: min(860px, calc(100vh - 24px)) !important;
+        border-radius: 28px !important;
+        border: 1px solid var(--app-accent-border, #c7d2fe) !important;
+      }
+    }
+
+    .app-header {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      top: 0 !important;
+      padding: 9px 12px !important;
+    }
+
+    #themePickerBar {
+      flex-shrink: 0 !important;
+      padding: 6px 8px !important;
+    }
+
+    .app-body,
+    body .app-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding: 8px 10px 14px !important;
+    }
+
+    .bottom-nav,
+    #customerBottomNav,
+    #adminBottomNav {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      bottom: 0 !important;
+      left: auto !important;
+      transform: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 5px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Compact one-screen login layout */
+    #customerLoginCard,
+    #adminLoginCard {
+      min-height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    #customerLoginCard .lamp-stage,
+    body.stage-vfx-mode #customerLoginCard .lamp-stage,
+    #adminLampStage {
+      padding: 8px 10px 10px !important;
+      border-radius: 20px !important;
+    }
+
+    #customerLoginCard .lamp-brand-top,
+    #adminLampStage .lamp-brand-top {
+      margin-bottom: 6px !important;
+    }
+
+    #customerLoginCard .lamp-brand-title,
+    #adminLampStage .lamp-brand-title {
+      font-size: 1.2rem !important;
+    }
+
+    #customerLoginCard .lamp-svg {
+      width: 132px !important;
+      height: 136px !important;
+    }
+
+    /* Lamp lighting projected onto the login credentials card */
+    #lampLoginCard {
+      position: relative !important;
+      transition: opacity 0.35s ease, filter 0.35s ease, box-shadow 0.4s ease, border-color 0.35s ease !important;
+    }
+
+    #lampLoginCard.lamp-locked {
+      opacity: 0.32 !important;
+      pointer-events: none !important;
+      filter: blur(0.6px) grayscale(0.55) !important;
+      box-shadow: none !important;
+      border-color: #e4e4e7 !important;
+    }
+
+    #lampLoginCard.lamp-lit {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      filter: none !important;
+      border-color: var(--app-accent, #4f46e5) !important;
+      box-shadow:
+        0 -16px 38px -6px color-mix(in srgb, var(--app-accent, #4f46e5) 38%, transparent),
+        0 12px 28px rgba(15, 23, 42, 0.12),
+        inset 0 10px 24px -12px color-mix(in srgb, var(--app-accent, #4f46e5) 26%, transparent) !important;
+    }
+
+    #lampLoginCard::before {
+      content: "" !important;
+      position: absolute !important;
+      top: -18px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 78% !important;
+      height: 28px !important;
+      border-radius: 999px !important;
+      background: radial-gradient(ellipse at center, var(--app-accent, #4f46e5) 0%, transparent 72%) !important;
+      opacity: 0 !important;
+      filter: blur(10px) !important;
+      pointer-events: none !important;
+      transition: opacity 0.35s ease !important;
+    }
+
+    #lampLoginCard.lamp-lit::before {
+      opacity: 0.45 !important;
+    }
+
+    /* Compact controls inside login card so credentials + buttons fit on one screen */
+    #lampLoginCard .lamp-welcome {
+      font-size: 1.15rem !important;
+    }
+    #lampLoginCard .lamp-subtext {
+      margin-bottom: 6px !important;
+      font-size: 0.72rem !important;
+    }
+    #lampLoginCard .lamp-mode-tabs {
+      margin-bottom: 7px !important;
+      padding-bottom: 4px !important;
+    }
+    #lampLoginCard input {
+      padding: 8px 10px !important;
+      margin-bottom: 6px !important;
+      font-size: 0.84rem !important;
+    }
+    #lampLoginCard .lamp-accent-btn {
+      padding: 9px 12px !important;
+      font-size: 0.84rem !important;
+    }
+    #lampLoginCard .lamp-demo-btn {
+      margin-top: 6px !important;
+      padding: 6px 8px !important;
+    }
+</style>
 </head>
 <body>
   <div class="vfx-grid-overlay" aria-hidden="true"></div>
@@ -4643,7 +5030,12 @@
       }
 
       function scrollTopPage() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) {}
+        try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+        var ab = document.getElementById('appBody');
+        if (ab) ab.scrollTop = 0;
+        var mf = document.querySelector('.mobile-frame');
+        if (mf) mf.scrollTop = 0;
       }
 
       function updateCities(preferredCity) {
@@ -6943,8 +7335,8 @@
             var subPanel = document.getElementById('subHubPanel');
             if (subPanel) {
               subPanel.classList.remove('hidden');
-              subPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
+            scrollTopPage();
             return;
           }
 
@@ -7303,8 +7695,21 @@
     (function () {
       var accent = '#4f46e5';
       try { accent = window.localStorage.getItem('partyhub_app_accent') || '#4f46e5'; } catch (e) {}
+      var THEME_PALETTES = {
+        '#4f46e5': { soft: '#eef2ff', border: '#c7d2fe', bg: '#f5f6ff' },
+        '#0284c7': { soft: '#e0f2fe', border: '#bae6fd', bg: '#f0f9ff' },
+        '#059669': { soft: '#ecfdf5', border: '#a7f3d0', bg: '#f2fcf8' },
+        '#e11d48': { soft: '#ffe4e6', border: '#fecdd3', bg: '#fff5f7' },
+        '#7c3aed': { soft: '#f3e8ff', border: '#ddd6fe', bg: '#faf5ff' },
+        '#d97706': { soft: '#fef3c7', border: '#fde68a', bg: '#fffbeb' }
+      };
       function applyAppAccent(hex) {
-        document.documentElement.style.setProperty('--app-accent', hex);
+        var pal = THEME_PALETTES[hex] || { soft: '#eef2ff', border: '#c7d2fe', bg: '#f5f6ff' };
+        var root = document.documentElement.style;
+        root.setProperty('--app-accent', hex);
+        root.setProperty('--app-accent-soft', pal.soft);
+        root.setProperty('--app-accent-border', pal.border);
+        root.setProperty('--app-bg', pal.bg);
         try { window.localStorage.setItem('partyhub_app_accent', hex); } catch (e) {}
       }
       applyAppAccent(accent);
@@ -7324,21 +7729,198 @@
         }
       });
 
-      // Lamp rope activation guide: keep login card gently locked until cord is pulled once
+      // Lamp rope activation guide: credentials stay locked until the rope is pulled
       var loginCard = document.getElementById('lampLoginCard');
       var cord = document.getElementById('lampCordBtn');
       var hint = document.getElementById('lampHintText');
+      var stage = document.getElementById('lampStage');
       if (loginCard && cord) {
+        var unlocked = false;
         loginCard.classList.add('lamp-locked');
-        function activateLogin() {
-          loginCard.classList.remove('lamp-locked');
-          if (hint) hint.textContent = 'Login activated! Enter name & phone';
+        loginCard.classList.remove('lamp-lit');
+        if (stage) stage.style.setProperty('--lamp-on', '0');
+
+        function pullRopeAndLight() {
+          unlocked = !unlocked;
+          if (unlocked) {
+            loginCard.classList.remove('lamp-locked');
+            loginCard.classList.add('lamp-lit');
+            if (stage) stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Lamp ON — credentials active (pull again to dim)';
+          } else {
+            loginCard.classList.remove('lamp-lit');
+            loginCard.classList.add('lamp-locked');
+            if (stage) stage.style.setProperty('--lamp-on', '0');
+            if (hint) hint.textContent = 'Tap the cord to activate login';
+          }
         }
-        cord.addEventListener('click', activateLogin);
-        if (hint) hint.addEventListener('click', activateLogin);
+        cord.addEventListener('click', pullRopeAndLight);
+        if (hint) hint.addEventListener('click', pullRopeAndLight);
+
+        var tabDemo = document.getElementById('tabDemoModeBtn');
+        if (tabDemo) {
+          tabDemo.addEventListener('click', function () {
+            unlocked = true;
+            loginCard.classList.remove('lamp-locked');
+            loginCard.classList.add('lamp-lit');
+            if (stage) stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Lamp ON — credentials active';
+          });
+        }
       }
     })();
   </script>
+<style>
+    /* === RELIABLE MOBILE FRAME & SCROLLING (CUSTOMER + ADMIN) === */
+    html, body {
+      width: 100% !important;
+      min-height: 100vh !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      display: block !important;
+      background: var(--app-accent-soft, #eef2ff) !important;
+    }
 
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      width: 100% !important;
+      max-width: 430px !important;
+      min-height: 100vh !important;
+      height: auto !important;
+      max-height: none !important;
+      margin: 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: visible !important;
+      border-radius: 0 !important;
+      background: var(--app-bg, #f5f6ff) !important;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px 0 !important;
+      }
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        min-height: calc(100vh - 32px) !important;
+        border-radius: 28px !important;
+        border: 1px solid var(--app-accent-border, #c7d2fe) !important;
+        box-shadow: 0 20px 54px rgba(15, 23, 42, 0.18) !important;
+      }
+    }
+
+    .app-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 30 !important;
+      flex-shrink: 0 !important;
+    }
+
+    .app-body,
+    body .app-body {
+      flex: 1 0 auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 10px 10px 88px !important;
+    }
+
+    /* Keep login screens centered cleanly without collapsing tabs */
+    #customerLoginCard:not(.hidden),
+    #adminLoginCard:not(.hidden) {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      min-height: calc(100vh - 140px) !important;
+    }
+
+    #customerView:not(.hidden),
+    #adminView:not(.hidden) {
+      display: block !important;
+      width: 100% !important;
+      min-height: 60vh !important;
+    }
+
+    .bottom-nav,
+    #customerBottomNav:not(.hidden),
+    #adminBottomNav:not(.hidden) {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 100% !important;
+      max-width: 430px !important;
+      z-index: 40 !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+</style>
+<style>
+    /* === UP-SCROLL FIX FOR PARENT ICONS, CUSTOMER LOGIN & ADMIN LOGIN === */
+    html, body {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      touch-action: pan-y pinch-zoom !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+    }
+    .app-body,
+    body .app-body {
+      overflow: visible !important;
+      max-height: none !important;
+      padding-bottom: 96px !important;
+    }
+    #customerLoginCard:not(.hidden),
+    #adminLoginCard:not(.hidden) {
+      justify-content: flex-start !important;
+      min-height: auto !important;
+      padding-top: 8px !important;
+    }
+    #subHubPanel {
+      scroll-margin-top: 76px !important;
+    }
+</style>
+<style>
+    /* === FIX: PREVENT PULL-TO-REFRESH & RESTORE SMOOTH UP/DOWN SCROLLING === */
+    html, body {
+      overscroll-behavior-y: contain !important;
+      overscroll-behavior: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      overscroll-behavior-y: contain !important;
+      overflow-x: hidden !important;
+      overflow-y: visible !important;
+    }
+
+    .app-body,
+    body .app-body {
+      overscroll-behavior-y: contain !important;
+      overflow-y: visible !important;
+      touch-action: pan-y !important;
+    }
+</style>
 </body>
 </html>
