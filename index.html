@@ -3309,6 +3309,184 @@
       color: #0f172a !important;
     }
 
+  
+    /* =====================================================================
+       PARTYHUB - SR EVENTS — ONE-PAGE MOBILE FIT + LAMP-SIDE LIGHT & ROPE GATE
+       ===================================================================== */
+    html, body {
+      height: 100vh !important;
+      max-height: 100vh !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: var(--app-accent-soft, #eef2ff) !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    .mobile-frame,
+    body .mobile-frame,
+    body.stage-vfx-mode .mobile-frame {
+      width: 100% !important;
+      max-width: 420px !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      margin: 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      border-radius: 0 !important;
+      box-shadow: 0 20px 54px rgba(15, 23, 42, 0.22) !important;
+      background: var(--app-bg, #f5f6ff) !important;
+    }
+
+    @media (min-width: 520px) {
+      .mobile-frame,
+      body .mobile-frame,
+      body.stage-vfx-mode .mobile-frame {
+        height: min(860px, calc(100vh - 24px)) !important;
+        border-radius: 28px !important;
+        border: 1px solid var(--app-accent-border, #c7d2fe) !important;
+      }
+    }
+
+    .app-header {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      top: 0 !important;
+      padding: 9px 12px !important;
+    }
+
+    #themePickerBar {
+      flex-shrink: 0 !important;
+      padding: 6px 8px !important;
+    }
+
+    .app-body,
+    body .app-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding: 8px 10px 14px !important;
+    }
+
+    .bottom-nav,
+    #customerBottomNav,
+    #adminBottomNav {
+      flex-shrink: 0 !important;
+      position: relative !important;
+      bottom: 0 !important;
+      left: auto !important;
+      transform: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 5px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Compact one-screen login layout */
+    #customerLoginCard,
+    #adminLoginCard {
+      min-height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    #customerLoginCard .lamp-stage,
+    body.stage-vfx-mode #customerLoginCard .lamp-stage,
+    #adminLampStage {
+      padding: 8px 10px 10px !important;
+      border-radius: 20px !important;
+    }
+
+    #customerLoginCard .lamp-brand-top,
+    #adminLampStage .lamp-brand-top {
+      margin-bottom: 6px !important;
+    }
+
+    #customerLoginCard .lamp-brand-title,
+    #adminLampStage .lamp-brand-title {
+      font-size: 1.2rem !important;
+    }
+
+    #customerLoginCard .lamp-svg {
+      width: 132px !important;
+      height: 136px !important;
+    }
+
+    /* Lamp lighting projected onto the login credentials card */
+    #lampLoginCard {
+      position: relative !important;
+      transition: opacity 0.35s ease, filter 0.35s ease, box-shadow 0.4s ease, border-color 0.35s ease !important;
+    }
+
+    #lampLoginCard.lamp-locked {
+      opacity: 0.32 !important;
+      pointer-events: none !important;
+      filter: blur(0.6px) grayscale(0.55) !important;
+      box-shadow: none !important;
+      border-color: #e4e4e7 !important;
+    }
+
+    #lampLoginCard.lamp-lit {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      filter: none !important;
+      border-color: var(--app-accent, #4f46e5) !important;
+      box-shadow:
+        0 -16px 38px -6px color-mix(in srgb, var(--app-accent, #4f46e5) 38%, transparent),
+        0 12px 28px rgba(15, 23, 42, 0.12),
+        inset 0 10px 24px -12px color-mix(in srgb, var(--app-accent, #4f46e5) 26%, transparent) !important;
+    }
+
+    #lampLoginCard::before {
+      content: "" !important;
+      position: absolute !important;
+      top: -18px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 78% !important;
+      height: 28px !important;
+      border-radius: 999px !important;
+      background: radial-gradient(ellipse at center, var(--app-accent, #4f46e5) 0%, transparent 72%) !important;
+      opacity: 0 !important;
+      filter: blur(10px) !important;
+      pointer-events: none !important;
+      transition: opacity 0.35s ease !important;
+    }
+
+    #lampLoginCard.lamp-lit::before {
+      opacity: 0.45 !important;
+    }
+
+    /* Compact controls inside login card so credentials + buttons fit on one screen */
+    #lampLoginCard .lamp-welcome {
+      font-size: 1.15rem !important;
+    }
+    #lampLoginCard .lamp-subtext {
+      margin-bottom: 6px !important;
+      font-size: 0.72rem !important;
+    }
+    #lampLoginCard .lamp-mode-tabs {
+      margin-bottom: 7px !important;
+      padding-bottom: 4px !important;
+    }
+    #lampLoginCard input {
+      padding: 8px 10px !important;
+      margin-bottom: 6px !important;
+      font-size: 0.84rem !important;
+    }
+    #lampLoginCard .lamp-accent-btn {
+      padding: 9px 12px !important;
+      font-size: 0.84rem !important;
+    }
+    #lampLoginCard .lamp-demo-btn {
+      margin-top: 6px !important;
+      padding: 6px 8px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -7547,18 +7725,44 @@
         }
       });
 
-      // Lamp rope activation guide: keep login card gently locked until cord is pulled once
+      // Lamp rope activation guide: credentials stay locked until the rope is pulled
       var loginCard = document.getElementById('lampLoginCard');
       var cord = document.getElementById('lampCordBtn');
       var hint = document.getElementById('lampHintText');
+      var stage = document.getElementById('lampStage');
       if (loginCard && cord) {
+        var unlocked = false;
         loginCard.classList.add('lamp-locked');
-        function activateLogin() {
-          loginCard.classList.remove('lamp-locked');
-          if (hint) hint.textContent = 'Login activated! Enter name & phone';
+        loginCard.classList.remove('lamp-lit');
+        if (stage) stage.style.setProperty('--lamp-on', '0');
+
+        function pullRopeAndLight() {
+          unlocked = !unlocked;
+          if (unlocked) {
+            loginCard.classList.remove('lamp-locked');
+            loginCard.classList.add('lamp-lit');
+            if (stage) stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Lamp ON — credentials active (pull again to dim)';
+          } else {
+            loginCard.classList.remove('lamp-lit');
+            loginCard.classList.add('lamp-locked');
+            if (stage) stage.style.setProperty('--lamp-on', '0');
+            if (hint) hint.textContent = 'Tap the cord to activate login';
+          }
         }
-        cord.addEventListener('click', activateLogin);
-        if (hint) hint.addEventListener('click', activateLogin);
+        cord.addEventListener('click', pullRopeAndLight);
+        if (hint) hint.addEventListener('click', pullRopeAndLight);
+
+        var tabDemo = document.getElementById('tabDemoModeBtn');
+        if (tabDemo) {
+          tabDemo.addEventListener('click', function () {
+            unlocked = true;
+            loginCard.classList.remove('lamp-locked');
+            loginCard.classList.add('lamp-lit');
+            if (stage) stage.style.setProperty('--lamp-on', '1');
+            if (hint) hint.textContent = 'Lamp ON — credentials active';
+          });
+        }
       }
     })();
   </script>
