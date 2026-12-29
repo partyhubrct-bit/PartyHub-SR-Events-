@@ -10,12 +10,10 @@
       --accent-dark: #3730a3;
       --accent-soft: #eef2ff;
       --accent-border: #c7d2fe;
-      --bg-page: #e2e8f0;
       --bg-app: #f6f7fb;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
       --success: #047857;
       --danger: #b91c1c;
       --warn-bg: #fef3c7;
@@ -32,44 +30,45 @@
 
     html, body {
       width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      background: var(--accent-soft);
-      color: var(--text);
+      min-height: 100dvh;
       margin: 0;
       padding: 0;
+      background: var(--accent-soft);
+      color: var(--text);
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
 
     .mobile-frame {
       width: 100%;
       max-width: 430px;
-      height: 100dvh;
+      min-height: 100dvh;
+      margin: 0 auto;
       background: var(--bg-app);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
       position: relative;
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 20px 54px rgba(15, 23, 42, 0.18);
     }
 
     @media (min-width: 520px) {
+      body { padding: 14px 0; }
       .mobile-frame {
-        height: min(860px, calc(100dvh - 24px));
+        min-height: calc(100dvh - 28px);
         border-radius: 28px;
         border: 1px solid var(--accent-border);
       }
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Top App Bar */
     .app-header {
-      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
       background: var(--accent);
       color: #ffffff;
       padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
@@ -77,48 +76,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      z-index: 30;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
     }
+    .brand-name { font-size: 0.96rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-loc { font-size: 0.66rem; opacity: 0.92; }
 
-    .brand-name {
-      font-size: 0.96rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-loc {
-      font-size: 0.66rem;
-      opacity: 0.92;
-    }
-
-    .header-btns {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
+    .header-btns { display: flex; gap: 5px; flex-shrink: 0; }
     .h-btn {
       background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
@@ -131,7 +101,9 @@
     }
 
     .theme-bar {
-      flex-shrink: 0;
+      position: sticky;
+      top: 56px;
+      z-index: 25;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,35 +112,30 @@
       padding: 7px 10px;
       background: #ffffff;
       border-bottom: 1px solid var(--accent-border);
-      z-index: 25;
     }
 
     .theme-swatch {
-      border: none;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.69rem;
-      font-weight: 800;
-      color: #ffffff;
-      cursor: pointer;
+      border: none; border-radius: 999px; padding: 4px 9px;
+      font-size: 0.69rem; font-weight: 800; color: #ffffff; cursor: pointer;
     }
 
-    /* Scrollable App Body */
     .app-body {
       flex: 1 1 auto;
-      min-height: 0;
+      padding: 10px 10px 86px;
       overflow-y: auto;
       overflow-x: hidden;
-      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
-      padding: 10px 10px 18px;
-      background: var(--bg-app);
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
-      flex-shrink: 0;
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
       background: #ffffff;
       border-top: 1px solid var(--accent-border);
       display: flex;
@@ -179,56 +146,19 @@
     }
 
     .nav-item {
-      flex: 1;
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      color: var(--muted);
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
+      flex: 1; background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 0.68rem; font-weight: 700; cursor: pointer; position: relative;
     }
-
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .nav-icon {
-      width: 34px;
-      height: 26px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .nav-item.active .nav-icon {
-      background: var(--accent-soft);
-    }
-
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { width: 34px; height: 26px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .nav-item.active .nav-icon { background: var(--accent-soft); }
     .nav-badge {
-      position: absolute;
-      top: 0;
-      right: 18%;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.6rem;
-      font-weight: 800;
-      min-width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
+      position: absolute; top: 0; right: 18%; background: #ef4444; color: #fff;
+      font-size: 0.6rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
 
-    /* Cards & Controls */
     .card {
       background: var(--surface);
       border: 1px solid var(--accent-border);
@@ -239,410 +169,129 @@
     }
 
     .section-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.9rem; font-weight: 800; color: var(--text);
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
     }
 
     label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted);
+      margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em;
     }
 
     input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 0.86rem;
-      margin-bottom: 8px;
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 9px 11px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-size: 0.86rem; margin-bottom: 8px; color: var(--text); outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #ffffff; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-weight: 800;
-      font-size: 0.83rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-decoration: none;
+      border: none; border-radius: 12px; padding: 10px 12px; font-weight: 800; font-size: 0.83rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none;
     }
+    .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14); }
+    .btn-success { background: #059669; color: #ffffff; }
+    .btn-outline { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .btn-outline.active { background: var(--accent); color: #ffffff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-xs { padding: 5px 9px; font-size: 0.73rem; border-radius: 9px; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-    }
-
-    .btn-success {
-      background: #059669;
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    .btn-outline.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .btn-xs {
-      padding: 5px 9px;
-      font-size: 0.73rem;
-      border-radius: 9px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
     .badge-paid { background: #dcfce7; color: #166534; }
     .badge-due { background: #fef3c7; color: #92400e; }
     .badge-rejected { background: #fee2e2; color: #b91c1c; }
 
     .alert-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .alert-info {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid var(--accent-border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      margin-bottom: 8px;
+      background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fde68a;
+      border-radius: 12px; padding: 8px 10px; font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
     }
 
     /* Lamp Login Stage */
     .lamp-stage {
       --lamp-on: 0;
       background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-      border-radius: 22px;
-      padding: 14px 12px 16px;
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px; padding: 14px 12px 16px; color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.12);
     }
-
-    .lamp-brand {
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .lamp-brand h1 {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .lamp-brand p {
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .lamp-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 6px;
-      user-select: none;
-    }
-
-    .lamp-svg {
-      width: 132px;
-      height: 136px;
-      overflow: visible;
-    }
-
-    .lamp-cone {
-      opacity: calc(0.9 * var(--lamp-on));
-      transition: opacity 0.3s ease;
-      pointer-events: auto;
-    }
-
-    .lamp-bulb {
-      opacity: var(--lamp-on);
-      transition: opacity 0.3s ease;
-    }
-
-    .lamp-cord {
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .lamp-cord.pulled {
-      transform: translateY(10px);
-    }
-
+    .lamp-brand { text-align: center; margin-bottom: 6px; }
+    .lamp-brand h1 { font-size: 1.25rem; font-weight: 900; color: #ffffff; }
+    .lamp-brand p { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: #cbd5e1; margin-top: 2px; }
+    .lamp-visual { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; user-select: none; }
+    .lamp-svg { width: 132px; height: 136px; overflow: visible; }
+    .lamp-cone { opacity: calc(0.9 * var(--lamp-on)); transition: opacity 0.3s ease; pointer-events: none; }
+    .lamp-bulb { opacity: var(--lamp-on); transition: opacity 0.3s ease; }
+    .lamp-cord { cursor: pointer; transition: transform 0.2s ease; }
+    .lamp-cord.pulled { transform: translateY(10px); }
     .lamp-guide-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 12px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      display: flex; align-items: center; gap: 8px; background: #ffffff; color: #0f172a;
+      border-radius: 12px; padding: 5px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
     }
-
     .lamp-card {
-      position: relative;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 20px;
-      padding: 15px 14px;
-      border: 2px solid transparent;
-      transition: opacity 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative; background: #ffffff; color: #0f172a; border-radius: 20px; padding: 15px 14px;
+      border: 2px solid transparent; transition: opacity 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
-
-    .lamp-card.locked {
-      opacity: 0.36;
-      filter: grayscale(0.6);
-      pointer-events: auto;
-    }
-
+    .lamp-card.locked { opacity: 0.42; filter: grayscale(0.5); }
     .lamp-card.lit {
-      opacity: 1;
-      filter: none;
-      pointer-events: auto;
-      border-color: var(--accent);
-      box-shadow:
-        0 -14px 34px -4px color-mix(in srgb, var(--accent) 45%, transparent),
-        0 14px 32px rgba(15, 23, 42, 0.28);
+      opacity: 1; filter: none; border-color: var(--accent);
+      box-shadow: 0 -14px 34px -4px color-mix(in srgb, var(--accent) 45%, transparent), 0 14px 32px rgba(15, 23, 42, 0.28);
     }
+    .lamp-card label { color: #334155; }
 
-    .lamp-card label {
-      color: #334155;
-    }
-
-    /* 3D Colorful Decor Hub Icons */
-    .hub-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    /* 3D Decor Hub Icons */
+    .hub-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .hub-3d-tile {
-      background: #ffffff;
-      border: 1.5px solid var(--accent-border);
-      border-radius: 18px;
-      padding: 10px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
+      background: #ffffff; border: 1.5px solid var(--accent-border); border-radius: 18px; padding: 10px 6px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
       box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08), inset 0 -3px 0 rgba(15, 23, 42, 0.08);
-      transition: transform 0.14s ease;
     }
-
-    .hub-3d-tile:active { transform: scale(0.95); }
     .hub-3d-tile.active { border-color: var(--accent); background: var(--accent-soft); }
-
     .icon-3d {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      color: #ffffff;
-      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+      width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; color: #ffffff; box-shadow: 0 8px 16px rgba(15, 23, 42, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
-
     .g-pink { background: linear-gradient(135deg, #f43f5e, #9333ea); }
     .g-blue { background: linear-gradient(135deg, #06b6d4, #2563eb); }
     .g-emerald { background: linear-gradient(135deg, #10b981, #0d9488); }
     .g-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
 
-    .sub-panel {
-      background: #ffffff;
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
+    .sub-panel { background: #ffffff; border: 1px solid var(--accent-border); border-radius: 18px; padding: 10px; margin-bottom: 10px; }
+    .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .sub-tile {
-      background: #f8fafc;
-      border: 1px solid var(--accent-border);
-      border-radius: 14px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: left;
-      cursor: pointer;
+      background: #f8fafc; border: 1px solid var(--accent-border); border-radius: 14px; padding: 8px;
+      display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
     }
+    .sub-tile.active { background: var(--accent-soft); border-color: var(--accent); }
 
-    .sub-tile.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .chip-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .chip-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .chip-strip::-webkit-scrollbar { display: none; }
-
     .chip {
-      flex-shrink: 0;
-      background: #ffffff;
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
+      flex-shrink: 0; background: #ffffff; color: var(--accent); border: 1px solid var(--accent-border);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
-
-    .chip.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
+    .chip.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
     .srv-card {
-      background: #ffffff;
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 11px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      background: #ffffff; border: 1px solid var(--accent-border); border-radius: 18px;
+      overflow: hidden; margin-bottom: 11px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
-
-    .srv-img-wrap {
-      position: relative;
-      height: 176px;
-      background: #0f172a;
-    }
-
-    .srv-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .srv-img-wrap { position: relative; height: 176px; background: #0f172a; }
+    .srv-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .srv-tag {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
+      position: absolute; top: 8px; left: 8px; background: rgba(15, 23, 42, 0.8); color: #fff;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     }
-
     .srv-body { padding: 12px; }
     .srv-title { font-size: 0.94rem; font-weight: 800; }
     .srv-price { font-size: 1.04rem; font-weight: 900; color: var(--accent); margin: 3px 0 6px; }
     .srv-details { font-size: 0.78rem; color: var(--muted); white-space: pre-line; margin-bottom: 9px; }
 
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-
-    .kpi-mini {
-      background: #ffffff;
-      border: 1px solid var(--accent-border);
-      border-radius: 14px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
+    .kpi-mini { background: #ffffff; border: 1px solid var(--accent-border); border-radius: 14px; padding: 8px 6px; text-align: center; }
     .kpi-mini span { display: block; font-size: 0.64rem; color: var(--muted); font-weight: 700; }
     .kpi-mini strong { font-size: 0.9rem; color: var(--accent); font-weight: 900; }
 
-    .split-box {
-      background: #f8fafc;
-      border: 1px solid var(--accent-border);
-      border-radius: 12px;
-      padding: 9px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-    }
-
-    .split-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 3px 0;
-      border-bottom: 1px dashed #cbd5e1;
-    }
+    .split-box { background: #f8fafc; border: 1px solid var(--accent-border); border-radius: 12px; padding: 9px; margin-bottom: 8px; font-size: 0.78rem; }
+    .split-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #cbd5e1; }
     .split-row:last-child { border-bottom: none; }
 
     .bar-row { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 0.74rem; }
@@ -651,78 +300,20 @@
     .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
     .bar-num { width: 70px; text-align: right; font-weight: 800; color: var(--accent); }
 
-    /* Modals */
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.85);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
     }
     .sheet-backdrop.open { display: flex; }
     .sheet-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 430px;
-      max-height: 90dvh;
-      border-radius: 22px 22px 0 0;
-      padding: 14px;
-      overflow-y: auto;
-      border-top: 4px solid var(--accent);
+      background: #ffffff; width: 100%; max-width: 430px; max-height: 90dvh;
+      border-radius: 22px 22px 0 0; padding: 14px; overflow-y: auto; border-top: 4px solid var(--accent);
     }
-    .sheet-img {
-      width: 100%;
-      max-height: 50vh;
-      object-fit: contain;
-      background: #0f172a;
-      border-radius: 12px;
-      margin: 8px 0;
-    }
-  
-    /* Restore smooth up/down touch scrolling on login screens & all views */
-    html, body {
-      height: auto !important;
-      min-height: 100dvh !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-      overscroll-behavior-y: contain !important;
-      -webkit-overflow-scrolling: touch !important;
-      touch-action: pan-y !important;
-      display: block !important;
-    }
-    .mobile-frame {
-      height: auto !important;
-      min-height: 100dvh !important;
-      max-height: none !important;
-      margin: 0 auto !important;
-      overflow: visible !important;
-    }
-    @media (min-width: 520px) {
-      .mobile-frame {
-        min-height: 820px !important;
-        border-radius: 28px !important;
-        border: 1px solid var(--accent-border) !important;
-        margin: 12px auto !important;
-      }
-    }
-    .app-body {
-      overflow: visible !important;
-      max-height: none !important;
-      padding-bottom: 84px !important;
-      touch-action: pan-y !important;
-    }
-    .bottom-nav {
-      position: sticky !important;
-      bottom: 0 !important;
-    }
-
+    .sheet-img { width: 100%; max-height: 50vh; object-fit: contain; background: #0f172a; border-radius: 12px; margin: 8px 0; }
   </style>
 </head>
 <body>
   <div class="mobile-frame">
-    <!-- HEADER -->
     <header class="app-header">
       <div class="brand-row">
         <div class="brand-avatar">🎉</div>
@@ -739,7 +330,6 @@
       </div>
     </header>
 
-    <!-- THEME PICKER BAR -->
     <div id="themeBar" class="theme-bar hidden">
       <button type="button" class="theme-swatch" data-theme="#4f46e5" style="background:#4f46e5;">Indigo</button>
       <button type="button" class="theme-swatch" data-theme="#0284c7" style="background:#0284c7;">Sky</button>
@@ -749,9 +339,8 @@
       <button type="button" class="theme-swatch" data-theme="#d97706" style="background:#d97706;">Gold</button>
     </div>
 
-    <!-- MAIN SCROLLABLE VIEWPORT -->
     <main class="app-body" id="appBody">
-      <!-- 1. CUSTOMER LOGIN (LAMP ROPE GATED) -->
+      <!-- CUSTOMER LOGIN -->
       <section id="customerLoginCard">
         <div class="lamp-stage" id="lampStage">
           <div class="lamp-brand">
@@ -783,7 +372,7 @@
             </div>
           </div>
 
-          <div class="lamp-card lit" id="lampLoginCard">
+          <div class="lamp-card locked" id="lampLoginCard">
             <div id="custLoginMsg" class="alert-warn hidden"></div>
             <label for="custName">Full Name</label>
             <input id="custName" type="text" placeholder="Enter your full name" />
@@ -800,18 +389,16 @@
         </div>
       </section>
 
-      <!-- 2. CUSTOMER APP -->
+      <!-- CUSTOMER APP -->
       <section id="customerView" class="hidden">
         <div id="custBalanceBanner" class="alert-warn hidden"></div>
 
-        <!-- Tab 1: Explore -->
         <div id="custTabExplore">
           <div style="margin-bottom:8px;">
             <div style="font-size:1.02rem; font-weight:900;">Welcome, <span id="custLabel"></span>!</div>
             <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">3D Decor Ranges &bull; Activities &bull; Flower Decor</div>
           </div>
 
-          <!-- 3 Main 3D Decor Icons -->
           <div class="hub-grid-3" id="hubMainGrid">
             <button type="button" class="hub-3d-tile active" data-hub="decorations">
               <span class="icon-3d g-pink">🎈</span>
@@ -830,7 +417,6 @@
             </button>
           </div>
 
-          <!-- Sub-Range Icons -->
           <div class="sub-panel" id="subHubPanel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
               <strong id="subHubTitle" style="font-size:0.82rem; color:var(--accent);">Decorations — Price Ranges</strong>
@@ -839,7 +425,6 @@
             <div class="sub-grid" id="subHubGrid"></div>
           </div>
 
-          <!-- Event Date, District, City & Slot -->
           <div class="card">
             <div class="section-title"><span>Event Date &amp; Venue</span><span class="badge">AP Only</span></div>
             <div class="row-2">
@@ -884,7 +469,6 @@
             </div>
           </div>
 
-          <!-- Category Chips -->
           <div class="chip-strip" id="categoryChips">
             <button type="button" class="chip active" data-cat="All">✨ All</button>
             <button type="button" class="chip" data-cat="Decorations">🎈 Decorations</button>
@@ -898,7 +482,6 @@
           <div id="packagesGrid"></div>
         </div>
 
-        <!-- Tab 2: Cart & E-Agreement -->
         <div id="custTabCart" class="hidden">
           <div class="card">
             <div class="section-title"><span>Cart &amp; 20% / 70% / 10% Plan</span></div>
@@ -916,7 +499,6 @@
           </div>
         </div>
 
-        <!-- Tab 3: My Events -->
         <div id="custTabBookings" class="hidden">
           <div class="card">
             <div class="section-title"><span>My Events &amp; Balances</span></div>
@@ -925,7 +507,7 @@
         </div>
       </section>
 
-      <!-- 3. ADMIN LOGIN -->
+      <!-- ADMIN LOGIN -->
       <section id="adminLoginCard" class="hidden">
         <div class="lamp-stage">
           <div class="lamp-brand">
@@ -946,7 +528,7 @@
         </div>
       </section>
 
-      <!-- 4. ADMIN APP -->
+      <!-- ADMIN APP -->
       <section id="adminView" class="hidden">
         <div id="adminTabBookings">
           <div class="kpi-row" id="adminKpiRow"></div>
@@ -1028,14 +610,12 @@
       </section>
     </main>
 
-    <!-- CUSTOMER BOTTOM NAV -->
     <nav id="customerBottomNav" class="bottom-nav hidden">
       <button type="button" class="nav-item active" data-cust-tab="explore"><span class="nav-icon">🏠</span><span>Explore</span></button>
       <button type="button" class="nav-item" data-cust-tab="cart"><span class="nav-icon">🛒</span><span>Cart</span><span id="cartBadge" class="nav-badge hidden">0</span></button>
       <button type="button" class="nav-item" data-cust-tab="bookings"><span class="nav-icon">📋</span><span>My Events</span><span id="dueBadge" class="nav-badge hidden">!</span></button>
     </nav>
 
-    <!-- ADMIN BOTTOM NAV -->
     <nav id="adminBottomNav" class="bottom-nav hidden">
       <button type="button" class="nav-item active" data-admin-tab="bookings"><span class="nav-icon">📅</span><span>Bookings</span></button>
       <button type="button" class="nav-item" data-admin-tab="services"><span class="nav-icon">🎨</span><span>Services</span></button>
@@ -1044,7 +624,6 @@
     </nav>
   </div>
 
-  <!-- PHOTO / HELP MODAL -->
   <div id="photoModal" class="sheet-backdrop">
     <div class="sheet-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1059,6 +638,10 @@
   <script>
     (function () {
       var KEY = 'partyhub_srevents_clean_v1';
+      var SESSION_KEY = 'partyhub_srevents_session_15m_v1';
+      var IDLE_MS = 15 * 60 * 1000;
+      var idleTimer = null;
+
       var districts = {
         'Annamayya District': ['Rayachoti', 'Madanapalle', 'Rajampeta', 'Pileru', 'Galiveedu', 'Lakkireddipalli', 'Kadiri Rd'],
         'Kadapa District': ['Kadapa City', 'Proddatur', 'Pulivendula', 'Jammalamadugu', 'Badvel', 'Mydukur']
@@ -1092,7 +675,7 @@
       };
 
       var defaults = {
-        settings: { phone: '9398934021', whatsapp: '919398934021', upi: 'partyhubsrevents@okaxis' },
+        settings: { phone: '9398934021', whatsapp: '919398934021', upi: 'partyhubsrevents@okaxis', zohoUrl: '/api/zoho-sync' },
         adminAuth: { username: 'admin', password: '2026' },
         services: [
           { id: 's1', category: 'Decorations', occasion: 'Birthday', title: '2D & 3D Theme Birthday Balloon Setup', price: 5500, photo: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85', details: '• 250 pastel & chrome balloons\n• 8x8 ft ring / cutout backdrop\n• LED lights & setup included' },
@@ -1113,7 +696,7 @@
           if (raw) {
             var p = JSON.parse(raw);
             return {
-              settings: p.settings || defaults.settings,
+              settings: Object.assign({}, defaults.settings, p.settings || {}),
               adminAuth: p.adminAuth || defaults.adminAuth,
               services: Array.isArray(p.services) && p.services.length ? p.services : defaults.services,
               bookings: Array.isArray(p.bookings) ? p.bookings : defaults.bookings
@@ -1125,17 +708,51 @@
 
       var store = loadStore();
       var state = {
-        screen: 'customerLogin', // customerLogin | customerApp | adminLogin | adminApp
+        screen: 'customerLogin',
         customer: { name: '', phone: '' },
         hub: 'decorations',
         subFilter: null,
         category: 'All',
         slot: '',
+        custTab: 'explore',
+        adminTab: 'bookings',
         cart: []
       };
 
       function saveStore() {
         try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+      }
+
+      function saveSession() {
+        if (state.screen !== 'customerApp' && state.screen !== 'adminApp') return;
+        try {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            screen: state.screen,
+            customer: state.customer,
+            custTab: state.custTab,
+            adminTab: state.adminTab,
+            cart: state.cart,
+            lastActive: Date.now()
+          }));
+        } catch (e) {}
+      }
+
+      function clearSession() {
+        if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+      }
+
+      function touchSession(force) {
+        if (state.screen !== 'customerApp' && state.screen !== 'adminApp') return;
+        if (force) saveSession();
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () {
+          clearSession();
+          state.cart = [];
+          showScreen('customerLogin');
+          var msg = document.getElementById('custLoginMsg');
+          if (msg) { msg.textContent = 'Logged out automatically after 15 minutes of inactivity.'; msg.classList.remove('hidden'); }
+        }, IDLE_MS);
       }
 
       function esc(s) {
@@ -1156,12 +773,10 @@
         r.setProperty('--accent', hex);
         r.setProperty('--accent-soft', p.soft);
         r.setProperty('--accent-border', p.border);
-        r.setProperty('--bg-page', p.soft);
         r.setProperty('--bg-app', p.bg);
         try { localStorage.setItem('partyhub_theme', hex); } catch (e) {}
       }
 
-      // Exclusive view switcher — NEVER mixes screens
       function showScreen(name) {
         state.screen = name;
         document.getElementById('customerLoginCard').classList.toggle('hidden', name !== 'customerLogin');
@@ -1174,7 +789,33 @@
 
         document.getElementById('adminBtn').classList.toggle('hidden', name !== 'customerLogin');
         document.getElementById('logoutBtn').classList.toggle('hidden', name === 'customerLogin' || name === 'adminLogin');
-        document.getElementById('appBody').scrollTop = 0;
+        window.scrollTo(0, 0);
+        if (name === 'customerApp' || name === 'adminApp') touchSession(true);
+      }
+
+      function setCustTab(t) {
+        state.custTab = t;
+        document.getElementById('custTabExplore').classList.toggle('hidden', t !== 'explore');
+        document.getElementById('custTabCart').classList.toggle('hidden', t !== 'cart');
+        document.getElementById('custTabBookings').classList.toggle('hidden', t !== 'bookings');
+        document.querySelectorAll('#customerBottomNav .nav-item').forEach(function (n) {
+          n.classList.toggle('active', n.getAttribute('data-cust-tab') === t);
+        });
+        window.scrollTo(0, 0);
+        touchSession(true);
+      }
+
+      function setAdminTab(t) {
+        state.adminTab = t;
+        document.getElementById('adminTabBookings').classList.toggle('hidden', t !== 'bookings');
+        document.getElementById('adminTabServices').classList.toggle('hidden', t !== 'services');
+        document.getElementById('adminTabAnalytics').classList.toggle('hidden', t !== 'analytics');
+        document.getElementById('adminTabSettings').classList.toggle('hidden', t !== 'settings');
+        document.querySelectorAll('#adminBottomNav .nav-item').forEach(function (n) {
+          n.classList.toggle('active', n.getAttribute('data-admin-tab') === t);
+        });
+        window.scrollTo(0, 0);
+        touchSession(true);
       }
 
       function populateCities() {
@@ -1235,11 +876,7 @@
 
         var box = document.getElementById('cartBox');
         var ck = document.getElementById('checkoutBox');
-        if (!state.cart.length) {
-          box.textContent = 'Your cart is empty.';
-          ck.classList.add('hidden');
-          return;
-        }
+        if (!state.cart.length) { box.textContent = 'Your cart is empty.'; ck.classList.add('hidden'); return; }
         var city = document.getElementById('filterCity').value || 'Rayachoti';
         var isLocal = (city === 'Rayachoti' || city === 'Madanapalle');
         document.getElementById('travelZoneSelect').innerHTML = isLocal
@@ -1249,9 +886,7 @@
         var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);
         var tFee = Number(document.getElementById('travelZoneSelect').value || 0);
         var tot = sub + tFee;
-        var p20 = Math.round(tot * 0.2);
-        var p70 = Math.round(tot * 0.7);
-        var p10 = tot - p20 - p70;
+        var p20 = Math.round(tot * 0.2), p70 = Math.round(tot * 0.7), p10 = tot - p20 - p70;
 
         box.innerHTML = state.cart.map(function (it, idx) {
           return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #cbd5e1;">' +
@@ -1266,6 +901,7 @@
           '<div class="split-row"><span>10% Finish</span><strong>₹' + p10.toLocaleString('en-IN') + '</strong></div>';
         if (!document.getElementById('initialPaidInput').value) document.getElementById('initialPaidInput').value = p20;
         ck.classList.remove('hidden');
+        saveSession();
       }
 
       function renderMyBookings() {
@@ -1274,12 +910,8 @@
         var dueTotal = mine.reduce(function (a, b) { return a + Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0)); }, 0);
         document.getElementById('dueBadge').classList.toggle('hidden', dueTotal === 0);
         var banner = document.getElementById('custBalanceBanner');
-        if (dueTotal > 0) {
-          banner.classList.remove('hidden');
-          banner.innerHTML = '⏰ Balance Due: <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong>';
-        } else {
-          banner.classList.add('hidden');
-        }
+        if (dueTotal > 0) { banner.classList.remove('hidden'); banner.innerHTML = '⏰ Balance Due: <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong>'; }
+        else { banner.classList.add('hidden'); }
         var box = document.getElementById('myBookingsBox');
         if (!mine.length) { box.textContent = 'No confirmed bookings yet.'; return; }
         box.innerHTML = mine.map(function (b) {
@@ -1306,10 +938,7 @@
           var st = b.payReqStatus || 'pending';
           var stBadge = st === 'accepted' ? '<span class="badge badge-paid">Accepted</span>' : (st === 'rejected' ? '<span class="badge badge-rejected">Rejected</span>' : '<span class="badge badge-due">Pending Request</span>');
           return '<div class="card">' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">' +
-              '<strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' +
-              stBadge +
-            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;"><strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' + stBadge + '</div>' +
             '<div class="split-box" style="margin-top:6px;">' +
               '<div class="split-row"><span>Date &amp; Slot</span><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot || 'Morning') + ' (' + esc(b.exactTime || '') + ')</strong></div>' +
               '<div class="split-row"><span>Location</span><strong>' + esc(b.city || '') + ', ' + esc(b.district || '') + '</strong></div>' +
@@ -1354,19 +983,17 @@
         document.getElementById('monthlyBars').innerHTML = bars || 'No data';
       }
 
-      // Wire Theme
+      // Theme
       var savedTheme = '#4f46e5';
       try { savedTheme = localStorage.getItem('partyhub_theme') || '#4f46e5'; } catch (e) {}
       applyTheme(savedTheme);
-      document.getElementById('themeBtn').addEventListener('click', function () {
-        document.getElementById('themeBar').classList.toggle('hidden');
-      });
+      document.getElementById('themeBtn').addEventListener('click', function () { document.getElementById('themeBar').classList.toggle('hidden'); });
       document.getElementById('themeBar').addEventListener('click', function (e) {
         var sw = e.target.closest('[data-theme]');
         if (sw) { applyTheme(sw.getAttribute('data-theme')); document.getElementById('themeBar').classList.add('hidden'); }
       });
 
-      // Wire Lamp Rope Gate
+      // Lamp
       var lampLit = false;
       function toggleLamp() {
         lampLit = !lampLit;
@@ -1401,59 +1028,40 @@
         document.getElementById('custLabel').textContent = state.customer.name;
         populateCities();
         if (!document.getElementById('bookingDate').value) document.getElementById('bookingDate').value = new Date().toISOString().slice(0, 10);
-        renderSubHub();
-        renderPackages();
-        renderCart();
-        renderMyBookings();
+        renderSubHub(); renderPackages(); renderCart(); renderMyBookings();
         showScreen('customerApp');
       });
 
       // Admin Login
       document.getElementById('adminBtn').addEventListener('click', function () { showScreen('adminLogin'); });
       document.getElementById('backToCustBtn').addEventListener('click', function () { showScreen('customerLogin'); });
-
       document.getElementById('doAdminLoginBtn').addEventListener('click', function () {
         var u = document.getElementById('adminUser').value.trim() || 'admin';
         var p = document.getElementById('adminPin').value.trim();
         if (u.toLowerCase() !== store.adminAuth.username.toLowerCase() || p !== store.adminAuth.password) {
-          alert('Invalid admin login (default: admin / 2026)');
-          return;
+          alert('Invalid admin login (default: admin / 2026)'); return;
         }
         document.getElementById('cfgPhone').value = store.settings.phone;
         document.getElementById('cfgWhatsapp').value = store.settings.whatsapp;
         document.getElementById('cfgUpi').value = store.settings.upi;
-        if (document.getElementById('cfgZohoUrl')) document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';
+        document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';
         renderAdmin();
         showScreen('adminApp');
       });
       document.getElementById('logoutBtn').addEventListener('click', function () {
+        clearSession();
         state.cart = [];
         showScreen('customerLogin');
       });
 
-      // Customer Tabs
+      // Tabs
       document.getElementById('customerBottomNav').addEventListener('click', function (e) {
         var b = e.target.closest('[data-cust-tab]');
-        if (!b) return;
-        var t = b.getAttribute('data-cust-tab');
-        document.getElementById('custTabExplore').classList.toggle('hidden', t !== 'explore');
-        document.getElementById('custTabCart').classList.toggle('hidden', t !== 'cart');
-        document.getElementById('custTabBookings').classList.toggle('hidden', t !== 'bookings');
-        document.querySelectorAll('#customerBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });
-        document.getElementById('appBody').scrollTop = 0;
+        if (b) setCustTab(b.getAttribute('data-cust-tab'));
       });
-
-      // Admin Tabs
       document.getElementById('adminBottomNav').addEventListener('click', function (e) {
         var b = e.target.closest('[data-admin-tab]');
-        if (!b) return;
-        var t = b.getAttribute('data-admin-tab');
-        document.getElementById('adminTabBookings').classList.toggle('hidden', t !== 'bookings');
-        document.getElementById('adminTabServices').classList.toggle('hidden', t !== 'services');
-        document.getElementById('adminTabAnalytics').classList.toggle('hidden', t !== 'analytics');
-        document.getElementById('adminTabSettings').classList.toggle('hidden', t !== 'settings');
-        document.querySelectorAll('#adminBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });
-        document.getElementById('appBody').scrollTop = 0;
+        if (b) setAdminTab(b.getAttribute('data-admin-tab'));
       });
 
       // Hub & Filters
@@ -1462,25 +1070,20 @@
         if (!t) return;
         state.hub = t.getAttribute('data-hub');
         state.subFilter = null;
-        renderSubHub();
-        renderPackages();
+        renderSubHub(); renderPackages();
       });
       document.getElementById('subHubGrid').addEventListener('click', function (e) {
         var t = e.target.closest('[data-sub]');
         if (!t) return;
         var id = t.getAttribute('data-sub');
-        var h = HUBS[state.hub];
-        state.subFilter = h.subs.find(function (x) { return x.id === id; }) || null;
+        state.subFilter = HUBS[state.hub].subs.find(function (x) { return x.id === id; }) || null;
         if (state.subFilter) state.category = state.subFilter.cat;
-        renderSubHub();
-        renderPackages();
+        renderSubHub(); renderPackages();
       });
       document.getElementById('showAllHubBtn').addEventListener('click', function () {
-        state.subFilter = null;
-        state.category = 'All';
+        state.subFilter = null; state.category = 'All';
         document.getElementById('filterOccasion').value = 'All';
-        renderSubHub();
-        renderPackages();
+        renderSubHub(); renderPackages();
       });
       document.getElementById('filterDistrict').addEventListener('change', populateCities);
       document.getElementById('filterOccasion').addEventListener('change', renderPackages);
@@ -1492,22 +1095,19 @@
         renderPackages();
       });
       document.getElementById('slotMorningBtn').addEventListener('click', function () {
-        state.slot = 'Morning';
-        document.getElementById('customTimeBox').classList.remove('hidden');
-        document.getElementById('customExactTime').value = '10:00';
+        state.slot = 'Morning'; document.getElementById('customTimeBox').classList.remove('hidden'); document.getElementById('customExactTime').value = '10:00';
       });
       document.getElementById('slotAfternoonBtn').addEventListener('click', function () {
-        state.slot = 'Afternoon';
-        document.getElementById('customTimeBox').classList.remove('hidden');
-        document.getElementById('customExactTime').value = '14:30';
+        state.slot = 'Afternoon'; document.getElementById('customTimeBox').classList.remove('hidden'); document.getElementById('customExactTime').value = '14:30';
       });
 
       // Delegated Actions
       document.addEventListener('click', function (e) {
+        touchSession(false);
         var add = e.target.closest('[data-add]');
         if (add) {
           var s = store.services.find(function (x) { return x.id === add.getAttribute('data-add'); });
-          if (s) { state.cart.push(s); renderCart(); document.querySelector('[data-cust-tab="cart"]').click(); }
+          if (s) { state.cart.push(s); renderCart(); setCustTab('cart'); }
           return;
         }
         var rm = e.target.closest('[data-rm]');
@@ -1524,27 +1124,29 @@
           return;
         }
         var acc = e.target.closest('[data-accept-pay]');
-        if (acc) {
-          var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); });
-          if (bk) { bk.payReqStatus = 'accepted'; saveStore(); renderAdmin(); alert('Payment request accepted.'); }
-          return;
-        }
+        if (acc) { var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); }); if (bk) { bk.payReqStatus = 'accepted'; saveStore(); renderAdmin(); alert('Payment request accepted.'); } return; }
         var rej = e.target.closest('[data-reject-pay]');
-        if (rej) {
-          var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); });
-          if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); }
-          return;
-        }
+        if (rej) { var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); }); if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); } return; }
         var mp = e.target.closest('[data-mark-paid]');
-        if (mp) {
-          var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); });
-          if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); }
-        }
+        if (mp) { var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); }); if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); } return; }
         var del = e.target.closest('[data-del-srv]');
-        if (del) {
-          store.services = store.services.filter(function (x) { return x.id !== del.getAttribute('data-del-srv'); });
-          saveStore();
-          renderAdmin();
+        if (del) { store.services = store.services.filter(function (x) { return x.id !== del.getAttribute('data-del-srv'); }); saveStore(); renderAdmin(); return; }
+        var ed = e.target.closest('[data-edit-srv]');
+        if (ed) {
+          var esrv = store.services.find(function (x) { return x.id === ed.getAttribute('data-edit-srv'); });
+          if (!esrv) return;
+          document.getElementById('editServiceId').value = esrv.id;
+          document.getElementById('srvTitle').value = esrv.title;
+          var sel = document.getElementById('srvCategory');
+          var exists = Array.from(sel.options).some(function (o) { return o.value === esrv.category; });
+          if (exists) { sel.value = esrv.category; document.getElementById('customCatWrap').classList.add('hidden'); }
+          else { sel.value = '__CUSTOM__'; document.getElementById('customCatWrap').classList.remove('hidden'); document.getElementById('srvCustomCategory').value = esrv.category; }
+          document.getElementById('srvPrice').value = esrv.price;
+          document.getElementById('srvPhoto').value = esrv.photo;
+          document.getElementById('srvDetails').value = esrv.details;
+          document.getElementById('saveSrvBtn').textContent = 'Update Service';
+          document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
+          window.scrollTo(0, 0);
         }
       });
 
@@ -1566,20 +1168,43 @@
           slot: state.slot || 'Morning',
           exactTime: document.getElementById('customExactTime').value || '10:00',
           items: state.cart.slice(),
-          totalPrice: tot,
-          paidAmount: paid,
-          eSign: es,
-          payReqStatus: 'pending'
+          totalPrice: tot, paidAmount: paid, eSign: es, payReqStatus: 'pending'
         });
         saveStore();
         state.cart = [];
         document.getElementById('customerESign').value = '';
-        renderCart();
-        renderMyBookings();
-        document.querySelector('[data-cust-tab="bookings"]').click();
+        renderCart(); renderMyBookings(); setCustTab('bookings');
         alert('Booking confirmed!');
       });
 
+      document.getElementById('srvCategory').addEventListener('change', function () {
+        document.getElementById('customCatWrap').classList.toggle('hidden', this.value !== '__CUSTOM__');
+      });
+      document.getElementById('cancelSrvEditBtn').addEventListener('click', function () {
+        document.getElementById('addServiceForm').reset();
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('saveSrvBtn').textContent = 'Save Service';
+        this.classList.add('hidden');
+        document.getElementById('customCatWrap').classList.add('hidden');
+      });
+      document.getElementById('srvPhotoFile').addEventListener('change', function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var c = document.createElement('canvas');
+            var maxD = 1000, w = img.width, h = img.height;
+            if (w > maxD || h > maxD) { if (w > h) { h = Math.round(h * maxD / w); w = maxD; } else { w = Math.round(w * maxD / h); h = maxD; } }
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      });
       document.getElementById('addServiceForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var editId = document.getElementById('editServiceId').value;
@@ -1588,8 +1213,7 @@
         var payload = {
           id: editId || ('s_' + Date.now()),
           title: document.getElementById('srvTitle').value.trim(),
-          category: cat,
-          occasion: 'Birthday',
+          category: cat, occasion: 'Birthday',
           price: Number(document.getElementById('srvPrice').value || 0),
           photo: document.getElementById('srvPhoto').value.trim() || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85',
           details: document.getElementById('srvDetails').value.trim()
@@ -1597,9 +1221,7 @@
         if (editId) {
           var idx = store.services.findIndex(function (x) { return x.id === editId; });
           if (idx !== -1) store.services[idx] = payload;
-        } else {
-          store.services.unshift(payload);
-        }
+        } else { store.services.unshift(payload); }
         saveStore();
         e.target.reset();
         document.getElementById('editServiceId').value = '';
@@ -1609,39 +1231,31 @@
         renderAdmin();
       });
 
+      document.getElementById('openZohoLinkBtn').addEventListener('click', function () {
+        var zUrl = document.getElementById('cfgZohoUrl').value.trim() || store.settings.zohoUrl || 'https://www.zoho.com/in/billing/';
+        if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
+        window.open(zUrl, '_blank', 'noopener');
+      });
       document.getElementById('saveSettingsBtn').addEventListener('click', function () {
         store.settings.phone = document.getElementById('cfgPhone').value.trim();
         store.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
         store.settings.upi = document.getElementById('cfgUpi').value.trim();
-        if (document.getElementById('cfgZohoUrl')) store.settings.zohoUrl = document.getElementById('cfgZohoUrl').value.trim();
+        store.settings.zohoUrl = document.getElementById('cfgZohoUrl').value.trim();
         saveStore();
         alert('Settings saved.');
       });
-
       document.getElementById('exportBtn').addEventListener('click', function () {
         var blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'partyhub_backup.json';
-        a.click();
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'partyhub_backup.json'; a.click();
       });
-
       document.getElementById('importInput').addEventListener('change', function (e) {
-        var f = e.target.files && e.target.files[0];
-        if (!f) return;
+        var f = e.target.files && e.target.files[0]; if (!f) return;
         var r = new FileReader();
-        r.onload = function (ev) {
-          try { store = JSON.parse(ev.target.result); saveStore(); renderAdmin(); alert('Restored.'); } catch (err) { alert('Invalid JSON'); }
-        };
+        r.onload = function (ev) { try { store = JSON.parse(ev.target.result); saveStore(); renderAdmin(); alert('Restored.'); } catch (err) { alert('Invalid JSON'); } };
         r.readAsText(f);
       });
-
       document.getElementById('adminDateFilter').addEventListener('change', renderAdmin);
-      document.getElementById('clearAdminDateBtn').addEventListener('click', function () {
-        document.getElementById('adminDateFilter').value = '';
-        renderAdmin();
-      });
-
+      document.getElementById('clearAdminDateBtn').addEventListener('click', function () { document.getElementById('adminDateFilter').value = ''; renderAdmin(); });
       document.getElementById('helpBtn').addEventListener('click', function () {
         document.getElementById('modalTitle').textContent = 'PartyHub - SR Events Help Desk';
         document.getElementById('modalImg').style.display = 'none';
@@ -1653,149 +1267,44 @@
         document.getElementById('modalImg').style.display = 'block';
       });
 
-      // Zoho link opener
-      var zohoBtn = document.getElementById('openZohoLinkBtn');
-      if (zohoBtn) {
-        zohoBtn.addEventListener('click', function () {
-          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';
-          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
-          window.open(zUrl, '_blank', 'noopener');
-        });
+      // Restore session across page refresh (15-min inactivity auto-logout)
+      function restoreSession() {
+        try {
+          var raw = localStorage.getItem(SESSION_KEY);
+          if (!raw) { showScreen('customerLogin'); return; }
+          var s = JSON.parse(raw);
+          if (!s || !s.screen || !s.lastActive || (Date.now() - s.lastActive >= IDLE_MS)) {
+            clearSession(); showScreen('customerLogin'); return;
+          }
+          state.cart = Array.isArray(s.cart) ? s.cart : [];
+          if (s.screen === 'customerApp' && s.customer && s.customer.phone) {
+            state.customer = s.customer;
+            document.getElementById('custLabel').textContent = state.customer.name;
+            populateCities();
+            if (!document.getElementById('bookingDate').value) document.getElementById('bookingDate').value = new Date().toISOString().slice(0, 10);
+            renderSubHub(); renderPackages(); renderCart(); renderMyBookings();
+            showScreen('customerApp');
+            setCustTab(s.custTab || 'explore');
+          } else if (s.screen === 'adminApp') {
+            document.getElementById('cfgPhone').value = store.settings.phone;
+            document.getElementById('cfgWhatsapp').value = store.settings.whatsapp;
+            document.getElementById('cfgUpi').value = store.settings.upi;
+            document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';
+            renderAdmin();
+            showScreen('adminApp');
+            setAdminTab(s.adminTab || 'bookings');
+          } else {
+            showScreen('customerLogin');
+          }
+        } catch (e) { showScreen('customerLogin'); }
       }
 
-      // Custom category toggle
-      var srvCatEl = document.getElementById('srvCategory');
-      if (srvCatEl) {
-        srvCatEl.addEventListener('change', function () {
-          var wrap = document.getElementById('customCatWrap');
-          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');
-        });
-      }
-
-      // Cancel edit
-      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');
-      if (cancelEditBtn) {
-        cancelEditBtn.addEventListener('click', function () {
-          document.getElementById('addServiceForm').reset();
-          document.getElementById('editServiceId').value = '';
-          document.getElementById('saveSrvBtn').textContent = 'Save Service';
-          cancelEditBtn.classList.add('hidden');
-          document.getElementById('customCatWrap').classList.add('hidden');
-        });
-      }
-
-      // Photo file compression to data URL
-      var srvFileEl = document.getElementById('srvPhotoFile');
-      if (srvFileEl) {
-        srvFileEl.addEventListener('change', function () {
-          var f = srvFileEl.files && srvFileEl.files[0];
-          if (!f) return;
-          var r = new FileReader();
-          r.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var c = document.createElement('canvas');
-              var maxD = 1000, w = img.width, h = img.height;
-              if (w > maxD || h > maxD) {
-                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }
-                else { w = Math.round(w * maxD / h); h = maxD; }
-              }
-              c.width = w; c.height = h;
-              c.getContext('2d').drawImage(img, 0, 0, w, h);
-              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
-            };
-            img.src = ev.target.result;
-          };
-          r.readAsDataURL(f);
-        });
-      }
-
-      // Edit service delegation & save update support
-      document.addEventListener('click', function (e) {
-        var ed = e.target.closest('[data-edit-srv]');
-        if (!ed) return;
-        var id = ed.getAttribute('data-edit-srv');
-        var s = store.services.find(function (x) { return x.id === id; });
-        if (!s) return;
-        document.getElementById('editServiceId').value = s.id;
-        document.getElementById('srvTitle').value = s.title;
-        var sel = document.getElementById('srvCategory');
-        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });
-        if (exists) {
-          sel.value = s.category;
-          document.getElementById('customCatWrap').classList.add('hidden');
-        } else {
-          sel.value = '__CUSTOM__';
-          document.getElementById('customCatWrap').classList.remove('hidden');
-          document.getElementById('srvCustomCategory').value = s.category;
-        }
-        document.getElementById('srvPrice').value = s.price;
-        document.getElementById('srvPhoto').value = s.photo;
-        document.getElementById('srvDetails').value = s.details;
-        document.getElementById('saveSrvBtn').textContent = 'Update Service';
-        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
-        document.getElementById('appBody').scrollTop = 0;
+      ['click', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
+        document.addEventListener(ev, function () { touchSession(false); }, { passive: true });
       });
 
-      showScreen('customerLogin');
-})();
+      restoreSession();
+    })();
   </script>
-
-<style>
-  html, body, .mobile-frame, #appBody {
-    pointer-events: auto !important;
-    touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  .sheet-backdrop:not(.open) {
-    display: none !important;
-    pointer-events: none !important;
-  }
-</style>
-
-
-<style id="partyhub-final-scroll-fix">
-  html, body, .mobile-frame, #appBody, section, .card, .lamp-stage, .lamp-card, button, input, select, textarea {
-    pointer-events: auto !important;
-  }
-  html, body {
-    height: auto !important;
-    min-height: 100vh !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior-y: contain !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-y !important;
-    display: block !important;
-  }
-  .mobile-frame {
-    width: 100% !important;
-    max-width: 430px !important;
-    height: auto !important;
-    min-height: 100vh !important;
-    max-height: none !important;
-    margin: 0 auto !important;
-    overflow: visible !important;
-  }
-  #appBody {
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding-bottom: 90px !important;
-  }
-  .sheet-backdrop:not(.open) {
-    display: none !important;
-    pointer-events: none !important;
-  }
-</style>
-<script>
-  (function () {
-    // Safety net: if a page is opened from cache with a stuck backdrop, close it
-    var modal = document.getElementById('photoModal');
-    if (modal && !modal.classList.contains('open')) modal.style.display = 'none';
-    // Lamp starts ready to toggle via cord/guide pill
-  })();
-</script>
-
 </body>
 </html>
