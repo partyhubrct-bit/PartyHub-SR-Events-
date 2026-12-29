@@ -1139,7 +1139,607 @@
       }
 
       function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');\n      }\n\n      function applyTheme(hex) {\n        var map = {\n          '#4f46e5': { soft: '#eef2ff', border: '#c7d2fe', bg: '#f6f7fb' },\n          '#0284c7': { soft: '#e0f2fe', border: '#bae6fd', bg: '#f0f9ff' },\n          '#059669': { soft: '#ecfdf5', border: '#a7f3d0', bg: '#f2fcf8' },\n          '#e11d48': { soft: '#ffe4e6', border: '#fecdd3', bg: '#fff5f7' },\n          '#7c3aed': { soft: '#f3e8ff', border: '#ddd6fe', bg: '#faf5ff' },\n          '#d97706': { soft: '#fef3c7', border: '#fde68a', bg: '#fffbeb' }\n        };\n        var p = map[hex] || map['#4f46e5'];\n        var r = document.documentElement.style;\n        r.setProperty('--accent', hex);\n        r.setProperty('--accent-soft', p.soft);\n        r.setProperty('--accent-border', p.border);\n        r.setProperty('--bg-page', p.soft);\n        r.setProperty('--bg-app', p.bg);\n        try { localStorage.setItem('partyhub_theme', hex); } catch (e) {}\n      }\n\n      // Exclusive view switcher — NEVER mixes screens\n      function showScreen(name) {\n        state.screen = name;\n        document.getElementById('customerLoginCard').classList.toggle('hidden', name !== 'customerLogin');\n        document.getElementById('customerView').classList.toggle('hidden', name !== 'customerApp');\n        document.getElementById('adminLoginCard').classList.toggle('hidden', name !== 'adminLogin');\n        document.getElementById('adminView').classList.toggle('hidden', name !== 'adminApp');\n\n        document.getElementById('customerBottomNav').classList.toggle('hidden', name !== 'customerApp');\n        document.getElementById('adminBottomNav').classList.toggle('hidden', name !== 'adminApp');\n\n        document.getElementById('adminBtn').classList.toggle('hidden', name !== 'customerLogin');\n        document.getElementById('logoutBtn').classList.toggle('hidden', name === 'customerLogin' || name === 'adminLogin');\n        document.getElementById('appBody').scrollTop = 0;\n      }\n\n      function populateCities() {\n        var d = document.getElementById('filterDistrict').value;\n        var list = districts[d] || [];\n        document.getElementById('filterCity').innerHTML = list.map(function (c) {\n          return '<option value="' + esc(c) + '">' + esc(c) + '</option>';\n        }).join('');\n      }\n\n      function renderSubHub() {\n        var h = HUBS[state.hub] || HUBS.decorations;\n        document.getElementById('subHubTitle').textContent = h.title;\n        document.querySelectorAll('#hubMainGrid .hub-3d-tile').forEach(function (el) {\n          el.classList.toggle('active', el.getAttribute('data-hub') === state.hub);\n        });\n        document.getElementById('subHubGrid').innerHTML = h.subs.map(function (s) {\n          var act = state.subFilter && state.subFilter.id === s.id;\n          return '<button type="button" class="sub-tile' + (act ? ' active' : '') + '" data-sub="' + s.id + '">' +\n            '<span class="icon-3d ' + s.g + '" style="width:34px;height:34px;font-size:1rem;border-radius:11px;">' + s.ico + '</span>' +\n            '<div><div style="font-size:0.74rem;font-weight:800;">' + esc(s.name) + '</div><div style="font-size:0.62rem;color:var(--muted);">' + esc(s.desc) + '</div></div>' +\n            '</button>';\n        }).join('');\n      }\n\n      function renderPackages() {\n        var occ = document.getElementById('filterOccasion').value;\n        var items = store.services.filter(function (s) {\n          if (state.category !== 'All' && s.category !== state.category) return false;\n          if (occ !== 'All' && s.occasion && s.occasion !== occ) return false;\n          if (state.subFilter) {\n            var p = Number(s.price || 0);\n            if (p < state.subFilter.min || p > state.subFilter.max) return false;\n            if (state.subFilter.kw && (s.title + ' ' + s.details).toLowerCase().indexOf(state.subFilter.kw) === -1) return false;\n          }\n          return true;\n        });\n\n        var grid = document.getElementById('packagesGrid');\n        if (!items.length) {\n          grid.innerHTML = '<div class="card" style="text-align:center;">No packages match. Tap Show All.</div>';\n          return;\n        }\n        grid.innerHTML = items.map(function (s) {\n          return '<div class="srv-card">' +\n            '<div class="srv-img-wrap" data-photo="' + s.id + '"><img src="' + s.photo + '" alt="" /><span class="srv-tag">' + esc(s.category) + '</span></div>' +\n            '<div class="srv-body"><div class="srv-title">' + esc(s.title) + '</div>' +\n            '<div class="srv-price">₹' + Number(s.price).toLocaleString('en-IN') + '</div>' +\n            '<div class="srv-details">' + esc(s.details) + '</div>' +\n            '<button type="button" class="btn btn-primary" style="width:100%;" data-add="' + s.id + '">+ Add to Cart</button></div></div>';\n        }).join('');\n      }\n\n      function renderCart() {\n        var badge = document.getElementById('cartBadge');\n        badge.textContent = String(state.cart.length);\n        badge.classList.toggle('hidden', state.cart.length === 0);\n\n        var box = document.getElementById('cartBox');\n        var ck = document.getElementById('checkoutBox');\n        if (!state.cart.length) {\n          box.textContent = 'Your cart is empty.';\n          ck.classList.add('hidden');\n          return;\n        }\n        var city = document.getElementById('filterCity').value || 'Rayachoti';\n        var isLocal = (city === 'Rayachoti' || city === 'Madanapalle');\n        document.getElementById('travelZoneSelect').innerHTML = isLocal\n          ? '<option value="0">Local Area (' + esc(city) + ') — Free (₹0)</option>'\n          : '<option value="500">Outstation (15–30 km) — +₹500</option><option value="1200">Outstation (30–75 km) — +₹1,200</option>';\n\n        var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);\n        var tFee = Number(document.getElementById('travelZoneSelect').value || 0);\n        var tot = sub + tFee;\n        var p20 = Math.round(tot * 0.2);\n        var p70 = Math.round(tot * 0.7);\n        var p10 = tot - p20 - p70;\n\n        box.innerHTML = state.cart.map(function (it, idx) {\n          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #cbd5e1;">' +\n            '<span><strong>' + esc(it.title) + '</strong> — ₹' + Number(it.price).toLocaleString('en-IN') + '</span>' +\n            '<button type="button" class="btn btn-danger btn-xs" data-rm="' + idx + '">✕</button></div>';\n        }).join('');\n\n        document.getElementById('paymentSplitBox').innerHTML =\n          '<div class="split-row"><span>Total</span><strong>₹' + tot.toLocaleString('en-IN') + '</strong></div>' +\n          '<div class="split-row"><span>20% Advance</span><strong>₹' + p20.toLocaleString('en-IN') + '</strong></div>' +\n          '<div class="split-row"><span>70% Setup</span><strong>₹' + p70.toLocaleString('en-IN') + '</strong></div>' +\n          '<div class="split-row"><span>10% Finish</span><strong>₹' + p10.toLocaleString('en-IN') + '</strong></div>';\n        if (!document.getElementById('initialPaidInput').value) document.getElementById('initialPaidInput').value = p20;\n        ck.classList.remove('hidden');\n      }\n\n      function renderMyBookings() {\n        var phone = state.customer.phone;\n        var mine = store.bookings.filter(function (b) { return b.customerPhone === phone; });\n        var dueTotal = mine.reduce(function (a, b) { return a + Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0)); }, 0);\n        document.getElementById('dueBadge').classList.toggle('hidden', dueTotal === 0);\n        var banner = document.getElementById('custBalanceBanner');\n        if (dueTotal > 0) {\n          banner.classList.remove('hidden');\n          banner.innerHTML = '⏰ Balance Due: <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong>';\n        } else {\n          banner.classList.add('hidden');\n        }\n        var box = document.getElementById('myBookingsBox');\n        if (!mine.length) { box.textContent = 'No confirmed bookings yet.'; return; }\n        box.innerHTML = mine.map(function (b) {\n          var bal = Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));\n          return '<div class="split-box"><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot) + ' (' + esc(b.exactTime) + ')</strong><br />' +\n            esc(b.city) + ' — Total ₹' + Number(b.totalPrice).toLocaleString('en-IN') + ' | Paid ₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' | Bal ₹' + bal.toLocaleString('en-IN') +\n            '<br /><span class="badge">' + esc(b.payReqStatus || 'pending') + '</span></div>';\n        }).join('');\n      }\n\n      function renderAdmin() {\n        var dt = document.getElementById('adminDateFilter').value;\n        var list = dt ? store.bookings.filter(function (b) { return b.date === dt; }) : store.bookings;\n        var tot = list.reduce(function (a, b) { return a + Number(b.totalPrice || 0); }, 0);\n        var paid = list.reduce(function (a, b) { return a + Number(b.paidAmount || 0); }, 0);\n        document.getElementById('adminKpiRow').innerHTML =\n          '<div class="kpi-mini"><span>Bookings</span><strong>' + list.length + '</strong></div>' +\n          '<div class="kpi-mini"><span>Paid</span><strong>₹' + paid.toLocaleString('en-IN') + '</strong></div>' +\n          '<div class="kpi-mini"><span>Due</span><strong>₹' + Math.max(0, tot - paid).toLocaleString('en-IN') + '</strong></div>';\n\n        document.getElementById('adminBookingsList').innerHTML = list.map(function (b) {\n          var bal = Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));\n          var itemsTxt = (b.items || []).map(function (i) { return esc(i.title) + ' (₹' + Number(i.price || 0).toLocaleString('en-IN') + ')'; }).join(', ') || 'Custom Event';\n          var st = b.payReqStatus || 'pending';\n          var stBadge = st === 'accepted' ? '<span class="badge badge-paid">Accepted</span>' : (st === 'rejected' ? '<span class="badge badge-rejected">Rejected</span>' : '<span class="badge badge-due">Pending Request</span>');\n          return '<div class="card">' +\n            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">' +\n              '<strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' +\n              stBadge +\n            '</div>' +\n            '<div class="split-box" style="margin-top:6px;">' +\n              '<div class="split-row"><span>Date &amp; Slot</span><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot || 'Morning') + ' (' + esc(b.exactTime || '') + ')</strong></div>' +\n              '<div class="split-row"><span>Location</span><strong>' + esc(b.city || '') + ', ' + esc(b.district || '') + '</strong></div>' +\n              '<div class="split-row"><span>Venue</span><strong>' + esc(b.venueAddress || '-') + '</strong></div>' +\n              '<div class="split-row"><span>Packages</span><strong>' + itemsTxt + '</strong></div>' +\n              '<div class="split-row"><span>Paid / Total</span><strong>₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' / ₹' + Number(b.totalPrice || 0).toLocaleString('en-IN') + '</strong></div>' +\n              '<div class="split-row"><span>Balance Due</span><strong style="color:var(--danger);">₹' + bal.toLocaleString('en-IN') + '</strong></div>' +\n              '<div class="split-row"><span>E-Sign</span><strong>' + esc(b.eSign || '-') + '</strong></div>' +\n            '</div>' +\n            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +\n              '<button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Request</button>' +\n              '<button type="button" class="btn btn-danger btn-xs" data-reject-pay="' + b.id + '">✕ Reject</button>' +\n              (bal > 0 ? '<button type="button" class="btn btn-primary btn-xs" data-mark-paid="' + b.id + '">Record Bal (₹' + bal.toLocaleString('en-IN') + ')</button>' : '<span class="badge badge-paid">Settled</span>') +\n            '</div></div>';\n        }).join('');\n\n        document.getElementById('adminServicesList').innerHTML = store.services.map(function (s) {\n          return '<div class="card" style="display:flex;gap:10px;align-items:center;">' +\n            '<img src="' + s.photo + '" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;" />' +\n            '<div style="flex:1;min-width:0;"><strong>' + esc(s.title) + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + esc(s.category) + '</div><div style="font-size:0.78rem;color:var(--accent);font-weight:800;">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +\n            '<div style="display:flex;flex-direction:column;gap:4px;">' +\n              '<button type="button" class="btn btn-outline btn-xs" data-edit-srv="' + s.id + '">Edit</button>' +\n              '<button type="button" class="btn btn-danger btn-xs" data-del-srv="' + s.id + '">Del</button>' +\n            '</div></div>';\n        }).join('');\n\n        var allTot = store.bookings.reduce(function (a, b) { return a + Number(b.totalPrice || 0); }, 0);\n        var allPaid = store.bookings.reduce(function (a, b) { return a + Number(b.paidAmount || 0); }, 0);\n        document.getElementById('analyticsKpiRow').innerHTML =\n          '<div class="kpi-mini"><span>Events</span><strong>' + store.bookings.length + '</strong></div>' +\n          '<div class="kpi-mini"><span>Value</span><strong>₹' + allTot.toLocaleString('en-IN') + '</strong></div>' +\n          '<div class="kpi-mini"><span>Collected</span><strong>₹' + allPaid.toLocaleString('en-IN') + '</strong></div>';\n\n        var map = {};\n        store.bookings.forEach(function (b) { map[b.date] = (map[b.date] || 0) + Number(b.totalPrice || 0); });\n        var keys = Object.keys(map).sort();\n        var mx = Math.max.apply(null, keys.map(function (k) { return map[k]; }).concat([1]));\n        var bars = keys.map(function (k) {\n          return '<div class="bar-row"><div class="bar-lbl">' + esc(k) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + Math.round((map[k] / mx) * 100) + '%;"></div></div><div class="bar-num">₹' + map[k].toLocaleString('en-IN') + '</div></div>';\n        }).join('');\n        document.getElementById('dailyBars').innerHTML = bars || 'No data';\n        document.getElementById('monthlyBars').innerHTML = bars || 'No data';\n      }\n\n      // Wire Theme\n      var savedTheme = '#4f46e5';\n      try { savedTheme = localStorage.getItem('partyhub_theme') || '#4f46e5'; } catch (e) {}\n      applyTheme(savedTheme);\n      document.getElementById('themeBtn').addEventListener('click', function () {\n        document.getElementById('themeBar').classList.toggle('hidden');\n      });\n      document.getElementById('themeBar').addEventListener('click', function (e) {\n        var sw = e.target.closest('[data-theme]');\n        if (sw) { applyTheme(sw.getAttribute('data-theme')); document.getElementById('themeBar').classList.add('hidden'); }\n      });\n\n      // Wire Lamp Rope Gate\n      var lampLit = false;\n      function toggleLamp() {\n        lampLit = !lampLit;\n        document.getElementById('lampStage').style.setProperty('--lamp-on', lampLit ? '1' : '0');\n        document.getElementById('lampCordBtn').classList.toggle('pulled', lampLit);\n        var card = document.getElementById('lampLoginCard');\n        card.classList.toggle('locked', !lampLit);\n        card.classList.toggle('lit', lampLit);\n        document.getElementById('lampHintText').textContent = lampLit ? 'Lamp ON — enter credentials' : 'Pull the lamp rope to unlock login';\n      }\n      document.getElementById('lampCordBtn').addEventListener('click', toggleLamp);\n      document.getElementById('lampGuidePill').addEventListener('click', toggleLamp);\n\n      // Customer Login\n      document.getElementById('demoFillBtn').addEventListener('click', function () {\n        if (!lampLit) toggleLamp();\n        document.getElementById('custName').value = 'Demo Customer';\n        document.getElementById('custPhone').value = '9999999999';\n        document.getElementById('sendOtpBtn').click();\n      });\n      document.getElementById('sendOtpBtn').addEventListener('click', function () {\n        var n = document.getElementById('custName').value.trim();\n        var p = document.getElementById('custPhone').value.replace(/\D/g, '');\n        if (!n || p.length < 10) { alert('Enter your name and 10-digit mobile number.'); return; }\n        state.customer = { name: n, phone: p };\n        document.getElementById('otpSection').classList.remove('hidden');\n        document.getElementById('sendOtpBtn').classList.add('hidden');\n        document.getElementById('verifyOtpBtn').classList.remove('hidden');\n      });\n      document.getElementById('verifyOtpBtn').addEventListener('click', function () {\n        if (document.getElementById('custOtp').value.trim() !== '1234') { alert('Use OTP 1234'); return; }\n        document.getElementById('custLabel').textContent = state.customer.name;\n        populateCities();\n        if (!document.getElementById('bookingDate').value) document.getElementById('bookingDate').value = new Date().toISOString().slice(0, 10);\n        renderSubHub();\n        renderPackages();\n        renderCart();\n        renderMyBookings();\n        showScreen('customerApp');\n      });\n\n      // Admin Login\n      document.getElementById('adminBtn').addEventListener('click', function () { showScreen('adminLogin'); });\n      document.getElementById('backToCustBtn').addEventListener('click', function () { showScreen('customerLogin'); });\n\n      document.getElementById('doAdminLoginBtn').addEventListener('click', function () {\n        var u = document.getElementById('adminUser').value.trim() || 'admin';\n        var p = document.getElementById('adminPin').value.trim();\n        if (u.toLowerCase() !== store.adminAuth.username.toLowerCase() || p !== store.adminAuth.password) {\n          alert('Invalid admin login (default: admin / 2026)');\n          return;\n        }\n        document.getElementById('cfgPhone').value = store.settings.phone;\n        document.getElementById('cfgWhatsapp').value = store.settings.whatsapp;\n        document.getElementById('cfgUpi').value = store.settings.upi;\n        if (document.getElementById('cfgZohoUrl')) document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';\n        renderAdmin();\n        showScreen('adminApp');\n      });\n      document.getElementById('logoutBtn').addEventListener('click', function () {\n        state.cart = [];\n        showScreen('customerLogin');\n      });\n\n      // Customer Tabs\n      document.getElementById('customerBottomNav').addEventListener('click', function (e) {\n        var b = e.target.closest('[data-cust-tab]');\n        if (!b) return;\n        var t = b.getAttribute('data-cust-tab');\n        document.getElementById('custTabExplore').classList.toggle('hidden', t !== 'explore');\n        document.getElementById('custTabCart').classList.toggle('hidden', t !== 'cart');\n        document.getElementById('custTabBookings').classList.toggle('hidden', t !== 'bookings');\n        document.querySelectorAll('#customerBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });\n        document.getElementById('appBody').scrollTop = 0;\n      });\n\n      // Admin Tabs\n      document.getElementById('adminBottomNav').addEventListener('click', function (e) {\n        var b = e.target.closest('[data-admin-tab]');\n        if (!b) return;\n        var t = b.getAttribute('data-admin-tab');\n        document.getElementById('adminTabBookings').classList.toggle('hidden', t !== 'bookings');\n        document.getElementById('adminTabServices').classList.toggle('hidden', t !== 'services');\n        document.getElementById('adminTabAnalytics').classList.toggle('hidden', t !== 'analytics');\n        document.getElementById('adminTabSettings').classList.toggle('hidden', t !== 'settings');\n        document.querySelectorAll('#adminBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });\n        document.getElementById('appBody').scrollTop = 0;\n      });\n\n      // Hub & Filters\n      document.getElementById('hubMainGrid').addEventListener('click', function (e) {\n        var t = e.target.closest('[data-hub]');\n        if (!t) return;\n        state.hub = t.getAttribute('data-hub');\n        state.subFilter = null;\n        renderSubHub();\n        renderPackages();\n      });\n      document.getElementById('subHubGrid').addEventListener('click', function (e) {\n        var t = e.target.closest('[data-sub]');\n        if (!t) return;\n        var id = t.getAttribute('data-sub');\n        var h = HUBS[state.hub];\n        state.subFilter = h.subs.find(function (x) { return x.id === id; }) || null;\n        if (state.subFilter) state.category = state.subFilter.cat;\n        renderSubHub();\n        renderPackages();\n      });\n      document.getElementById('showAllHubBtn').addEventListener('click', function () {\n        state.subFilter = null;\n        state.category = 'All';\n        document.getElementById('filterOccasion').value = 'All';\n        renderSubHub();\n        renderPackages();\n      });\n      document.getElementById('filterDistrict').addEventListener('change', populateCities);\n      document.getElementById('filterOccasion').addEventListener('change', renderPackages);\n      document.getElementById('categoryChips').addEventListener('click', function (e) {\n        var c = e.target.closest('[data-cat]');\n        if (!c) return;\n        state.category = c.getAttribute('data-cat');\n        document.querySelectorAll('#categoryChips .chip').forEach(function (x) { x.classList.toggle('active', x === c); });\n        renderPackages();\n      });\n      document.getElementById('slotMorningBtn').addEventListener('click', function () {\n        state.slot = 'Morning';\n        document.getElementById('customTimeBox').classList.remove('hidden');\n        document.getElementById('customExactTime').value = '10:00';\n      });\n      document.getElementById('slotAfternoonBtn').addEventListener('click', function () {\n        state.slot = 'Afternoon';\n        document.getElementById('customTimeBox').classList.remove('hidden');\n        document.getElementById('customExactTime').value = '14:30';\n      });\n\n      // Delegated Actions\n      document.addEventListener('click', function (e) {\n        var add = e.target.closest('[data-add]');\n        if (add) {\n          var s = store.services.find(function (x) { return x.id === add.getAttribute('data-add'); });\n          if (s) { state.cart.push(s); renderCart(); document.querySelector('[data-cust-tab="cart"]').click(); }\n          return;\n        }\n        var rm = e.target.closest('[data-rm]');\n        if (rm) { state.cart.splice(Number(rm.getAttribute('data-rm')), 1); renderCart(); return; }\n        var ph = e.target.closest('[data-photo]');\n        if (ph) {\n          var srv = store.services.find(function (x) { return x.id === ph.getAttribute('data-photo'); });\n          if (srv) {\n            document.getElementById('modalTitle').textContent = srv.title;\n            document.getElementById('modalImg').src = srv.photo;\n            document.getElementById('modalDetails').textContent = srv.details;\n            document.getElementById('photoModal').classList.add('open');\n          }\n          return;\n        }\n        var acc = e.target.closest('[data-accept-pay]');\n        if (acc) {\n          var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); });\n          if (bk) { bk.payReqStatus = 'accepted'; saveStore(); renderAdmin(); alert('Payment request accepted.'); }\n          return;\n        }\n        var rej = e.target.closest('[data-reject-pay]');\n        if (rej) {\n          var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); });\n          if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); }\n          return;\n        }\n        var mp = e.target.closest('[data-mark-paid]');\n        if (mp) {\n          var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); });\n          if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); }\n        }\n        var del = e.target.closest('[data-del-srv]');\n        if (del) {\n          store.services = store.services.filter(function (x) { return x.id !== del.getAttribute('data-del-srv'); });\n          saveStore();\n          renderAdmin();\n        }\n      });\n\n      document.getElementById('confirmBookingBtn').addEventListener('click', function () {\n        var es = document.getElementById('customerESign').value.trim();\n        if (!es) { alert('Type your full name for E-Signature.'); return; }\n        var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);\n        var tFee = Number(document.getElementById('travelZoneSelect').value || 0);\n        var tot = sub + tFee;\n        var paid = Math.min(tot, Number(document.getElementById('initialPaidInput').value || 0));\n        store.bookings.unshift({\n          id: 'b_' + Date.now(),\n          date: document.getElementById('bookingDate').value || new Date().toISOString().slice(0, 10),\n          district: document.getElementById('filterDistrict').value,\n          city: document.getElementById('filterCity').value,\n          venueAddress: document.getElementById('bookingVenueAddress').value || 'Venue',\n          customerName: state.customer.name,\n          customerPhone: state.customer.phone,\n          slot: state.slot || 'Morning',\n          exactTime: document.getElementById('customExactTime').value || '10:00',\n          items: state.cart.slice(),\n          totalPrice: tot,\n          paidAmount: paid,\n          eSign: es,\n          payReqStatus: 'pending'\n        });\n        saveStore();\n        state.cart = [];\n        document.getElementById('customerESign').value = '';\n        renderCart();\n        renderMyBookings();\n        document.querySelector('[data-cust-tab="bookings"]').click();\n        alert('Booking confirmed!');\n      });\n\n      document.getElementById('addServiceForm').addEventListener('submit', function (e) {\n        e.preventDefault();\n        var editId = document.getElementById('editServiceId').value;\n        var selVal = document.getElementById('srvCategory').value;\n        var cat = selVal === '__CUSTOM__' ? (document.getElementById('srvCustomCategory').value.trim() || 'Custom Service') : selVal;\n        var payload = {\n          id: editId || ('s_' + Date.now()),\n          title: document.getElementById('srvTitle').value.trim(),\n          category: cat,\n          occasion: 'Birthday',\n          price: Number(document.getElementById('srvPrice').value || 0),\n          photo: document.getElementById('srvPhoto').value.trim() || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85',\n          details: document.getElementById('srvDetails').value.trim()\n        };\n        if (editId) {\n          var idx = store.services.findIndex(function (x) { return x.id === editId; });\n          if (idx !== -1) store.services[idx] = payload;\n        } else {\n          store.services.unshift(payload);\n        }\n        saveStore();\n        e.target.reset();\n        document.getElementById('editServiceId').value = '';\n        document.getElementById('saveSrvBtn').textContent = 'Save Service';\n        document.getElementById('cancelSrvEditBtn').classList.add('hidden');\n        document.getElementById('customCatWrap').classList.add('hidden');\n        renderAdmin();\n      });\n\n      document.getElementById('saveSettingsBtn').addEventListener('click', function () {\n        store.settings.phone = document.getElementById('cfgPhone').value.trim();\n        store.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim();\n        store.settings.upi = document.getElementById('cfgUpi').value.trim();\n        if (document.getElementById('cfgZohoUrl')) store.settings.zohoUrl = document.getElementById('cfgZohoUrl').value.trim();\n        saveStore();\n        alert('Settings saved.');\n      });\n\n      document.getElementById('exportBtn').addEventListener('click', function () {\n        var blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });\n        var a = document.createElement('a');\n        a.href = URL.createObjectURL(blob);\n        a.download = 'partyhub_backup.json';\n        a.click();\n      });\n\n      document.getElementById('importInput').addEventListener('change', function (e) {\n        var f = e.target.files && e.target.files[0];\n        if (!f) return;\n        var r = new FileReader();\n        r.onload = function (ev) {\n          try { store = JSON.parse(ev.target.result); saveStore(); renderAdmin(); alert('Restored.'); } catch (err) { alert('Invalid JSON'); }\n        };\n        r.readAsText(f);\n      });\n\n      document.getElementById('adminDateFilter').addEventListener('change', renderAdmin);\n      document.getElementById('clearAdminDateBtn').addEventListener('click', function () {\n        document.getElementById('adminDateFilter').value = '';\n        renderAdmin();\n      });\n\n      document.getElementById('helpBtn').addEventListener('click', function () {\n        document.getElementById('modalTitle').textContent = 'PartyHub - SR Events Help Desk';\n        document.getElementById('modalImg').style.display = 'none';\n        document.getElementById('modalDetails').textContent = 'Rayachoti: ' + store.settings.phone + '\nMadanapalle: 9951564594 / 97018 49412\nUPI: ' + store.settings.upi;\n        document.getElementById('photoModal').classList.add('open');\n      });\n      document.getElementById('closeModalBtn').addEventListener('click', function () {\n        document.getElementById('photoModal').classList.remove('open');\n        document.getElementById('modalImg').style.display = 'block';\n      });\n\n      // Zoho link opener\n      var zohoBtn = document.getElementById('openZohoLinkBtn');\n      if (zohoBtn) {\n        zohoBtn.addEventListener('click', function () {\n          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';\n          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';\n          window.open(zUrl, '_blank', 'noopener');\n        });\n      }\n\n      // Custom category toggle\n      var srvCatEl = document.getElementById('srvCategory');\n      if (srvCatEl) {\n        srvCatEl.addEventListener('change', function () {\n          var wrap = document.getElementById('customCatWrap');\n          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');\n        });\n      }\n\n      // Cancel edit\n      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');\n      if (cancelEditBtn) {\n        cancelEditBtn.addEventListener('click', function () {\n          document.getElementById('addServiceForm').reset();\n          document.getElementById('editServiceId').value = '';\n          document.getElementById('saveSrvBtn').textContent = 'Save Service';\n          cancelEditBtn.classList.add('hidden');\n          document.getElementById('customCatWrap').classList.add('hidden');\n        });\n      }\n\n      // Photo file compression to data URL\n      var srvFileEl = document.getElementById('srvPhotoFile');\n      if (srvFileEl) {\n        srvFileEl.addEventListener('change', function () {\n          var f = srvFileEl.files && srvFileEl.files[0];\n          if (!f) return;\n          var r = new FileReader();\n          r.onload = function (ev) {\n            var img = new Image();\n            img.onload = function () {\n              var c = document.createElement('canvas');\n              var maxD = 1000, w = img.width, h = img.height;\n              if (w > maxD || h > maxD) {\n                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }\n                else { w = Math.round(w * maxD / h); h = maxD; }\n              }\n              c.width = w; c.height = h;\n              c.getContext('2d').drawImage(img, 0, 0, w, h);\n              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);\n            };\n            img.src = ev.target.result;\n          };\n          r.readAsDataURL(f);\n        });\n      }\n\n      // Edit service delegation & save update support\n      document.addEventListener('click', function (e) {\n        var ed = e.target.closest('[data-edit-srv]');\n        if (!ed) return;\n        var id = ed.getAttribute('data-edit-srv');\n        var s = store.services.find(function (x) { return x.id === id; });\n        if (!s) return;\n        document.getElementById('editServiceId').value = s.id;\n        document.getElementById('srvTitle').value = s.title;\n        var sel = document.getElementById('srvCategory');\n        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });\n        if (exists) {\n          sel.value = s.category;\n          document.getElementById('customCatWrap').classList.add('hidden');\n        } else {\n          sel.value = '__CUSTOM__';\n          document.getElementById('customCatWrap').classList.remove('hidden');\n          document.getElementById('srvCustomCategory').value = s.category;\n        }\n        document.getElementById('srvPrice').value = s.price;\n        document.getElementById('srvPhoto').value = s.photo;\n        document.getElementById('srvDetails').value = s.details;\n        document.getElementById('saveSrvBtn').textContent = 'Update Service';\n        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');\n        document.getElementById('appBody').scrollTop = 0;\n      });\n\n      showScreen('customerLogin');\n      showScreen('customerLogin');\n    })();\n  </script>
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function applyTheme(hex) {
+        var map = {
+          '#4f46e5': { soft: '#eef2ff', border: '#c7d2fe', bg: '#f6f7fb' },
+          '#0284c7': { soft: '#e0f2fe', border: '#bae6fd', bg: '#f0f9ff' },
+          '#059669': { soft: '#ecfdf5', border: '#a7f3d0', bg: '#f2fcf8' },
+          '#e11d48': { soft: '#ffe4e6', border: '#fecdd3', bg: '#fff5f7' },
+          '#7c3aed': { soft: '#f3e8ff', border: '#ddd6fe', bg: '#faf5ff' },
+          '#d97706': { soft: '#fef3c7', border: '#fde68a', bg: '#fffbeb' }
+        };
+        var p = map[hex] || map['#4f46e5'];
+        var r = document.documentElement.style;
+        r.setProperty('--accent', hex);
+        r.setProperty('--accent-soft', p.soft);
+        r.setProperty('--accent-border', p.border);
+        r.setProperty('--bg-page', p.soft);
+        r.setProperty('--bg-app', p.bg);
+        try { localStorage.setItem('partyhub_theme', hex); } catch (e) {}
+      }
+
+      // Exclusive view switcher — NEVER mixes screens
+      function showScreen(name) {
+        state.screen = name;
+        document.getElementById('customerLoginCard').classList.toggle('hidden', name !== 'customerLogin');
+        document.getElementById('customerView').classList.toggle('hidden', name !== 'customerApp');
+        document.getElementById('adminLoginCard').classList.toggle('hidden', name !== 'adminLogin');
+        document.getElementById('adminView').classList.toggle('hidden', name !== 'adminApp');
+
+        document.getElementById('customerBottomNav').classList.toggle('hidden', name !== 'customerApp');
+        document.getElementById('adminBottomNav').classList.toggle('hidden', name !== 'adminApp');
+
+        document.getElementById('adminBtn').classList.toggle('hidden', name !== 'customerLogin');
+        document.getElementById('logoutBtn').classList.toggle('hidden', name === 'customerLogin' || name === 'adminLogin');
+        document.getElementById('appBody').scrollTop = 0;
+      }
+
+      function populateCities() {
+        var d = document.getElementById('filterDistrict').value;
+        var list = districts[d] || [];
+        document.getElementById('filterCity').innerHTML = list.map(function (c) {
+          return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+        }).join('');
+      }
+
+      function renderSubHub() {
+        var h = HUBS[state.hub] || HUBS.decorations;
+        document.getElementById('subHubTitle').textContent = h.title;
+        document.querySelectorAll('#hubMainGrid .hub-3d-tile').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-hub') === state.hub);
+        });
+        document.getElementById('subHubGrid').innerHTML = h.subs.map(function (s) {
+          var act = state.subFilter && state.subFilter.id === s.id;
+          return '<button type="button" class="sub-tile' + (act ? ' active' : '') + '" data-sub="' + s.id + '">' +
+            '<span class="icon-3d ' + s.g + '" style="width:34px;height:34px;font-size:1rem;border-radius:11px;">' + s.ico + '</span>' +
+            '<div><div style="font-size:0.74rem;font-weight:800;">' + esc(s.name) + '</div><div style="font-size:0.62rem;color:var(--muted);">' + esc(s.desc) + '</div></div>' +
+            '</button>';
+        }).join('');
+      }
+
+      function renderPackages() {
+        var occ = document.getElementById('filterOccasion').value;
+        var items = store.services.filter(function (s) {
+          if (state.category !== 'All' && s.category !== state.category) return false;
+          if (occ !== 'All' && s.occasion && s.occasion !== occ) return false;
+          if (state.subFilter) {
+            var p = Number(s.price || 0);
+            if (p < state.subFilter.min || p > state.subFilter.max) return false;
+            if (state.subFilter.kw && (s.title + ' ' + s.details).toLowerCase().indexOf(state.subFilter.kw) === -1) return false;
+          }
+          return true;
+        });
+
+        var grid = document.getElementById('packagesGrid');
+        if (!items.length) {
+          grid.innerHTML = '<div class="card" style="text-align:center;">No packages match. Tap Show All.</div>';
+          return;
+        }
+        grid.innerHTML = items.map(function (s) {
+          return '<div class="srv-card">' +
+            '<div class="srv-img-wrap" data-photo="' + s.id + '"><img src="' + s.photo + '" alt="" /><span class="srv-tag">' + esc(s.category) + '</span></div>' +
+            '<div class="srv-body"><div class="srv-title">' + esc(s.title) + '</div>' +
+            '<div class="srv-price">₹' + Number(s.price).toLocaleString('en-IN') + '</div>' +
+            '<div class="srv-details">' + esc(s.details) + '</div>' +
+            '<button type="button" class="btn btn-primary" style="width:100%;" data-add="' + s.id + '">+ Add to Cart</button></div></div>';
+        }).join('');
+      }
+
+      function renderCart() {
+        var badge = document.getElementById('cartBadge');
+        badge.textContent = String(state.cart.length);
+        badge.classList.toggle('hidden', state.cart.length === 0);
+
+        var box = document.getElementById('cartBox');
+        var ck = document.getElementById('checkoutBox');
+        if (!state.cart.length) {
+          box.textContent = 'Your cart is empty.';
+          ck.classList.add('hidden');
+          return;
+        }
+        var city = document.getElementById('filterCity').value || 'Rayachoti';
+        var isLocal = (city === 'Rayachoti' || city === 'Madanapalle');
+        document.getElementById('travelZoneSelect').innerHTML = isLocal
+          ? '<option value="0">Local Area (' + esc(city) + ') — Free (₹0)</option>'
+          : '<option value="500">Outstation (15–30 km) — +₹500</option><option value="1200">Outstation (30–75 km) — +₹1,200</option>';
+
+        var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);
+        var tFee = Number(document.getElementById('travelZoneSelect').value || 0);
+        var tot = sub + tFee;
+        var p20 = Math.round(tot * 0.2);
+        var p70 = Math.round(tot * 0.7);
+        var p10 = tot - p20 - p70;
+
+        box.innerHTML = state.cart.map(function (it, idx) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #cbd5e1;">' +
+            '<span><strong>' + esc(it.title) + '</strong> — ₹' + Number(it.price).toLocaleString('en-IN') + '</span>' +
+            '<button type="button" class="btn btn-danger btn-xs" data-rm="' + idx + '">✕</button></div>';
+        }).join('');
+
+        document.getElementById('paymentSplitBox').innerHTML =
+          '<div class="split-row"><span>Total</span><strong>₹' + tot.toLocaleString('en-IN') + '</strong></div>' +
+          '<div class="split-row"><span>20% Advance</span><strong>₹' + p20.toLocaleString('en-IN') + '</strong></div>' +
+          '<div class="split-row"><span>70% Setup</span><strong>₹' + p70.toLocaleString('en-IN') + '</strong></div>' +
+          '<div class="split-row"><span>10% Finish</span><strong>₹' + p10.toLocaleString('en-IN') + '</strong></div>';
+        if (!document.getElementById('initialPaidInput').value) document.getElementById('initialPaidInput').value = p20;
+        ck.classList.remove('hidden');
+      }
+
+      function renderMyBookings() {
+        var phone = state.customer.phone;
+        var mine = store.bookings.filter(function (b) { return b.customerPhone === phone; });
+        var dueTotal = mine.reduce(function (a, b) { return a + Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0)); }, 0);
+        document.getElementById('dueBadge').classList.toggle('hidden', dueTotal === 0);
+        var banner = document.getElementById('custBalanceBanner');
+        if (dueTotal > 0) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = '⏰ Balance Due: <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong>';
+        } else {
+          banner.classList.add('hidden');
+        }
+        var box = document.getElementById('myBookingsBox');
+        if (!mine.length) { box.textContent = 'No confirmed bookings yet.'; return; }
+        box.innerHTML = mine.map(function (b) {
+          var bal = Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));
+          return '<div class="split-box"><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot) + ' (' + esc(b.exactTime) + ')</strong><br />' +
+            esc(b.city) + ' — Total ₹' + Number(b.totalPrice).toLocaleString('en-IN') + ' | Paid ₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' | Bal ₹' + bal.toLocaleString('en-IN') +
+            '<br /><span class="badge">' + esc(b.payReqStatus || 'pending') + '</span></div>';
+        }).join('');
+      }
+
+      function renderAdmin() {
+        var dt = document.getElementById('adminDateFilter').value;
+        var list = dt ? store.bookings.filter(function (b) { return b.date === dt; }) : store.bookings;
+        var tot = list.reduce(function (a, b) { return a + Number(b.totalPrice || 0); }, 0);
+        var paid = list.reduce(function (a, b) { return a + Number(b.paidAmount || 0); }, 0);
+        document.getElementById('adminKpiRow').innerHTML =
+          '<div class="kpi-mini"><span>Bookings</span><strong>' + list.length + '</strong></div>' +
+          '<div class="kpi-mini"><span>Paid</span><strong>₹' + paid.toLocaleString('en-IN') + '</strong></div>' +
+          '<div class="kpi-mini"><span>Due</span><strong>₹' + Math.max(0, tot - paid).toLocaleString('en-IN') + '</strong></div>';
+
+        document.getElementById('adminBookingsList').innerHTML = list.map(function (b) {
+          var bal = Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));
+          var itemsTxt = (b.items || []).map(function (i) { return esc(i.title) + ' (₹' + Number(i.price || 0).toLocaleString('en-IN') + ')'; }).join(', ') || 'Custom Event';
+          var st = b.payReqStatus || 'pending';
+          var stBadge = st === 'accepted' ? '<span class="badge badge-paid">Accepted</span>' : (st === 'rejected' ? '<span class="badge badge-rejected">Rejected</span>' : '<span class="badge badge-due">Pending Request</span>');
+          return '<div class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">' +
+              '<strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' +
+              stBadge +
+            '</div>' +
+            '<div class="split-box" style="margin-top:6px;">' +
+              '<div class="split-row"><span>Date &amp; Slot</span><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot || 'Morning') + ' (' + esc(b.exactTime || '') + ')</strong></div>' +
+              '<div class="split-row"><span>Location</span><strong>' + esc(b.city || '') + ', ' + esc(b.district || '') + '</strong></div>' +
+              '<div class="split-row"><span>Venue</span><strong>' + esc(b.venueAddress || '-') + '</strong></div>' +
+              '<div class="split-row"><span>Packages</span><strong>' + itemsTxt + '</strong></div>' +
+              '<div class="split-row"><span>Paid / Total</span><strong>₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' / ₹' + Number(b.totalPrice || 0).toLocaleString('en-IN') + '</strong></div>' +
+              '<div class="split-row"><span>Balance Due</span><strong style="color:var(--danger);">₹' + bal.toLocaleString('en-IN') + '</strong></div>' +
+              '<div class="split-row"><span>E-Sign</span><strong>' + esc(b.eSign || '-') + '</strong></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+              '<button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Request</button>' +
+              '<button type="button" class="btn btn-danger btn-xs" data-reject-pay="' + b.id + '">✕ Reject</button>' +
+              (bal > 0 ? '<button type="button" class="btn btn-primary btn-xs" data-mark-paid="' + b.id + '">Record Bal (₹' + bal.toLocaleString('en-IN') + ')</button>' : '<span class="badge badge-paid">Settled</span>') +
+            '</div></div>';
+        }).join('');
+
+        document.getElementById('adminServicesList').innerHTML = store.services.map(function (s) {
+          return '<div class="card" style="display:flex;gap:10px;align-items:center;">' +
+            '<img src="' + s.photo + '" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;" />' +
+            '<div style="flex:1;min-width:0;"><strong>' + esc(s.title) + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + esc(s.category) + '</div><div style="font-size:0.78rem;color:var(--accent);font-weight:800;">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +
+            '<div style="display:flex;flex-direction:column;gap:4px;">' +
+              '<button type="button" class="btn btn-outline btn-xs" data-edit-srv="' + s.id + '">Edit</button>' +
+              '<button type="button" class="btn btn-danger btn-xs" data-del-srv="' + s.id + '">Del</button>' +
+            '</div></div>';
+        }).join('');
+
+        var allTot = store.bookings.reduce(function (a, b) { return a + Number(b.totalPrice || 0); }, 0);
+        var allPaid = store.bookings.reduce(function (a, b) { return a + Number(b.paidAmount || 0); }, 0);
+        document.getElementById('analyticsKpiRow').innerHTML =
+          '<div class="kpi-mini"><span>Events</span><strong>' + store.bookings.length + '</strong></div>' +
+          '<div class="kpi-mini"><span>Value</span><strong>₹' + allTot.toLocaleString('en-IN') + '</strong></div>' +
+          '<div class="kpi-mini"><span>Collected</span><strong>₹' + allPaid.toLocaleString('en-IN') + '</strong></div>';
+
+        var map = {};
+        store.bookings.forEach(function (b) { map[b.date] = (map[b.date] || 0) + Number(b.totalPrice || 0); });
+        var keys = Object.keys(map).sort();
+        var mx = Math.max.apply(null, keys.map(function (k) { return map[k]; }).concat([1]));
+        var bars = keys.map(function (k) {
+          return '<div class="bar-row"><div class="bar-lbl">' + esc(k) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + Math.round((map[k] / mx) * 100) + '%;"></div></div><div class="bar-num">₹' + map[k].toLocaleString('en-IN') + '</div></div>';
+        }).join('');
+        document.getElementById('dailyBars').innerHTML = bars || 'No data';
+        document.getElementById('monthlyBars').innerHTML = bars || 'No data';
+      }
+
+      // Wire Theme
+      var savedTheme = '#4f46e5';
+      try { savedTheme = localStorage.getItem('partyhub_theme') || '#4f46e5'; } catch (e) {}
+      applyTheme(savedTheme);
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        document.getElementById('themeBar').classList.toggle('hidden');
+      });
+      document.getElementById('themeBar').addEventListener('click', function (e) {
+        var sw = e.target.closest('[data-theme]');
+        if (sw) { applyTheme(sw.getAttribute('data-theme')); document.getElementById('themeBar').classList.add('hidden'); }
+      });
+
+      // Wire Lamp Rope Gate
+      var lampLit = false;
+      function toggleLamp() {
+        lampLit = !lampLit;
+        document.getElementById('lampStage').style.setProperty('--lamp-on', lampLit ? '1' : '0');
+        document.getElementById('lampCordBtn').classList.toggle('pulled', lampLit);
+        var card = document.getElementById('lampLoginCard');
+        card.classList.toggle('locked', !lampLit);
+        card.classList.toggle('lit', lampLit);
+        document.getElementById('lampHintText').textContent = lampLit ? 'Lamp ON — enter credentials' : 'Pull the lamp rope to unlock login';
+      }
+      document.getElementById('lampCordBtn').addEventListener('click', toggleLamp);
+      document.getElementById('lampGuidePill').addEventListener('click', toggleLamp);
+
+      // Customer Login
+      document.getElementById('demoFillBtn').addEventListener('click', function () {
+        if (!lampLit) toggleLamp();
+        document.getElementById('custName').value = 'Demo Customer';
+        document.getElementById('custPhone').value = '9999999999';
+        document.getElementById('sendOtpBtn').click();
+      });
+      document.getElementById('sendOtpBtn').addEventListener('click', function () {
+        var n = document.getElementById('custName').value.trim();
+        var p = document.getElementById('custPhone').value.replace(/\D/g, '');
+        if (!n || p.length < 10) { alert('Enter your name and 10-digit mobile number.'); return; }
+        state.customer = { name: n, phone: p };
+        document.getElementById('otpSection').classList.remove('hidden');
+        document.getElementById('sendOtpBtn').classList.add('hidden');
+        document.getElementById('verifyOtpBtn').classList.remove('hidden');
+      });
+      document.getElementById('verifyOtpBtn').addEventListener('click', function () {
+        if (document.getElementById('custOtp').value.trim() !== '1234') { alert('Use OTP 1234'); return; }
+        document.getElementById('custLabel').textContent = state.customer.name;
+        populateCities();
+        if (!document.getElementById('bookingDate').value) document.getElementById('bookingDate').value = new Date().toISOString().slice(0, 10);
+        renderSubHub();
+        renderPackages();
+        renderCart();
+        renderMyBookings();
+        showScreen('customerApp');
+      });
+
+      // Admin Login
+      document.getElementById('adminBtn').addEventListener('click', function () { showScreen('adminLogin'); });
+      document.getElementById('backToCustBtn').addEventListener('click', function () { showScreen('customerLogin'); });
+
+      document.getElementById('doAdminLoginBtn').addEventListener('click', function () {
+        var u = document.getElementById('adminUser').value.trim() || 'admin';
+        var p = document.getElementById('adminPin').value.trim();
+        if (u.toLowerCase() !== store.adminAuth.username.toLowerCase() || p !== store.adminAuth.password) {
+          alert('Invalid admin login (default: admin / 2026)');
+          return;
+        }
+        document.getElementById('cfgPhone').value = store.settings.phone;
+        document.getElementById('cfgWhatsapp').value = store.settings.whatsapp;
+        document.getElementById('cfgUpi').value = store.settings.upi;
+        if (document.getElementById('cfgZohoUrl')) document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';
+        renderAdmin();
+        showScreen('adminApp');
+      });
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        state.cart = [];
+        showScreen('customerLogin');
+      });
+
+      // Customer Tabs
+      document.getElementById('customerBottomNav').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cust-tab]');
+        if (!b) return;
+        var t = b.getAttribute('data-cust-tab');
+        document.getElementById('custTabExplore').classList.toggle('hidden', t !== 'explore');
+        document.getElementById('custTabCart').classList.toggle('hidden', t !== 'cart');
+        document.getElementById('custTabBookings').classList.toggle('hidden', t !== 'bookings');
+        document.querySelectorAll('#customerBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });
+        document.getElementById('appBody').scrollTop = 0;
+      });
+
+      // Admin Tabs
+      document.getElementById('adminBottomNav').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-admin-tab]');
+        if (!b) return;
+        var t = b.getAttribute('data-admin-tab');
+        document.getElementById('adminTabBookings').classList.toggle('hidden', t !== 'bookings');
+        document.getElementById('adminTabServices').classList.toggle('hidden', t !== 'services');
+        document.getElementById('adminTabAnalytics').classList.toggle('hidden', t !== 'analytics');
+        document.getElementById('adminTabSettings').classList.toggle('hidden', t !== 'settings');
+        document.querySelectorAll('#adminBottomNav .nav-item').forEach(function (n) { n.classList.toggle('active', n === b); });
+        document.getElementById('appBody').scrollTop = 0;
+      });
+
+      // Hub & Filters
+      document.getElementById('hubMainGrid').addEventListener('click', function (e) {
+        var t = e.target.closest('[data-hub]');
+        if (!t) return;
+        state.hub = t.getAttribute('data-hub');
+        state.subFilter = null;
+        renderSubHub();
+        renderPackages();
+      });
+      document.getElementById('subHubGrid').addEventListener('click', function (e) {
+        var t = e.target.closest('[data-sub]');
+        if (!t) return;
+        var id = t.getAttribute('data-sub');
+        var h = HUBS[state.hub];
+        state.subFilter = h.subs.find(function (x) { return x.id === id; }) || null;
+        if (state.subFilter) state.category = state.subFilter.cat;
+        renderSubHub();
+        renderPackages();
+      });
+      document.getElementById('showAllHubBtn').addEventListener('click', function () {
+        state.subFilter = null;
+        state.category = 'All';
+        document.getElementById('filterOccasion').value = 'All';
+        renderSubHub();
+        renderPackages();
+      });
+      document.getElementById('filterDistrict').addEventListener('change', populateCities);
+      document.getElementById('filterOccasion').addEventListener('change', renderPackages);
+      document.getElementById('categoryChips').addEventListener('click', function (e) {
+        var c = e.target.closest('[data-cat]');
+        if (!c) return;
+        state.category = c.getAttribute('data-cat');
+        document.querySelectorAll('#categoryChips .chip').forEach(function (x) { x.classList.toggle('active', x === c); });
+        renderPackages();
+      });
+      document.getElementById('slotMorningBtn').addEventListener('click', function () {
+        state.slot = 'Morning';
+        document.getElementById('customTimeBox').classList.remove('hidden');
+        document.getElementById('customExactTime').value = '10:00';
+      });
+      document.getElementById('slotAfternoonBtn').addEventListener('click', function () {
+        state.slot = 'Afternoon';
+        document.getElementById('customTimeBox').classList.remove('hidden');
+        document.getElementById('customExactTime').value = '14:30';
+      });
+
+      // Delegated Actions
+      document.addEventListener('click', function (e) {
+        var add = e.target.closest('[data-add]');
+        if (add) {
+          var s = store.services.find(function (x) { return x.id === add.getAttribute('data-add'); });
+          if (s) { state.cart.push(s); renderCart(); document.querySelector('[data-cust-tab="cart"]').click(); }
+          return;
+        }
+        var rm = e.target.closest('[data-rm]');
+        if (rm) { state.cart.splice(Number(rm.getAttribute('data-rm')), 1); renderCart(); return; }
+        var ph = e.target.closest('[data-photo]');
+        if (ph) {
+          var srv = store.services.find(function (x) { return x.id === ph.getAttribute('data-photo'); });
+          if (srv) {
+            document.getElementById('modalTitle').textContent = srv.title;
+            document.getElementById('modalImg').src = srv.photo;
+            document.getElementById('modalDetails').textContent = srv.details;
+            document.getElementById('photoModal').classList.add('open');
+          }
+          return;
+        }
+        var acc = e.target.closest('[data-accept-pay]');
+        if (acc) {
+          var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); });
+          if (bk) { bk.payReqStatus = 'accepted'; saveStore(); renderAdmin(); alert('Payment request accepted.'); }
+          return;
+        }
+        var rej = e.target.closest('[data-reject-pay]');
+        if (rej) {
+          var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); });
+          if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); }
+          return;
+        }
+        var mp = e.target.closest('[data-mark-paid]');
+        if (mp) {
+          var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); });
+          if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); }
+        }
+        var del = e.target.closest('[data-del-srv]');
+        if (del) {
+          store.services = store.services.filter(function (x) { return x.id !== del.getAttribute('data-del-srv'); });
+          saveStore();
+          renderAdmin();
+        }
+      });
+
+      document.getElementById('confirmBookingBtn').addEventListener('click', function () {
+        var es = document.getElementById('customerESign').value.trim();
+        if (!es) { alert('Type your full name for E-Signature.'); return; }
+        var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);
+        var tFee = Number(document.getElementById('travelZoneSelect').value || 0);
+        var tot = sub + tFee;
+        var paid = Math.min(tot, Number(document.getElementById('initialPaidInput').value || 0));
+        store.bookings.unshift({
+          id: 'b_' + Date.now(),
+          date: document.getElementById('bookingDate').value || new Date().toISOString().slice(0, 10),
+          district: document.getElementById('filterDistrict').value,
+          city: document.getElementById('filterCity').value,
+          venueAddress: document.getElementById('bookingVenueAddress').value || 'Venue',
+          customerName: state.customer.name,
+          customerPhone: state.customer.phone,
+          slot: state.slot || 'Morning',
+          exactTime: document.getElementById('customExactTime').value || '10:00',
+          items: state.cart.slice(),
+          totalPrice: tot,
+          paidAmount: paid,
+          eSign: es,
+          payReqStatus: 'pending'
+        });
+        saveStore();
+        state.cart = [];
+        document.getElementById('customerESign').value = '';
+        renderCart();
+        renderMyBookings();
+        document.querySelector('[data-cust-tab="bookings"]').click();
+        alert('Booking confirmed!');
+      });
+
+      document.getElementById('addServiceForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var editId = document.getElementById('editServiceId').value;
+        var selVal = document.getElementById('srvCategory').value;
+        var cat = selVal === '__CUSTOM__' ? (document.getElementById('srvCustomCategory').value.trim() || 'Custom Service') : selVal;
+        var payload = {
+          id: editId || ('s_' + Date.now()),
+          title: document.getElementById('srvTitle').value.trim(),
+          category: cat,
+          occasion: 'Birthday',
+          price: Number(document.getElementById('srvPrice').value || 0),
+          photo: document.getElementById('srvPhoto').value.trim() || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85',
+          details: document.getElementById('srvDetails').value.trim()
+        };
+        if (editId) {
+          var idx = store.services.findIndex(function (x) { return x.id === editId; });
+          if (idx !== -1) store.services[idx] = payload;
+        } else {
+          store.services.unshift(payload);
+        }
+        saveStore();
+        e.target.reset();
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('saveSrvBtn').textContent = 'Save Service';
+        document.getElementById('cancelSrvEditBtn').classList.add('hidden');
+        document.getElementById('customCatWrap').classList.add('hidden');
+        renderAdmin();
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', function () {
+        store.settings.phone = document.getElementById('cfgPhone').value.trim();
+        store.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
+        store.settings.upi = document.getElementById('cfgUpi').value.trim();
+        if (document.getElementById('cfgZohoUrl')) store.settings.zohoUrl = document.getElementById('cfgZohoUrl').value.trim();
+        saveStore();
+        alert('Settings saved.');
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'partyhub_backup.json';
+        a.click();
+      });
+
+      document.getElementById('importInput').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function (ev) {
+          try { store = JSON.parse(ev.target.result); saveStore(); renderAdmin(); alert('Restored.'); } catch (err) { alert('Invalid JSON'); }
+        };
+        r.readAsText(f);
+      });
+
+      document.getElementById('adminDateFilter').addEventListener('change', renderAdmin);
+      document.getElementById('clearAdminDateBtn').addEventListener('click', function () {
+        document.getElementById('adminDateFilter').value = '';
+        renderAdmin();
+      });
+
+      document.getElementById('helpBtn').addEventListener('click', function () {
+        document.getElementById('modalTitle').textContent = 'PartyHub - SR Events Help Desk';
+        document.getElementById('modalImg').style.display = 'none';
+        document.getElementById('modalDetails').textContent = 'Rayachoti: ' + store.settings.phone + '\nMadanapalle: 9951564594 / 97018 49412\nUPI: ' + store.settings.upi;
+        document.getElementById('photoModal').classList.add('open');
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', function () {
+        document.getElementById('photoModal').classList.remove('open');
+        document.getElementById('modalImg').style.display = 'block';
+      });
+
+      // Zoho link opener
+      var zohoBtn = document.getElementById('openZohoLinkBtn');
+      if (zohoBtn) {
+        zohoBtn.addEventListener('click', function () {
+          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';
+          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
+          window.open(zUrl, '_blank', 'noopener');
+        });
+      }
+
+      // Custom category toggle
+      var srvCatEl = document.getElementById('srvCategory');
+      if (srvCatEl) {
+        srvCatEl.addEventListener('change', function () {
+          var wrap = document.getElementById('customCatWrap');
+          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');
+        });
+      }
+
+      // Cancel edit
+      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');
+      if (cancelEditBtn) {
+        cancelEditBtn.addEventListener('click', function () {
+          document.getElementById('addServiceForm').reset();
+          document.getElementById('editServiceId').value = '';
+          document.getElementById('saveSrvBtn').textContent = 'Save Service';
+          cancelEditBtn.classList.add('hidden');
+          document.getElementById('customCatWrap').classList.add('hidden');
+        });
+      }
+
+      // Photo file compression to data URL
+      var srvFileEl = document.getElementById('srvPhotoFile');
+      if (srvFileEl) {
+        srvFileEl.addEventListener('change', function () {
+          var f = srvFileEl.files && srvFileEl.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var c = document.createElement('canvas');
+              var maxD = 1000, w = img.width, h = img.height;
+              if (w > maxD || h > maxD) {
+                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }
+                else { w = Math.round(w * maxD / h); h = maxD; }
+              }
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
+            };
+            img.src = ev.target.result;
+          };
+          r.readAsDataURL(f);
+        });
+      }
+
+      // Edit service delegation & save update support
+      document.addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-edit-srv]');
+        if (!ed) return;
+        var id = ed.getAttribute('data-edit-srv');
+        var s = store.services.find(function (x) { return x.id === id; });
+        if (!s) return;
+        document.getElementById('editServiceId').value = s.id;
+        document.getElementById('srvTitle').value = s.title;
+        var sel = document.getElementById('srvCategory');
+        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });
+        if (exists) {
+          sel.value = s.category;
+          document.getElementById('customCatWrap').classList.add('hidden');
+        } else {
+          sel.value = '__CUSTOM__';
+          document.getElementById('customCatWrap').classList.remove('hidden');
+          document.getElementById('srvCustomCategory').value = s.category;
+        }
+        document.getElementById('srvPrice').value = s.price;
+        document.getElementById('srvPhoto').value = s.photo;
+        document.getElementById('srvDetails').value = s.details;
+        document.getElementById('saveSrvBtn').textContent = 'Update Service';
+        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
+        document.getElementById('appBody').scrollTop = 0;
+      });
+
+      showScreen('customerLogin');
+})();
+  </script>
 
 <style>
   html, body, .mobile-frame, #appBody {
@@ -1193,9 +1793,7 @@
     // Safety net: if a page is opened from cache with a stuck backdrop, close it
     var modal = document.getElementById('photoModal');
     if (modal && !modal.classList.contains('open')) modal.style.display = 'none';
-    // Ensure lamp card is clickable/usable even if a user taps inputs directly
-    var lc = document.getElementById('lampLoginCard');
-    if (lc) { lc.classList.remove('locked'); lc.classList.add('lit'); }
+    // Lamp starts ready to toggle via cord/guide pill
   })();
 </script>
 
