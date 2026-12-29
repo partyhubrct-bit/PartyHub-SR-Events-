@@ -915,7 +915,10 @@
         var opBox = document.getElementById('officialPayBox');
         if (pm && opBox) {
           var mVal = pm.value;
-          opBox.innerHTML = '<strong>Official Payment Details:</strong><br />UPI: <strong>' + esc(store.settings.upi) + '</strong><br />Method: <strong>' + esc(mVal) + '</strong> &bull; Desk: ' + esc(store.settings.phone);
+          var payNote = (mVal.indexOf('UPI') === 0) ? ('UPI ID: <strong>' + esc(store.settings.upi) + '</strong>')
+            : (mVal.indexOf('Bank') === 0 ? 'IMPS/NEFT — PartyHub - SR Events (Rayachoti &amp; Madanapalle)'
+            : (mVal.indexOf('Card') === 0 ? 'Card / POS — Branch Desk' : 'Cash — Pay at Branch / Venue'));
+          opBox.innerHTML = '<strong>Official Payment Details:</strong><br />' + payNote + '<br />Method: <strong>' + esc(mVal) + '</strong> &bull; Desk: ' + esc(store.settings.phone);
         }
         ck.classList.remove('hidden');
         saveSession();
@@ -942,14 +945,17 @@
             esc(b.city) + ' &bull; ' + esc(b.venueAddress || '') + '<br />' +
             'Method: <strong>' + esc(b.paymentMethod || 'UPI') + '</strong>' + (b.paymentRef ? ' &bull; Ref: ' + esc(b.paymentRef) : '') + '<br />' +
             'Total ₹' + Number(b.totalPrice).toLocaleString('en-IN') + ' | Paid ₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' | <strong style="color:var(--danger);">Bal ₹' + bal.toLocaleString('en-IN') + '</strong>' +
-            '<div class="alert-warn" style="margin-top:6px;margin-bottom:0;">' + notice + '</div></div>';
+            '<div class="alert-warn" style="margin-top:6px;margin-bottom:0;">' + notice + '</div>' +
+            (isAcc && bal > 0 ? '<button type="button" class="btn btn-success btn-xs" style="margin-top:7px;width:100%;" data-cust-pay-init="' + b.id + '">💳 Pay Initial Booking Amount (₹' + adv.toLocaleString('en-IN') + ')</button>' : '') +
+            '</div>';
         }).join('');
-        if (dueTotal > 0 && !state._reminderShownThisSession) {
-          state._reminderShownThisSession = true;
+        if (dueTotal > 0 && state.custTab === 'bookings' && !state._reminderDismissed) {
           var rb = document.getElementById('balanceReminderBody');
           var rm = document.getElementById('balanceReminderModal');
-          if (rb && rm) {
+          if (rb && rm && !rm.classList.contains('open')) {
+            state._reminderDismissed = true;
             rb.innerHTML = 'You have <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong> remaining balance across ' + mine.length + ' event(s).<br />UPI: <strong>' + esc(store.settings.upi) + '</strong>';
+            rm.style.display = 'flex';
             rm.classList.add('open');
           }
         }
@@ -970,19 +976,26 @@
           var itemsTxt = (b.items || []).map(function (i) { return esc(i.title) + ' (₹' + Number(i.price || 0).toLocaleString('en-IN') + ')'; }).join(', ') || 'Custom Event';
           var st = b.payReqStatus || 'pending';
           var stBadge = st === 'accepted' ? '<span class="badge badge-paid">Accepted</span>' : (st === 'rejected' ? '<span class="badge badge-rejected">Rejected</span>' : '<span class="badge badge-due">Pending Request</span>');
+          var occTxt = (b.items && b.items[0] && b.items[0].occasion) ? b.items[0].occasion : (document.getElementById('filterOccasion') ? document.getElementById('filterOccasion').value : 'Event');
+          var thumbsHtml = (b.items || []).filter(function (i) { return i.photo; }).map(function (i) {
+            return '<img src="' + i.photo + '" alt="" style="width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;" />';
+          }).join('');
           return '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;"><strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' + stBadge + '</div>' +
+            (thumbsHtml ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">' + thumbsHtml + '</div>' : '') +
             '<div class="split-box" style="margin-top:6px;">' +
-              '<div class="split-row"><span>Date &amp; Slot</span><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot || 'Morning') + ' (' + esc(b.exactTime || '') + ')</strong></div>' +
+              '<div class="split-row"><span>Event Date &amp; Slot</span><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot || 'Morning') + ' (' + esc(b.exactTime || '') + ')</strong></div>' +
+              '<div class="split-row"><span>Occasion</span><strong>' + esc(occTxt) + '</strong></div>' +
               '<div class="split-row"><span>Location</span><strong>' + esc(b.city || '') + ', ' + esc(b.district || '') + '</strong></div>' +
               '<div class="split-row"><span>Venue</span><strong>' + esc(b.venueAddress || '-') + '</strong></div>' +
               '<div class="split-row"><span>Packages</span><strong>' + itemsTxt + '</strong></div>' +
+              '<div class="split-row"><span>Payment Method</span><strong>' + esc(b.paymentMethod || 'UPI') + (b.paymentRef ? ' (' + esc(b.paymentRef) + ')' : '') + '</strong></div>' +
               '<div class="split-row"><span>Paid / Total</span><strong>₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' / ₹' + Number(b.totalPrice || 0).toLocaleString('en-IN') + '</strong></div>' +
               '<div class="split-row"><span>Balance Due</span><strong style="color:var(--danger);">₹' + bal.toLocaleString('en-IN') + '</strong></div>' +
               '<div class="split-row"><span>E-Sign</span><strong>' + esc(b.eSign || '-') + '</strong></div>' +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-              '<button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Request</button>' +
+              '<button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Order &amp; Unlock Initial Pay</button>' +
               '<button type="button" class="btn btn-danger btn-xs" data-reject-pay="' + b.id + '">✕ Reject</button>' +
               (bal > 0 ? '<button type="button" class="btn btn-primary btn-xs" data-mark-paid="' + b.id + '">Record Bal (₹' + bal.toLocaleString('en-IN') + ')</button>' : '<span class="badge badge-paid">Settled</span>') +
             '</div></div>';
@@ -1162,6 +1175,19 @@
         if (rej) { var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); }); if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); } return; }
         var mp = e.target.closest('[data-mark-paid]');
         if (mp) { var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); }); if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); } return; }
+        var cpi = e.target.closest('[data-cust-pay-init]');
+        if (cpi) {
+          var cbk = store.bookings.find(function (x) { return x.id === cpi.getAttribute('data-cust-pay-init'); });
+          if (cbk) {
+            var advAmt = Math.min(Number(cbk.totalPrice || 0), Math.round(Number(cbk.totalPrice || 0) * 0.2));
+            cbk.paidAmount = Math.max(Number(cbk.paidAmount || 0), advAmt);
+            cbk.customerNotice = 'Initial booking payment (₹' + advAmt.toLocaleString('en-IN') + ') recorded via ' + (cbk.paymentMethod || 'UPI') + '.';
+            saveStore();
+            renderMyBookings();
+            alert('Initial payment of ₹' + advAmt.toLocaleString('en-IN') + ' recorded! Admin can now see full payment & event details.');
+          }
+          return;
+        }
         var del = e.target.closest('[data-del-srv]');
         if (del) { store.services = store.services.filter(function (x) { return x.id !== del.getAttribute('data-del-srv'); }); saveStore(); renderAdmin(); return; }
         var ed = e.target.closest('[data-edit-srv]');
@@ -1343,10 +1369,24 @@
       
       var pmEl = document.getElementById('paymentMethodSelect');
       if (pmEl) pmEl.addEventListener('change', renderCart);
+      var remModal = document.getElementById('balanceReminderModal');
+      function closeReminderModal() {
+        if (!remModal) return;
+        remModal.classList.remove('open');
+        remModal.style.display = 'none';
+      }
       var closeRem = document.getElementById('closeReminderModalBtn');
-      if (closeRem) closeRem.addEventListener('click', function () { document.getElementById('balanceReminderModal').classList.remove('open'); });
+      if (closeRem) closeRem.addEventListener('click', closeReminderModal);
+      if (remModal) {
+        remModal.addEventListener('click', function (e) {
+          if (e.target === remModal) closeReminderModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeReminderModal();
+      });
       var goRem = document.getElementById('goMyEventsReminderBtn');
-      if (goRem) goRem.addEventListener('click', function () { document.getElementById('balanceReminderModal').classList.remove('open'); setCustTab('bookings'); });
+      if (goRem) goRem.addEventListener('click', function () { closeReminderModal(); setCustTab('bookings'); });
 
       restoreSession();
     })();
