@@ -679,6 +679,44 @@
       border-radius: 12px;
       margin: 8px 0;
     }
+  
+    /* Restore smooth up/down touch scrolling on login screens & all views */
+    html, body {
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior-y: contain !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      display: block !important;
+    }
+    .mobile-frame {
+      height: auto !important;
+      min-height: 100dvh !important;
+      max-height: none !important;
+      margin: 0 auto !important;
+      overflow: visible !important;
+    }
+    @media (min-width: 520px) {
+      .mobile-frame {
+        min-height: 820px !important;
+        border-radius: 28px !important;
+        border: 1px solid var(--accent-border) !important;
+        margin: 12px auto !important;
+      }
+    }
+    .app-body {
+      overflow: visible !important;
+      max-height: none !important;
+      padding-bottom: 84px !important;
+      touch-action: pan-y !important;
+    }
+    .bottom-nav {
+      position: sticky !important;
+      bottom: 0 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -935,6 +973,7 @@
                     <option value="Catering & Stalls">Catering &amp; Stalls</option>
                     <option value="Photography & Rentals">Photography &amp; Rentals</option>
                     <option value="Makeup & Mehndi">Makeup &amp; Mehndi</option>
+                    <option value="__CUSTOM__">+ Custom Category</option>
                   </select>
                 </div>
                 <div>
@@ -942,11 +981,20 @@
                   <input id="srvPrice" type="number" min="0" required placeholder="5500" />
                 </div>
               </div>
+              <div id="customCatWrap" class="hidden">
+                <label for="srvCustomCategory">Custom Category Name</label>
+                <input id="srvCustomCategory" type="text" placeholder="Enter custom service category" />
+              </div>
               <label for="srvPhoto">Photo URL</label>
               <input id="srvPhoto" type="url" placeholder="https://..." />
+              <label for="srvPhotoFile">Upload Photo From Device</label>
+              <input id="srvPhotoFile" type="file" accept="image/*" />
               <label for="srvDetails">Details</label>
               <textarea id="srvDetails" required placeholder="Included items..."></textarea>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Save Service</button>
+              <div class="row-2">
+                <button type="submit" class="btn btn-primary" id="saveSrvBtn">Save Service</button>
+                <button type="button" class="btn btn-outline hidden" id="cancelSrvEditBtn">Cancel Edit</button>
+              </div>
             </form>
           </div>
           <div id="adminServicesList"></div>
@@ -964,7 +1012,12 @@
             <label for="cfgPhone">Phone</label><input id="cfgPhone" type="text" />
             <label for="cfgWhatsapp">WhatsApp (91...)</label><input id="cfgWhatsapp" type="text" />
             <label for="cfgUpi">UPI ID</label><input id="cfgUpi" type="text" />
-            <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;">Save Settings</button>
+            <label for="cfgZohoUrl">Zoho Billing Sync Endpoint / Link</label>
+            <input id="cfgZohoUrl" type="url" placeholder="https://.../api/zoho-sync or Zoho Billing URL" />
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <button type="button" id="openZohoLinkBtn" class="btn btn-outline btn-xs" style="flex:1;">Open Zoho Billing Link</button>
+              <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="flex:2;">Save Settings</button>
+            </div>
             <div class="row-2" style="margin-top:8px;">
               <button type="button" id="exportBtn" class="btn btn-outline btn-xs">Export JSON</button>
               <label class="btn btn-outline btn-xs" style="margin:0; cursor:pointer;">Import JSON<input id="importInput" type="file" accept=".json" style="display:none;" /></label>
@@ -1273,9 +1326,13 @@
         }).join('');
 
         document.getElementById('adminServicesList').innerHTML = store.services.map(function (s) {
-          return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;">' +
-            '<div><strong>' + esc(s.title) + '</strong><div style="font-size:0.76rem;color:var(--accent);">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +
-            '<button type="button" class="btn btn-danger btn-xs" data-del-srv="' + s.id + '">Del</button></div>';
+          return '<div class="card" style="display:flex;gap:10px;align-items:center;">' +
+            '<img src="' + s.photo + '" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;" />' +
+            '<div style="flex:1;min-width:0;"><strong>' + esc(s.title) + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + esc(s.category) + '</div><div style="font-size:0.78rem;color:var(--accent);font-weight:800;">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +
+            '<div style="display:flex;flex-direction:column;gap:4px;">' +
+              '<button type="button" class="btn btn-outline btn-xs" data-edit-srv="' + s.id + '">Edit</button>' +
+              '<button type="button" class="btn btn-danger btn-xs" data-del-srv="' + s.id + '">Del</button>' +
+            '</div></div>';
         }).join('');
 
         var allTot = store.bookings.reduce(function (a, b) { return a + Number(b.totalPrice || 0); }, 0);
@@ -1352,7 +1409,92 @@
 
       // Admin Login
       document.getElementById('adminBtn').addEventListener('click', function () { showScreen('adminLogin'); });
-      document.getElementById('backToCustBtn').addEventListener('click', function () { showScreen('customerLogin'); });
+      document.getElementById('backToCustBtn').addEventListener('click', function () { 
+      // Zoho link opener
+      var zohoBtn = document.getElementById('openZohoLinkBtn');
+      if (zohoBtn) {
+        zohoBtn.addEventListener('click', function () {
+          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';
+          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
+          window.open(zUrl, '_blank', 'noopener');
+        });
+      }
+
+      // Custom category toggle
+      var srvCatEl = document.getElementById('srvCategory');
+      if (srvCatEl) {
+        srvCatEl.addEventListener('change', function () {
+          var wrap = document.getElementById('customCatWrap');
+          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');
+        });
+      }
+
+      // Cancel edit
+      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');
+      if (cancelEditBtn) {
+        cancelEditBtn.addEventListener('click', function () {
+          document.getElementById('addServiceForm').reset();
+          document.getElementById('editServiceId').value = '';
+          document.getElementById('saveSrvBtn').textContent = 'Save Service';
+          cancelEditBtn.classList.add('hidden');
+          document.getElementById('customCatWrap').classList.add('hidden');
+        });
+      }
+
+      // Photo file compression to data URL
+      var srvFileEl = document.getElementById('srvPhotoFile');
+      if (srvFileEl) {
+        srvFileEl.addEventListener('change', function () {
+          var f = srvFileEl.files && srvFileEl.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var c = document.createElement('canvas');
+              var maxD = 1000, w = img.width, h = img.height;
+              if (w > maxD || h > maxD) {
+                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }
+                else { w = Math.round(w * maxD / h); h = maxD; }
+              }
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
+            };
+            img.src = ev.target.result;
+          };
+          r.readAsDataURL(f);
+        });
+      }
+
+      // Edit service delegation & save update support
+      document.addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-edit-srv]');
+        if (!ed) return;
+        var id = ed.getAttribute('data-edit-srv');
+        var s = store.services.find(function (x) { return x.id === id; });
+        if (!s) return;
+        document.getElementById('editServiceId').value = s.id;
+        document.getElementById('srvTitle').value = s.title;
+        var sel = document.getElementById('srvCategory');
+        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });
+        if (exists) {
+          sel.value = s.category;
+          document.getElementById('customCatWrap').classList.add('hidden');
+        } else {
+          sel.value = '__CUSTOM__';
+          document.getElementById('customCatWrap').classList.remove('hidden');
+          document.getElementById('srvCustomCategory').value = s.category;
+        }
+        document.getElementById('srvPrice').value = s.price;
+        document.getElementById('srvPhoto').value = s.photo;
+        document.getElementById('srvDetails').value = s.details;
+        document.getElementById('saveSrvBtn').textContent = 'Update Service';
+        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
+        document.getElementById('appBody').scrollTop = 0;
+      });
+
+      showScreen('customerLogin'); });
       document.getElementById('doAdminLoginBtn').addEventListener('click', function () {
         var u = document.getElementById('adminUser').value.trim() || 'admin';
         var p = document.getElementById('adminPin').value.trim();
@@ -1363,6 +1505,7 @@
         document.getElementById('cfgPhone').value = store.settings.phone;
         document.getElementById('cfgWhatsapp').value = store.settings.whatsapp;
         document.getElementById('cfgUpi').value = store.settings.upi;
+        if (document.getElementById('cfgZohoUrl')) document.getElementById('cfgZohoUrl').value = store.settings.zohoUrl || '/api/zoho-sync';
         renderAdmin();
         showScreen('adminApp');
       });
@@ -1522,17 +1665,30 @@
 
       document.getElementById('addServiceForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        store.services.unshift({
-          id: 's_' + Date.now(),
+        var editId = document.getElementById('editServiceId').value;
+        var selVal = document.getElementById('srvCategory').value;
+        var cat = selVal === '__CUSTOM__' ? (document.getElementById('srvCustomCategory').value.trim() || 'Custom Service') : selVal;
+        var payload = {
+          id: editId || ('s_' + Date.now()),
           title: document.getElementById('srvTitle').value.trim(),
-          category: document.getElementById('srvCategory').value,
+          category: cat,
           occasion: 'Birthday',
           price: Number(document.getElementById('srvPrice').value || 0),
           photo: document.getElementById('srvPhoto').value.trim() || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85',
           details: document.getElementById('srvDetails').value.trim()
-        });
+        };
+        if (editId) {
+          var idx = store.services.findIndex(function (x) { return x.id === editId; });
+          if (idx !== -1) store.services[idx] = payload;
+        } else {
+          store.services.unshift(payload);
+        }
         saveStore();
         e.target.reset();
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('saveSrvBtn').textContent = 'Save Service';
+        document.getElementById('cancelSrvEditBtn').classList.add('hidden');
+        document.getElementById('customCatWrap').classList.add('hidden');
         renderAdmin();
       });
 
@@ -1540,6 +1696,7 @@
         store.settings.phone = document.getElementById('cfgPhone').value.trim();
         store.settings.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
         store.settings.upi = document.getElementById('cfgUpi').value.trim();
+        if (document.getElementById('cfgZohoUrl')) store.settings.zohoUrl = document.getElementById('cfgZohoUrl').value.trim();
         saveStore();
         alert('Settings saved.');
       });
