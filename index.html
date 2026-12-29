@@ -610,7 +610,21 @@
             <input id="cfgZohoUrl" type="url" placeholder="https://.../api/zoho-sync or Zoho Billing URL" />
             <div style="display:flex;gap:6px;margin-bottom:8px;">
               <button type="button" id="openZohoLinkBtn" class="btn btn-outline btn-xs" style="flex:1;">Open Zoho Billing Link</button>
-              <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="flex:2;">Save Settings</button>
+              
+            <div class="split-box" style="margin-top:6px;">
+              <strong>Custom Transport Charges (Admin Editable)</strong>
+              <div class="row-2" style="margin-top:6px;">
+                <div><label for="cfgMinKm">Min KM</label><input id="cfgMinKm" type="number" min="0" value="15" /></div>
+                <div><label for="cfgMaxKm">Max KM</label><input id="cfgMaxKm" type="number" min="1" value="75" /></div>
+              </div>
+              <div class="row-2">
+                <div><label for="cfgMinKmFee">Min KM Fee (₹)</label><input id="cfgMinKmFee" type="number" min="0" value="500" /></div>
+                <div><label for="cfgMaxKmFee">Max KM Fee (₹)</label><input id="cfgMaxKmFee" type="number" min="0" value="1800" /></div>
+              </div>
+              <label for="cfgDistanceKmInput">Google Map Distance KM (Estimate)</label>
+              <input id="cfgDistanceKmInput" type="number" min="0" value="25" />
+            </div>
+            <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="flex:2;">Save Settings</button>
             </div>
             <div class="row-2" style="margin-top:8px;">
               <button type="button" id="exportBtn" class="btn btn-outline btn-xs">Export JSON</button>
@@ -829,6 +843,53 @@
         touchSession(true);
       }
 
+      
+      function autoLogoForService(title, cat) {
+        var t = String((title || '') + ' ' + (cat || '')).toLowerCase();
+        if (t.indexOf('flower') !== -1 || t.indexOf('floral') !== -1 || t.indexOf('rose') !== -1 || t.indexOf('marigold') !== -1) return '🌸';
+        if (t.indexOf('pyro') !== -1 || t.indexOf('fog') !== -1 || t.indexOf('entry') !== -1 || t.indexOf('fire') !== -1) return '🎆';
+        if (t.indexOf('bouncy') !== -1 || t.indexOf('game') !== -1 || t.indexOf('kids') !== -1 || t.indexOf('mascot') !== -1) return '🏰';
+        if (t.indexOf('food') !== -1 || t.indexOf('stall') !== -1 || t.indexOf('popcorn') !== -1 || t.indexOf('ice') !== -1) return '🍨';
+        if (t.indexOf('photo') !== -1 || t.indexOf('camera') !== -1 || t.indexOf('video') !== -1 || t.indexOf('drone') !== -1) return '📸';
+        if (t.indexOf('mehndi') !== -1 || t.indexOf('makeup') !== -1 || t.indexOf('bridal') !== -1) return '💄';
+        if (t.indexOf('haldi') !== -1) return '🌼';
+        if (t.indexOf('stage') !== -1 || t.indexOf('royal') !== -1 || t.indexOf('palace') !== -1) return '👑';
+        return '🎈';
+      }
+
+      function syncCategoryChips() {
+        var chipBar = document.getElementById('categoryChips');
+        if (!chipBar) return;
+        var baseCats = ['All', 'Decorations', 'Special Entries', 'Activities', 'Catering & Stalls', 'Photography & Rentals', 'Makeup & Mehndi'];
+        var extraCats = [];
+        store.services.forEach(function (s) {
+          var c = String(s.category || '').trim();
+          if (c && baseCats.indexOf(c) === -1 && extraCats.indexOf(c) === -1) extraCats.push(c);
+        });
+        var allCats = baseCats.concat(extraCats);
+        chipBar.innerHTML = allCats.map(function (c) {
+          var ico = c === 'All' ? '✨' : autoLogoForService(c, c);
+          var act = state.category === c ? ' active' : '';
+          return '<button type="button" class="chip' + act + '" data-cat="' + esc(c) + '">' + ico + ' ' + esc(c) + '</button>';
+        }).join('');
+      }
+
+      function computeAutoTransportFee(city) {
+        var c = String(city || '').toLowerCase();
+        if (c === 'rayachoti' || c === 'madanapalle') return { fee: 0, label: 'Local Free (' + city + ')' };
+        var s = store.settings || {};
+        var minKm = Number(s.minKm ?? 15);
+        var maxKm = Number(s.maxKm ?? 75);
+        var minFee = Number(s.minKmFee ?? 500);
+        var maxFee = Number(s.maxKmFee ?? 1800);
+        var km = Number(s.distanceKm ?? 25);
+        if (km <= minKm) return { fee: minFee, label: 'Map ' + km + ' km (Min ' + minKm + ' km)' };
+        if (km >= maxKm) return { fee: maxFee, label: 'Map ' + km + ' km (Max ' + maxKm + ' km)' };
+        var ratio = (km - minKm) / Math.max(1, (maxKm - minKm));
+        var fee = Math.round(minFee + ratio * (maxFee - minFee));
+        return { fee: fee, label: 'Map ' + km + ' km (' + minKm + '–' + maxKm + ' km scale)' };
+      }
+
       function populateCities() {
         var d = document.getElementById('filterDistrict').value;
         var list = districts[d] || [];
@@ -853,6 +914,7 @@
       }
 
       function renderPackages() {
+        syncCategoryChips();
         var occ = document.getElementById('filterOccasion').value;
         var items = store.services.filter(function (s) {
           if (state.category !== 'All' && s.category !== state.category) return false;
@@ -890,9 +952,14 @@
         if (!state.cart.length) { box.textContent = 'Your cart is empty.'; ck.classList.add('hidden'); return; }
         var city = document.getElementById('filterCity').value || 'Rayachoti';
         var isLocal = (city === 'Rayachoti' || city === 'Madanapalle');
+        var autoT = computeAutoTransportFee(city);
+        var minFee = Number(store.settings.minKmFee ?? 500);
+        var maxFee = Number(store.settings.maxKmFee ?? 1800);
         document.getElementById('travelZoneSelect').innerHTML = isLocal
-          ? '<option value="0">Local Area (' + esc(city) + ') — Free (₹0)</option>'
-          : '<option value="500">Outstation (15–30 km) — +₹500</option><option value="1200">Outstation (30–75 km) — +₹1,200</option>';
+          ? '<option value="0">Local Area (' + esc(city) + ') — Free Services (₹0)</option>'
+          : '<option value="' + autoT.fee + '">Auto Map (' + esc(autoT.label) + ') — +₹' + autoT.fee.toLocaleString('en-IN') + '</option>' +
+            '<option value="' + minFee + '">Min KM Slab — +₹' + minFee.toLocaleString('en-IN') + '</option>' +
+            '<option value="' + maxFee + '">Max KM Slab — +₹' + maxFee.toLocaleString('en-IN') + '</option>';
 
         var sub = state.cart.reduce(function (a, b) { return a + Number(b.price || 0); }, 0);
         var tFee = Number(document.getElementById('travelZoneSelect').value || 0);
@@ -978,7 +1045,7 @@
           var stBadge = st === 'accepted' ? '<span class="badge badge-paid">Accepted</span>' : (st === 'rejected' ? '<span class="badge badge-rejected">Rejected</span>' : '<span class="badge badge-due">Pending Request</span>');
           var occTxt = (b.items && b.items[0] && b.items[0].occasion) ? b.items[0].occasion : (document.getElementById('filterOccasion') ? document.getElementById('filterOccasion').value : 'Event');
           var thumbsHtml = (b.items || []).filter(function (i) { return i.photo; }).map(function (i) {
-            return '<img src="' + i.photo + '" alt="" style="width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;" />';
+            return '<img src="' + i.photo + '" alt="" data-open-bk-modal="' + b.id + '" style="width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1;cursor:pointer;" title="Tap for Max Photo & Details" />';
           }).join('');
           return '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;"><strong>' + esc(b.customerName) + ' (' + esc(b.customerPhone) + ')</strong>' + stBadge + '</div>' +
@@ -995,7 +1062,7 @@
               '<div class="split-row"><span>E-Sign</span><strong>' + esc(b.eSign || '-') + '</strong></div>' +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
-              '<button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Order &amp; Unlock Initial Pay</button>' +
+              '<button type="button" class="btn btn-outline btn-xs" data-open-bk-modal="' + b.id + '">🔍 Max Photo &amp; Details</button><button type="button" class="btn btn-success btn-xs" data-accept-pay="' + b.id + '">✓ Accept Order &amp; Unlock Initial Pay</button>' +
               '<button type="button" class="btn btn-danger btn-xs" data-reject-pay="' + b.id + '">✕ Reject</button>' +
               (bal > 0 ? '<button type="button" class="btn btn-primary btn-xs" data-mark-paid="' + b.id + '">Record Bal (₹' + bal.toLocaleString('en-IN') + ')</button>' : '<span class="badge badge-paid">Settled</span>') +
             '</div></div>';
@@ -1004,7 +1071,7 @@
         document.getElementById('adminServicesList').innerHTML = store.services.map(function (s) {
           return '<div class="card" style="display:flex;gap:10px;align-items:center;">' +
             '<img src="' + s.photo + '" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px;flex-shrink:0;" />' +
-            '<div style="flex:1;min-width:0;"><strong>' + esc(s.title) + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + esc(s.category) + '</div><div style="font-size:0.78rem;color:var(--accent);font-weight:800;">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +
+            '<div style="flex:1;min-width:0;"><strong>' + autoLogoForService(s.title, s.category) + ' ' + esc(s.title) + '</strong><div style="font-size:0.72rem;color:var(--muted);">' + esc(s.category) + '</div><div style="font-size:0.78rem;color:var(--accent);font-weight:800;">₹' + Number(s.price).toLocaleString('en-IN') + '</div></div>' +
             '<div style="display:flex;flex-direction:column;gap:4px;">' +
               '<button type="button" class="btn btn-outline btn-xs" data-edit-srv="' + s.id + '">Edit</button>' +
               '<button type="button" class="btn btn-danger btn-xs" data-del-srv="' + s.id + '">Del</button>' +
@@ -1175,6 +1242,25 @@
         if (rej) { var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); }); if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); } return; }
         var mp = e.target.closest('[data-mark-paid]');
         if (mp) { var b2 = store.bookings.find(function (x) { return x.id === mp.getAttribute('data-mark-paid'); }); if (b2) { b2.paidAmount = b2.totalPrice; saveStore(); renderAdmin(); } return; }
+        var obm = e.target.closest('[data-open-bk-modal]');
+        if (obm) {
+          var mbk = store.bookings.find(function (x) { return x.id === obm.getAttribute('data-open-bk-modal'); });
+          if (mbk) {
+            var firstImg = (mbk.items && mbk.items[0] && mbk.items[0].photo) || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85';
+            document.getElementById('modalTitle').textContent = mbk.customerName + ' — ' + mbk.date + ' (' + mbk.slot + ')';
+            document.getElementById('modalImg').src = firstImg;
+            document.getElementById('modalImg').style.display = 'block';
+            document.getElementById('modalDetails').textContent =
+              'Phone: ' + mbk.customerPhone + '\n' +
+              'Location: ' + mbk.city + ', ' + (mbk.district || '') + '\n' +
+              'Venue: ' + (mbk.venueAddress || '-') + '\n' +
+              'Packages: ' + (mbk.items || []).map(function (it) { return it.title + ' (₹' + it.price + ')'; }).join(', ') + '\n' +
+              'Payment: ' + (mbk.paymentMethod || 'UPI') + ' | Paid ₹' + (mbk.paidAmount || 0) + ' / ₹' + (mbk.totalPrice || 0) + '\n' +
+              'E-Sign: ' + (mbk.eSign || '-');
+            document.getElementById('photoModal').classList.add('open');
+          }
+          return;
+        }
         var cpi = e.target.closest('[data-cust-pay-init]');
         if (cpi) {
           var cbk = store.bookings.find(function (x) { return x.id === cpi.getAttribute('data-cust-pay-init'); });
@@ -1386,7 +1472,50 @@
         if (e.key === 'Escape') closeReminderModal();
       });
       var goRem = document.getElementById('goMyEventsReminderBtn');
-      if (goRem) goRem.addEventListener('click', function () { closeReminderModal(); setCustTab('bookings'); });
+      if (goRem) goRem.addEventListener('click', function () {
+        closeReminderModal();
+        setCustTab('bookings');
+        var mine = store.bookings.filter(function (b) { return b.customerPhone === state.customer.phone; });
+        var dueBk = mine.find(function (b) { return Number(b.totalPrice || 0) > Number(b.paidAmount || 0); });
+        if (dueBk) {
+          var bal = Math.max(0, Number(dueBk.totalPrice || 0) - Number(dueBk.paidAmount || 0));
+          document.getElementById('payBalBookingId').value = dueBk.id;
+          document.getElementById('payBalSummary').innerHTML = '<strong>' + esc(dueBk.date) + ' &bull; ' + esc(dueBk.city) + '</strong><br />Total: ₹' + Number(dueBk.totalPrice).toLocaleString('en-IN') + ' | Paid: ₹' + Number(dueBk.paidAmount || 0).toLocaleString('en-IN') + ' | <strong>Balance: ₹' + bal.toLocaleString('en-IN') + '</strong>';
+          document.getElementById('payBalAmount').value = bal;
+          document.getElementById('payBalanceModal').classList.add('open');
+        }
+      });
+
+      
+      var closePb = document.getElementById('closePayBalModalBtn');
+      if (closePb) closePb.addEventListener('click', function () { document.getElementById('payBalanceModal').classList.remove('open'); });
+      var subPb = document.getElementById('submitPayBalBtn');
+      if (subPb) subPb.addEventListener('click', function () {
+        var bid = document.getElementById('payBalBookingId').value;
+        var bk = store.bookings.find(function (x) { return x.id === bid; });
+        if (!bk) return;
+        var amt = Math.max(1, Number(document.getElementById('payBalAmount').value || 0));
+        var bal = Math.max(0, Number(bk.totalPrice || 0) - Number(bk.paidAmount || 0));
+        if (amt > bal) amt = bal;
+        bk.paidAmount = Number(bk.paidAmount || 0) + amt;
+        bk.paymentMethod = document.getElementById('payBalMethod').value;
+        bk.paymentRef = document.getElementById('payBalRef').value.trim();
+        saveStore();
+        document.getElementById('payBalanceModal').classList.remove('open');
+        renderMyBookings();
+        alert('Balance payment of ₹' + amt.toLocaleString('en-IN') + ' recorded!');
+      });
+      var origSaveSet = document.getElementById('saveSettingsBtn');
+      if (origSaveSet) {
+        origSaveSet.addEventListener('click', function () {
+          store.settings.minKm = Number(document.getElementById('cfgMinKm').value || 15);
+          store.settings.maxKm = Number(document.getElementById('cfgMaxKm').value || 75);
+          store.settings.minKmFee = Number(document.getElementById('cfgMinKmFee').value || 500);
+          store.settings.maxKmFee = Number(document.getElementById('cfgMaxKmFee').value || 1800);
+          store.settings.distanceKm = Number(document.getElementById('cfgDistanceKmInput').value || 25);
+          saveStore();
+        });
+      }
 
       restoreSession();
     })();
@@ -1400,6 +1529,30 @@
       </div>
       <div id="balanceReminderBody" class="split-box" style="margin-top:8px;"></div>
       <button type="button" id="goMyEventsReminderBtn" class="btn btn-primary" style="width:100%;">Open My Events &amp; Pay Balance</button>
+    </div>
+  </div>
+
+
+  <div id="payBalanceModal" class="sheet-backdrop">
+    <div class="sheet-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>💳 Pay Remaining Balance</strong>
+        <button type="button" id="closePayBalModalBtn" class="btn btn-outline btn-xs">✕</button>
+      </div>
+      <div id="payBalSummary" class="split-box" style="margin-top:8px;"></div>
+      <input type="hidden" id="payBalBookingId" value="" />
+      <label for="payBalAmount">Amount to Pay (₹)</label>
+      <input id="payBalAmount" type="number" min="1" />
+      <label for="payBalMethod">Payment Method</label>
+      <select id="payBalMethod">
+        <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
+        <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
+        <option value="Credit / Debit Card">Credit / Debit Card</option>
+        <option value="Cash at Venue / Branch">Cash at Venue / Branch</option>
+      </select>
+      <label for="payBalRef">Transaction / UTR Ref (Optional)</label>
+      <input id="payBalRef" type="text" placeholder="Enter UPI UTR or receipt ref" />
+      <button type="button" id="submitPayBalBtn" class="btn btn-success" style="width:100%;">Submit Balance Payment</button>
     </div>
   </div>
 
