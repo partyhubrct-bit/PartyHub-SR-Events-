@@ -408,7 +408,7 @@
     .lamp-cone {
       opacity: calc(0.9 * var(--lamp-on));
       transition: opacity 0.3s ease;
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .lamp-bulb {
@@ -452,7 +452,7 @@
     .lamp-card.locked {
       opacity: 0.36;
       filter: grayscale(0.6);
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .lamp-card.lit {
@@ -782,7 +782,7 @@
             </div>
           </div>
 
-          <div class="lamp-card locked" id="lampLoginCard">
+          <div class="lamp-card lit" id="lampLoginCard">
             <div id="custLoginMsg" class="alert-warn hidden"></div>
             <label for="custName">Full Name</label>
             <input id="custName" type="text" placeholder="Enter your full name" />
@@ -1409,92 +1409,8 @@
 
       // Admin Login
       document.getElementById('adminBtn').addEventListener('click', function () { showScreen('adminLogin'); });
-      document.getElementById('backToCustBtn').addEventListener('click', function () { 
-      // Zoho link opener
-      var zohoBtn = document.getElementById('openZohoLinkBtn');
-      if (zohoBtn) {
-        zohoBtn.addEventListener('click', function () {
-          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';
-          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
-          window.open(zUrl, '_blank', 'noopener');
-        });
-      }
+      document.getElementById('backToCustBtn').addEventListener('click', function () { showScreen('customerLogin'); });
 
-      // Custom category toggle
-      var srvCatEl = document.getElementById('srvCategory');
-      if (srvCatEl) {
-        srvCatEl.addEventListener('change', function () {
-          var wrap = document.getElementById('customCatWrap');
-          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');
-        });
-      }
-
-      // Cancel edit
-      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');
-      if (cancelEditBtn) {
-        cancelEditBtn.addEventListener('click', function () {
-          document.getElementById('addServiceForm').reset();
-          document.getElementById('editServiceId').value = '';
-          document.getElementById('saveSrvBtn').textContent = 'Save Service';
-          cancelEditBtn.classList.add('hidden');
-          document.getElementById('customCatWrap').classList.add('hidden');
-        });
-      }
-
-      // Photo file compression to data URL
-      var srvFileEl = document.getElementById('srvPhotoFile');
-      if (srvFileEl) {
-        srvFileEl.addEventListener('change', function () {
-          var f = srvFileEl.files && srvFileEl.files[0];
-          if (!f) return;
-          var r = new FileReader();
-          r.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var c = document.createElement('canvas');
-              var maxD = 1000, w = img.width, h = img.height;
-              if (w > maxD || h > maxD) {
-                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }
-                else { w = Math.round(w * maxD / h); h = maxD; }
-              }
-              c.width = w; c.height = h;
-              c.getContext('2d').drawImage(img, 0, 0, w, h);
-              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
-            };
-            img.src = ev.target.result;
-          };
-          r.readAsDataURL(f);
-        });
-      }
-
-      // Edit service delegation & save update support
-      document.addEventListener('click', function (e) {
-        var ed = e.target.closest('[data-edit-srv]');
-        if (!ed) return;
-        var id = ed.getAttribute('data-edit-srv');
-        var s = store.services.find(function (x) { return x.id === id; });
-        if (!s) return;
-        document.getElementById('editServiceId').value = s.id;
-        document.getElementById('srvTitle').value = s.title;
-        var sel = document.getElementById('srvCategory');
-        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });
-        if (exists) {
-          sel.value = s.category;
-          document.getElementById('customCatWrap').classList.add('hidden');
-        } else {
-          sel.value = '__CUSTOM__';
-          document.getElementById('customCatWrap').classList.remove('hidden');
-          document.getElementById('srvCustomCategory').value = s.category;
-        }
-        document.getElementById('srvPrice').value = s.price;
-        document.getElementById('srvPhoto').value = s.photo;
-        document.getElementById('srvDetails').value = s.details;
-        document.getElementById('saveSrvBtn').textContent = 'Update Service';
-        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
-        document.getElementById('appBody').scrollTop = 0;
-      });
-
-      showScreen('customerLogin'); });
       document.getElementById('doAdminLoginBtn').addEventListener('click', function () {
         var u = document.getElementById('adminUser').value.trim() || 'admin';
         var p = document.getElementById('adminPin').value.trim();
@@ -1736,8 +1652,106 @@
         document.getElementById('modalImg').style.display = 'block';
       });
 
+      // Zoho link opener
+      var zohoBtn = document.getElementById('openZohoLinkBtn');
+      if (zohoBtn) {
+        zohoBtn.addEventListener('click', function () {
+          var zUrl = (document.getElementById('cfgZohoUrl') && document.getElementById('cfgZohoUrl').value.trim()) || store.settings.zohoUrl || 'https://billing.zoho.com';
+          if (zUrl.indexOf('http') !== 0) zUrl = 'https://www.zoho.com/in/billing/';
+          window.open(zUrl, '_blank', 'noopener');
+        });
+      }
+
+      // Custom category toggle
+      var srvCatEl = document.getElementById('srvCategory');
+      if (srvCatEl) {
+        srvCatEl.addEventListener('change', function () {
+          var wrap = document.getElementById('customCatWrap');
+          if (wrap) wrap.classList.toggle('hidden', srvCatEl.value !== '__CUSTOM__');
+        });
+      }
+
+      // Cancel edit
+      var cancelEditBtn = document.getElementById('cancelSrvEditBtn');
+      if (cancelEditBtn) {
+        cancelEditBtn.addEventListener('click', function () {
+          document.getElementById('addServiceForm').reset();
+          document.getElementById('editServiceId').value = '';
+          document.getElementById('saveSrvBtn').textContent = 'Save Service';
+          cancelEditBtn.classList.add('hidden');
+          document.getElementById('customCatWrap').classList.add('hidden');
+        });
+      }
+
+      // Photo file compression to data URL
+      var srvFileEl = document.getElementById('srvPhotoFile');
+      if (srvFileEl) {
+        srvFileEl.addEventListener('change', function () {
+          var f = srvFileEl.files && srvFileEl.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var c = document.createElement('canvas');
+              var maxD = 1000, w = img.width, h = img.height;
+              if (w > maxD || h > maxD) {
+                if (w > h) { h = Math.round(h * maxD / w); w = maxD; }
+                else { w = Math.round(w * maxD / h); h = maxD; }
+              }
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              document.getElementById('srvPhoto').value = c.toDataURL('image/jpeg', 0.8);
+            };
+            img.src = ev.target.result;
+          };
+          r.readAsDataURL(f);
+        });
+      }
+
+      // Edit service delegation & save update support
+      document.addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-edit-srv]');
+        if (!ed) return;
+        var id = ed.getAttribute('data-edit-srv');
+        var s = store.services.find(function (x) { return x.id === id; });
+        if (!s) return;
+        document.getElementById('editServiceId').value = s.id;
+        document.getElementById('srvTitle').value = s.title;
+        var sel = document.getElementById('srvCategory');
+        var exists = Array.from(sel.options).some(function (o) { return o.value === s.category; });
+        if (exists) {
+          sel.value = s.category;
+          document.getElementById('customCatWrap').classList.add('hidden');
+        } else {
+          sel.value = '__CUSTOM__';
+          document.getElementById('customCatWrap').classList.remove('hidden');
+          document.getElementById('srvCustomCategory').value = s.category;
+        }
+        document.getElementById('srvPrice').value = s.price;
+        document.getElementById('srvPhoto').value = s.photo;
+        document.getElementById('srvDetails').value = s.details;
+        document.getElementById('saveSrvBtn').textContent = 'Update Service';
+        document.getElementById('cancelSrvEditBtn').classList.remove('hidden');
+        document.getElementById('appBody').scrollTop = 0;
+      });
+
+      showScreen('customerLogin');
       showScreen('customerLogin');
     })();
   </script>
+
+<style>
+  html, body, .mobile-frame, #appBody {
+    pointer-events: auto !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .sheet-backdrop:not(.open) {
+    display: none !important;
+    pointer-events: none !important;
+  }
+</style>
+
 </body>
 </html>
