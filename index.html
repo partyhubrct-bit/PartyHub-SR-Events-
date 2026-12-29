@@ -493,6 +493,16 @@
               <div class="split-box" id="paymentSplitBox"></div>
               <label for="initialPaidInput">Requested Advance (₹)</label>
               <input id="initialPaidInput" type="number" min="0" />
+              <label for="paymentMethodSelect">Payment Method</label>
+              <select id="paymentMethodSelect">
+                <option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option>
+                <option value="Bank Transfer (IMPS / NEFT)">Bank Transfer (IMPS / NEFT)</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Cash at Branch / Venue">Cash at Branch / Venue</option>
+              </select>
+              <label for="paymentRefInput">UTR / Transaction Reference (Optional)</label>
+              <input id="paymentRefInput" type="text" placeholder="Enter UPI UTR or receipt ref" />
+              <div id="officialPayBox" class="split-box" style="background:#eef2ff;font-size:0.75rem;"></div>
               <label for="customerESign">E-Signature (Full Name)</label>
               <input id="customerESign" type="text" placeholder="Type full name to sign" />
               <button type="button" id="confirmBookingBtn" class="btn btn-primary" style="width:100%;">Sign E-Agreement &amp; Confirm</button>
@@ -901,6 +911,12 @@
           '<div class="split-row"><span>70% Setup</span><strong>₹' + p70.toLocaleString('en-IN') + '</strong></div>' +
           '<div class="split-row"><span>10% Finish</span><strong>₹' + p10.toLocaleString('en-IN') + '</strong></div>';
         if (!document.getElementById('initialPaidInput').value) document.getElementById('initialPaidInput').value = p20;
+        var pm = document.getElementById('paymentMethodSelect');
+        var opBox = document.getElementById('officialPayBox');
+        if (pm && opBox) {
+          var mVal = pm.value;
+          opBox.innerHTML = '<strong>Official Payment Details:</strong><br />UPI: <strong>' + esc(store.settings.upi) + '</strong><br />Method: <strong>' + esc(mVal) + '</strong> &bull; Desk: ' + esc(store.settings.phone);
+        }
         ck.classList.remove('hidden');
         saveSession();
       }
@@ -917,10 +933,26 @@
         if (!mine.length) { box.textContent = 'No confirmed bookings yet.'; return; }
         box.innerHTML = mine.map(function (b) {
           var bal = Math.max(0, Number(b.totalPrice) - Number(b.paidAmount || 0));
+          var adv = Math.round(Number(b.totalPrice || 0) * 0.2);
+          var isAcc = b.payReqStatus === 'accepted';
+          var notice = isAcc
+            ? ('✅ Accepted by Admin! Please pay initial booking amount (₹' + adv.toLocaleString('en-IN') + ') via ' + esc(b.paymentMethod || 'UPI') + ' (' + esc(store.settings.upi) + ').')
+            : (b.payReqStatus === 'rejected' ? '❌ Payment request rejected. Contact Help Desk.' : '⏳ Waiting for Admin acceptance.');
           return '<div class="split-box"><strong>' + esc(b.date) + ' &bull; ' + esc(b.slot) + ' (' + esc(b.exactTime) + ')</strong><br />' +
-            esc(b.city) + ' — Total ₹' + Number(b.totalPrice).toLocaleString('en-IN') + ' | Paid ₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' | Bal ₹' + bal.toLocaleString('en-IN') +
-            '<br /><span class="badge">' + esc(b.payReqStatus || 'pending') + '</span></div>';
+            esc(b.city) + ' &bull; ' + esc(b.venueAddress || '') + '<br />' +
+            'Method: <strong>' + esc(b.paymentMethod || 'UPI') + '</strong>' + (b.paymentRef ? ' &bull; Ref: ' + esc(b.paymentRef) : '') + '<br />' +
+            'Total ₹' + Number(b.totalPrice).toLocaleString('en-IN') + ' | Paid ₹' + Number(b.paidAmount || 0).toLocaleString('en-IN') + ' | <strong style="color:var(--danger);">Bal ₹' + bal.toLocaleString('en-IN') + '</strong>' +
+            '<div class="alert-warn" style="margin-top:6px;margin-bottom:0;">' + notice + '</div></div>';
         }).join('');
+        if (dueTotal > 0 && !state._reminderShownThisSession) {
+          state._reminderShownThisSession = true;
+          var rb = document.getElementById('balanceReminderBody');
+          var rm = document.getElementById('balanceReminderModal');
+          if (rb && rm) {
+            rb.innerHTML = 'You have <strong>₹' + dueTotal.toLocaleString('en-IN') + '</strong> remaining balance across ' + mine.length + ' event(s).<br />UPI: <strong>' + esc(store.settings.upi) + '</strong>';
+            rm.classList.add('open');
+          }
+        }
       }
 
       function renderAdmin() {
@@ -1125,7 +1157,7 @@
           return;
         }
         var acc = e.target.closest('[data-accept-pay]');
-        if (acc) { var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); }); if (bk) { bk.payReqStatus = 'accepted'; saveStore(); renderAdmin(); alert('Payment request accepted.'); } return; }
+        if (acc) { var bk = store.bookings.find(function (x) { return x.id === acc.getAttribute('data-accept-pay'); }); if (bk) { bk.payReqStatus = 'accepted'; bk.customerNotice = 'Accepted by Admin — pay initial booking amount via ' + (bk.paymentMethod || 'UPI') + ' (' + store.settings.upi + ').'; saveStore(); renderAdmin(); alert('Booking & payment accepted! Message delivered to customer to pay initial booking amount.'); } return; }
         var rej = e.target.closest('[data-reject-pay]');
         if (rej) { var bkr = store.bookings.find(function (x) { return x.id === rej.getAttribute('data-reject-pay'); }); if (bkr) { bkr.payReqStatus = 'rejected'; saveStore(); renderAdmin(); alert('Payment request rejected.'); } return; }
         var mp = e.target.closest('[data-mark-paid]');
@@ -1169,7 +1201,11 @@
           slot: state.slot || 'Morning',
           exactTime: document.getElementById('customExactTime').value || '10:00',
           items: state.cart.slice(),
-          totalPrice: tot, paidAmount: paid, eSign: es, payReqStatus: 'pending'
+          paymentMethod: (document.getElementById('paymentMethodSelect') && document.getElementById('paymentMethodSelect').value) || 'UPI',
+          paymentRef: (document.getElementById('paymentRefInput') && document.getElementById('paymentRefInput').value.trim()) || '',
+          travelFee: tFee,
+          totalPrice: tot, paidAmount: paid, eSign: es, payReqStatus: 'pending',
+          customerNotice: 'Booking submitted. Waiting for Admin acceptance to unlock initial payment.'
         });
         saveStore();
         state.cart = [];
@@ -1304,8 +1340,28 @@
         document.addEventListener(ev, function () { touchSession(false); }, { passive: true });
       });
 
+      
+      var pmEl = document.getElementById('paymentMethodSelect');
+      if (pmEl) pmEl.addEventListener('change', renderCart);
+      var closeRem = document.getElementById('closeReminderModalBtn');
+      if (closeRem) closeRem.addEventListener('click', function () { document.getElementById('balanceReminderModal').classList.remove('open'); });
+      var goRem = document.getElementById('goMyEventsReminderBtn');
+      if (goRem) goRem.addEventListener('click', function () { document.getElementById('balanceReminderModal').classList.remove('open'); setCustTab('bookings'); });
+
       restoreSession();
     })();
   </script>
+
+  <div id="balanceReminderModal" class="sheet-backdrop">
+    <div class="sheet-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>⏰ Remaining Balance Reminder</strong>
+        <button type="button" id="closeReminderModalBtn" class="btn btn-outline btn-xs">✕</button>
+      </div>
+      <div id="balanceReminderBody" class="split-box" style="margin-top:8px;"></div>
+      <button type="button" id="goMyEventsReminderBtn" class="btn btn-primary" style="width:100%;">Open My Events &amp; Pay Balance</button>
+    </div>
+  </div>
+
 </body>
 </html>
