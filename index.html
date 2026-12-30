@@ -1471,24 +1471,47 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeReminderModal();
       });
-      var goRem = document.getElementById('goMyEventsReminderBtn');
-      if (goRem) goRem.addEventListener('click', function () {
-        closeReminderModal();
-        setCustTab('bookings');
-        var mine = store.bookings.filter(function (b) { return b.customerPhone === state.customer.phone; });
-        var dueBk = mine.find(function (b) { return Number(b.totalPrice || 0) > Number(b.paidAmount || 0); });
-        if (dueBk) {
-          var bal = Math.max(0, Number(dueBk.totalPrice || 0) - Number(dueBk.paidAmount || 0));
-          document.getElementById('payBalBookingId').value = dueBk.id;
-          document.getElementById('payBalSummary').innerHTML = '<strong>' + esc(dueBk.date) + ' &bull; ' + esc(dueBk.city) + '</strong><br />Total: ₹' + Number(dueBk.totalPrice).toLocaleString('en-IN') + ' | Paid: ₹' + Number(dueBk.paidAmount || 0).toLocaleString('en-IN') + ' | <strong>Balance: ₹' + bal.toLocaleString('en-IN') + '</strong>';
-          document.getElementById('payBalAmount').value = bal;
-          document.getElementById('payBalanceModal').classList.add('open');
+      function openPayBalanceForBooking(bk) {
+        var pbModal = document.getElementById('payBalanceModal');
+        if (!pbModal || !bk) return;
+        var bal = Math.max(0, Number(bk.totalPrice || 0) - Number(bk.paidAmount || 0));
+        document.getElementById('payBalBookingId').value = bk.id;
+        document.getElementById('payBalSummary').innerHTML =
+          '<strong>' + esc(bk.date) + ' &bull; ' + esc(bk.city) + '</strong><br />' +
+          'Total: ₹' + Number(bk.totalPrice || 0).toLocaleString('en-IN') +
+          ' | Paid: ₹' + Number(bk.paidAmount || 0).toLocaleString('en-IN') +
+          ' | <strong>Balance: ₹' + bal.toLocaleString('en-IN') + '</strong>';
+        document.getElementById('payBalAmount').value = bal || 1;
+        document.getElementById('payBalAmount').max = bal || 999999;
+        if (bk.paymentMethod) {
+          var pmSel = document.getElementById('payBalMethod');
+          if (pmSel) pmSel.value = bk.paymentMethod;
         }
-      });
+        pbModal.style.display = 'flex';
+        pbModal.classList.add('open');
+      }
+
+      var goRem = document.getElementById('goMyEventsReminderBtn');
+      if (goRem) {
+        goRem.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeReminderModal();
+          setCustTab('bookings');
+          var phone = (state.customer && state.customer.phone) ? String(state.customer.phone).replace(/\D/g, '') : '';
+          var mine = store.bookings.filter(function (b) {
+            return !phone || String(b.customerPhone || '').replace(/\D/g, '') === phone;
+          });
+          var dueBk = mine.find(function (b) { return Number(b.totalPrice || 0) > Number(b.paidAmount || 0); }) || mine[0];
+          if (dueBk) {
+            openPayBalanceForBooking(dueBk);
+          }
+        });
+      }
 
       
       var closePb = document.getElementById('closePayBalModalBtn');
-      if (closePb) closePb.addEventListener('click', function () { document.getElementById('payBalanceModal').classList.remove('open'); });
+      if (closePb) closePb.addEventListener('click', function () { var m = document.getElementById('payBalanceModal'); m.classList.remove('open'); m.style.display = 'none'; });
       var subPb = document.getElementById('submitPayBalBtn');
       if (subPb) subPb.addEventListener('click', function () {
         var bid = document.getElementById('payBalBookingId').value;
@@ -1501,7 +1524,8 @@
         bk.paymentMethod = document.getElementById('payBalMethod').value;
         bk.paymentRef = document.getElementById('payBalRef').value.trim();
         saveStore();
-        document.getElementById('payBalanceModal').classList.remove('open');
+        var m = document.getElementById('payBalanceModal'); m.classList.remove('open'); m.style.display = 'none';
+        state._reminderDismissed = false;
         renderMyBookings();
         alert('Balance payment of ₹' + amt.toLocaleString('en-IN') + ' recorded!');
       });
@@ -1516,6 +1540,23 @@
           saveStore();
         });
       }
+
+      
+      (function () {
+        var btn = document.getElementById('goMyEventsReminderBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var rm = document.getElementById('balanceReminderModal');
+          if (rm) { rm.classList.remove('open'); rm.style.display = 'none'; }
+          var bTab = document.querySelector('#customerBottomNav [data-cust-tab="bookings"]');
+          if (bTab) bTab.click();
+          var pb = document.getElementById('payBalanceModal');
+          if (pb && !pb.classList.contains('open')) {
+            pb.style.display = 'flex';
+            pb.classList.add('open');
+          }
+        }, true);
+      })();
 
       restoreSession();
     })();
